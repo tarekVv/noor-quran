@@ -1,0 +1,1424 @@
+{
+  "version": 1,
+  "source": "Hisn al-Muslim (حصن المسلم) — Sa'id ibn Ali ibn Wahf al-Qahtani",
+  "categories": [
+    {
+      "id": "morning",
+      "title_ar": "أذكار الصباح",
+      "title_en": "Morning Azkar",
+      "icon": "wb_sunny_rounded",
+      "isDaily": true,
+      "items": [
+        {
+          "id": "m1",
+          "text": "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",
+          "translation_en": "Allah — there is no deity except Him, the Ever-Living, the Sustainer of all existence. Neither drowsiness overtakes Him nor sleep. To Him belongs whatever is in the heavens and whatever is on the earth...",
+          "count": 1,
+          "fadl_ar": "من قالها حين يصبح أُجير من الجن حتى يمسي، ومن قالها حين يمسي أُجير منهم حتى يصبح.",
+          "fadl_en": "Whoever recites Ayat al-Kursi in the morning is protected until evening.",
+          "reference_ar": "سورة البقرة: ٢٥٥",
+          "reference_en": "Surah Al-Baqarah 2:255 (Al-Hakim)"
+        },
+        {
+          "id": "m2",
+          "text": "قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ",
+          "translation_en": "Say: He is Allah, the One; Allah, the Eternal Refuge. He neither begets nor is born, nor is there to Him any equivalent.",
+          "count": 3,
+          "fadl_ar": "من قالها ثلاث مرات مع المعوذتين حين يصبح وحين يمسي كفته من كل شيء.",
+          "fadl_en": "Reciting Al-Ikhlas, Al-Falaq, and An-Nas three times morning and evening suffices against all harm.",
+          "reference_ar": "رواه أبو داود والترمذي",
+          "reference_en": "Abu Dawud & At-Tirmidhi"
+        },
+        {
+          "id": "m3",
+          "text": "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+          "translation_en": "Say: I seek refuge in the Lord of daybreak, from the evil of that which He created, and from the evil of darkness when it settles...",
+          "count": 3,
+          "fadl_ar": "مع سورة الإخلاص والناس ثلاث مرات تكفي من كل شيء.",
+          "fadl_en": "Protection from all evil and envy.",
+          "reference_ar": "رواه أبو داود والترمذي",
+          "reference_en": "Abu Dawud & At-Tirmidhi"
+        },
+        {
+          "id": "m4",
+          "text": "قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ",
+          "translation_en": "Say: I seek refuge in the Lord of mankind, the Sovereign of mankind, the God of mankind, from the evil of the retreating whisperer...",
+          "count": 3,
+          "fadl_ar": "حصن من الوساوس والشرور حين يصبح وحين يمسي.",
+          "fadl_en": "Protection from whispers of evil morning and evening.",
+          "reference_ar": "رواه أبو داود والترمذي",
+          "reference_en": "Abu Dawud & At-Tirmidhi"
+        },
+        {
+          "id": "m5",
+          "text": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",
+          "translation_en": "We have reached the morning and at this very time all sovereignty belongs to Allah, and all praise is for Allah. None has the right to be worshipped except Allah, alone without partner...",
+          "count": 1,
+          "fadl_ar": "دعاء جامع للاستفتاح اليومي وطلب الخير والوقاية من الشر.",
+          "fadl_en": "Comprehensive morning supplication seeking goodness and refuge from laziness and hardship.",
+          "reference_ar": "رواه مسلم (٢٧٢٣)",
+          "reference_en": "Sahih Muslim 2723"
+        },
+        {
+          "id": "m6",
+          "text": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
+          "translation_en": "O Allah, You are my Lord, none has the right to be worshipped except You. You created me and I am Your servant, and I abide to Your covenant and promise as best I can...",
+          "count": 1,
+          "fadl_ar": "سيد الاستغفار: من قاله موقناً به في الصباح ومات قبل أن يمسي فهو من أهل الجنة.",
+          "fadl_en": "Master of Istighfar: whoever says it with conviction and passes away that day enters Paradise.",
+          "reference_ar": "رواه البخاري (٦٣٠٦)",
+          "reference_en": "Sahih al-Bukhari 6306"
+        },
+        {
+          "id": "m7",
+          "text": "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ",
+          "translation_en": "O Allah, by You we enter the morning and by You we enter the evening; by You we live and by You we die, and to You is the Resurrection.",
+          "count": 1,
+          "fadl_ar": "ذكر نبوي عظيم يجدد التوكل على الله في مطلع كل يوم.",
+          "fadl_en": "Renews reliance upon Allah at the start of every day.",
+          "reference_ar": "رواه الترمذي (٣٣٩١)",
+          "reference_en": "At-Tirmidhi 3391"
+        },
+        {
+          "id": "m8",
+          "text": "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا",
+          "translation_en": "I am pleased with Allah as my Lord, with Islam as my religion, and with Muhammad (peace be upon him) as my Prophet.",
+          "count": 3,
+          "fadl_ar": "من قالها ثلاثاً حين يصبح وحين يمسي كان حقاً على الله أن يرضيه يوم القيامة.",
+          "fadl_en": "Whoever says it three times morning and evening, it is a promise upon Allah to please them on Judgment Day.",
+          "reference_ar": "رواه أحمد والترمذي",
+          "reference_en": "Ahmad & At-Tirmidhi"
+        },
+        {
+          "id": "m9",
+          "text": "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
+          "translation_en": "In the Name of Allah, with Whose Name nothing can harm on earth or in the heavens, and He is the All-Hearing, the All-Knowing.",
+          "count": 3,
+          "fadl_ar": "من قالها ثلاثاً لم يضره شيء بإذن الله.",
+          "fadl_en": "Nothing shall harm the one who recites it three times.",
+          "reference_ar": "رواه أبو داود والترمذي",
+          "reference_en": "Abu Dawud & At-Tirmidhi"
+        },
+        {
+          "id": "m10",
+          "text": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+          "translation_en": "Glory be to Allah and praise be to Him.",
+          "count": 100,
+          "fadl_ar": "من قالها مائة مرة حين يصبح وحين يمسي لم يأتِ أحد يوم القيامة بأفضل مما جاء به إلا أحد قال مثل ما قال أو زاد عليه.",
+          "fadl_en": "Whoever recites it 100 times morning and evening brings forth unmatched reward on Judgment Day.",
+          "reference_ar": "رواه مسلم (٢٦٩٢)",
+          "reference_en": "Sahih Muslim 2692"
+        },
+        {
+          "id": "m11",
+          "text": "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ أَصْلِحْ لِي شَأْنِي كُلَّهُ وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ",
+          "translation_en": "O Ever-Living, O Sustainer, in Your mercy I seek relief. Rectify all my affairs and do not leave me to myself even for the blink of an eye.",
+          "count": 1,
+          "fadl_ar": "من جوامع الدعاء النبوي بالتوفيق والحفظ.",
+          "fadl_en": "Prophetic supplication for guidance and divine care.",
+          "reference_ar": "رواه الحاكم والنسائي في الكبرى",
+          "reference_en": "Al-Hakim & An-Nasa'i"
+        },
+        {
+          "id": "m12",
+          "text": "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ",
+          "translation_en": "O Allah, send peace and blessings upon our Prophet Muhammad.",
+          "count": 10,
+          "fadl_ar": "من صلى عليَّ حين يصبح عشراً وحين يمسي عشراً أدركته شفاعتي يوم القيامة.",
+          "fadl_en": "Ten blessings morning and evening attain the Prophet's intercession.",
+          "reference_ar": "رواه الطبراني",
+          "reference_en": "At-Tabarani"
+        },
+        {
+          "id": "m13",
+          "text": "اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ",
+          "translation_en": "O Allah, I have reached the morning and call You to witness, and call the bearers of Your Throne, Your angels, and all Your creation to witness that You are Allah, none has the right to be worshipped except You alone without partner, and that Muhammad is Your servant and Messenger.",
+          "count": 4,
+          "fadl_ar": "من قالها حين يصبح أو يمسي أربع مرات أعتقه الله من النار.",
+          "fadl_en": "Whoever says it four times in the morning or evening, Allah frees them from the Fire.",
+          "reference_ar": "رواه أبو داود (٥٠٦٩)",
+          "reference_en": "Abu Dawud 5069"
+        },
+        {
+          "id": "m14",
+          "text": "اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ",
+          "translation_en": "O Allah, whatever blessing I or any of Your creation have risen upon this morning is from You alone, without partner; so to You is all praise and thanks.",
+          "count": 1,
+          "fadl_ar": "من قالها حين يصبح فقد أدَّى شكر يومه، ومن قالها حين يمسي فقد أدَّى شكر ليلته.",
+          "fadl_en": "Whoever recites it in the morning has fulfilled the gratitude of their day.",
+          "reference_ar": "رواه أبو داود (٥٠٧٣)",
+          "reference_en": "Abu Dawud 5073"
+        },
+        {
+          "id": "m15",
+          "text": "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ",
+          "translation_en": "O Allah, grant well-being to my body, my hearing, and my sight; none has the right to be worshipped except You. O Allah, I seek refuge in You from disbelief, poverty, and the punishment of the grave.",
+          "count": 3,
+          "fadl_ar": "دعاء نبوي بالعافية في البدن والسمع والبصر والحماية من الكفر والفقر وعذاب القبر.",
+          "fadl_en": "Prophetic prayer for well-being and refuge from disbelief, poverty, and torment of the grave.",
+          "reference_ar": "رواه أبو داود (٥٠٩٠)",
+          "reference_en": "Abu Dawud 5090"
+        },
+        {
+          "id": "m16",
+          "text": "حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",
+          "translation_en": "Allah is sufficient for me; there is no deity except Him. On Him I rely, and He is the Lord of the Great Throne.",
+          "count": 7,
+          "fadl_ar": "من قالها حين يصبح وحين يمسي سبع مرات كفاه الله ما أهمّه من أمر الدنيا والآخرة.",
+          "fadl_en": "Allah suffices whoever recites it seven times morning and evening against all worries.",
+          "reference_ar": "رواه أبو داود (٥٠٨١)",
+          "reference_en": "Abu Dawud 5081"
+        },
+        {
+          "id": "m17",
+          "text": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي، وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ، وَمِنْ خَلْفِي، وَعَنْ يَمِينِي، وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي",
+          "translation_en": "O Allah, I ask You for pardon and well-being in this world and the Hereafter, in my religion, worldly affairs, family, and wealth. Conceal my faults, calm my fears, and guard me from every direction.",
+          "count": 1,
+          "fadl_ar": "لم يكن النبي ﷺ يدع هذه الدعوات حين يصبح وحين يمسي.",
+          "fadl_en": "The Prophet ﷺ never abandoned this supplication morning and evening.",
+          "reference_ar": "رواه أبو داود (٥٠٧٤) وابن ماجه",
+          "reference_en": "Abu Dawud 5074 & Ibn Majah"
+        },
+        {
+          "id": "m18",
+          "text": "اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا، أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ",
+          "translation_en": "O Allah, Knower of the unseen and the seen, Creator of the heavens and earth, Lord and Sovereign of all things: I seek refuge in You from the evil of my soul, from the evil of Satan and his traps, and from harming myself or any Muslim.",
+          "count": 1,
+          "fadl_ar": "حماية من شر النفس ووساوس الشيطان صباحاً ومساءً وعند النوم.",
+          "fadl_en": "Protection from one's own lower self and Satan morning, evening, and at bedtime.",
+          "reference_ar": "رواه الترمذي (٣٣٩٢)",
+          "reference_en": "At-Tirmidhi 3392"
+        },
+        {
+          "id": "m19",
+          "text": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ رَبِّ الْعَالَمِينَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذَا الْيَوْمِ: فَتْحَهُ، وَنَصْرَهُ، وَنُورَهُ، وَبَرَكَتَهُ، وَهُدَاهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهِ وَشَرِّ مَا بَعْدَهُ",
+          "translation_en": "We have reached the morning and all sovereignty belongs to Allah, Lord of the worlds. O Allah, I ask You for the goodness of this day: its victory, help, light, blessing, and guidance; and I seek refuge in You from its evil and what follows it.",
+          "count": 1,
+          "fadl_ar": "سؤال الفتح والنصر والنور والبركة والهداية في كل يوم.",
+          "fadl_en": "Asking for opening, support, light, blessing, and guidance each day.",
+          "reference_ar": "رواه أبو داود (٥٠٨٤)",
+          "reference_en": "Abu Dawud 5084"
+        },
+        {
+          "id": "m20",
+          "text": "أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ ﷺ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ",
+          "translation_en": "We have entered the morning upon the natural religion of Islam, the word of pure faith, the religion of our Prophet Muhammad ﷺ, and the way of our father Ibrahim — upright and Muslim, not among the polytheists.",
+          "count": 1,
+          "fadl_ar": "تجديد الانتماء لفطرة الإسلام وكلمة التوحيد وسنة النبي ﷺ.",
+          "fadl_en": "Renewing affirmation of Islam, pure monotheism, and the Prophetic way.",
+          "reference_ar": "رواه أحمد (١٥٣٦٠)",
+          "reference_en": "Ahmad 15360"
+        },
+        {
+          "id": "m21",
+          "text": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+          "translation_en": "None has the right to be worshipped except Allah alone without partner. To Him belongs all sovereignty and praise, and He is over all things capable.",
+          "count": 100,
+          "fadl_ar": "من قالها مائة مرة في يوم كانت له عدل عشر رقاب، وكُتبت له مائة حسنة، ومُحيت عنه مائة سيئة، وكانت له حرزاً من الشيطان يومه ذلك.",
+          "fadl_en": "100 times daily equals freeing 10 slaves, 100 good deeds, 100 sins erased, and protection from Satan all day.",
+          "reference_ar": "رواه البخاري (٣٢٩٣) ومسلم (٢٦٩١)",
+          "reference_en": "Al-Bukhari 3293 & Muslim 2691"
+        },
+        {
+          "id": "m22",
+          "text": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ: عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ",
+          "translation_en": "Glory be to Allah and praise be to Him, to the number of His creation, to His own pleasure, to the weight of His Throne, and to the extent of His words.",
+          "count": 3,
+          "fadl_ar": "أربع كلمات ثلاث مرات تعادل في الأجر ذكراً طويلاً.",
+          "fadl_en": "Four concise phrases said three times that outweigh hours of remembrance.",
+          "reference_ar": "رواه مسلم (٢٧٢٦)",
+          "reference_en": "Sahih Muslim 2726"
+        },
+        {
+          "id": "m23",
+          "text": "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا",
+          "translation_en": "O Allah, I ask You for beneficial knowledge, wholesome provision, and accepted deeds.",
+          "count": 1,
+          "fadl_ar": "كان النبي ﷺ يقولها إذا سلّم من صلاة الفجر.",
+          "fadl_en": "Recited by the Prophet ﷺ after concluding Fajr prayer.",
+          "reference_ar": "رواه ابن ماجه (٩٢٥)",
+          "reference_en": "Ibn Majah 925"
+        },
+        {
+          "id": "m24",
+          "text": "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ",
+          "translation_en": "I seek forgiveness from Allah and repent to Him.",
+          "count": 100,
+          "fadl_ar": "كان النبي ﷺ يستغفر الله ويتوب إليه في اليوم أكثر من سبعين مرة وفي رواية مائة مرة.",
+          "fadl_en": "The Prophet ﷺ sought forgiveness and turned to Allah in repentance up to 100 times daily.",
+          "reference_ar": "رواه البخاري (٦٣٠٧) ومسلم (٢٧٠٢)",
+          "reference_en": "Al-Bukhari 6307 & Muslim 2702"
+        }
+      ]
+    },
+    {
+      "id": "evening",
+      "title_ar": "أذكار المساء",
+      "title_en": "Evening Azkar",
+      "icon": "nights_stay_rounded",
+      "isDaily": true,
+      "items": [
+        {
+          "id": "e1",
+          "text": "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",
+          "translation_en": "Allah — there is no deity except Him, the Ever-Living, the Sustainer of all existence...",
+          "count": 1,
+          "fadl_ar": "حرز وحماية من الشياطين طوال الليل حتى الصباح.",
+          "fadl_en": "Divine protection throughout the night until morning.",
+          "reference_ar": "سورة البقرة: ٢٥٥",
+          "reference_en": "Surah Al-Baqarah 2:255"
+        },
+        {
+          "id": "e2",
+          "text": "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا",
+          "translation_en": "We have reached the evening and at this very time all sovereignty belongs to Allah, and all praise is for Allah...",
+          "count": 1,
+          "fadl_ar": "حفظ وسكينة وطلب خير الليلة وما بعدها.",
+          "fadl_en": "Evening remembrance asking for the good of the night and what follows it.",
+          "reference_ar": "رواه مسلم (٢٧٢٣)",
+          "reference_en": "Sahih Muslim 2723"
+        },
+        {
+          "id": "e3",
+          "text": "اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ",
+          "translation_en": "O Allah, by You we enter the evening and by You we enter the morning; by You we live and by You we die, and to You is the final return.",
+          "count": 1,
+          "fadl_ar": "تجديد العهد مع الله عند دخول المساء.",
+          "fadl_en": "Renewing devotion to Allah as evening arrives.",
+          "reference_ar": "رواه الترمذي (٣٣٩١)",
+          "reference_en": "At-Tirmidhi 3391"
+        },
+        {
+          "id": "e4",
+          "text": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
+          "translation_en": "I seek refuge in the perfect words of Allah from the evil of what He has created.",
+          "count": 3,
+          "fadl_ar": "من قالها ثلاثاً إذا أمسى لم تضره حُمَةُ تلك الليلة.",
+          "fadl_en": "Protection from harm and stings throughout the night.",
+          "reference_ar": "رواه مسلم (٢٧٠٩)",
+          "reference_en": "Sahih Muslim 2709"
+        },
+        {
+          "id": "e5",
+          "text": "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
+          "translation_en": "In the Name of Allah, with Whose Name nothing can harm on earth or in the heavens, and He is the All-Hearing, the All-Knowing.",
+          "count": 3,
+          "fadl_ar": "حماية تامة بإذن الله من كل أذى.",
+          "fadl_en": "Complete refuge against harm by Allah's permission.",
+          "reference_ar": "رواه أبو داود والترمذي",
+          "reference_en": "Abu Dawud & At-Tirmidhi"
+        },
+        {
+          "id": "e6",
+          "text": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
+          "translation_en": "O Allah, You are my Lord, none has the right to be worshipped except You...",
+          "count": 1,
+          "fadl_ar": "سيد الاستغفار في المساء.",
+          "fadl_en": "The supreme supplication for forgiveness in the evening.",
+          "reference_ar": "رواه البخاري (٦٣٠٦)",
+          "reference_en": "Sahih al-Bukhari 6306"
+        },
+        {
+          "id": "e7",
+          "text": "حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",
+          "translation_en": "Allah is sufficient for me; there is no deity except Him. On Him I rely, and He is the Lord of the Great Throne.",
+          "count": 7,
+          "fadl_ar": "من قالها سبع مرات كفاه الله ما أهمه.",
+          "fadl_en": "Allah suffices whoever says it seven times against all worries.",
+          "reference_ar": "رواه أبو داود",
+          "reference_en": "Abu Dawud"
+        },
+        {
+          "id": "e8",
+          "text": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+          "translation_en": "Glory be to Allah and praise be to Him.",
+          "count": 100,
+          "fadl_ar": "حُطّت خطاياه وإن كانت مثل زبد البحر.",
+          "fadl_en": "Sins are forgiven even if like the foam of the sea.",
+          "reference_ar": "رواه مسلم (٢٦٩٢)",
+          "reference_en": "Sahih Muslim 2692"
+        },
+        {
+          "id": "e9",
+          "text": "قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ",
+          "translation_en": "Say: He is Allah, the One; Allah, the Eternal Refuge. He neither begets nor is born, nor is there to Him any equivalent.",
+          "count": 3,
+          "fadl_ar": "من قالها ثلاث مرات مع المعوذتين حين يمسي كفته من كل شيء.",
+          "fadl_en": "Reciting Al-Ikhlas, Al-Falaq, and An-Nas three times in the evening suffices against all harm.",
+          "reference_ar": "رواه أبو داود والترمذي",
+          "reference_en": "Abu Dawud & At-Tirmidhi"
+        },
+        {
+          "id": "e10",
+          "text": "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+          "translation_en": "Say: I seek refuge in the Lord of daybreak, from the evil of that which He created...",
+          "count": 3,
+          "fadl_ar": "حفظ ووقاية من كل شر وحسد طوال الليل.",
+          "fadl_en": "Protection from evil and envy throughout the night.",
+          "reference_ar": "رواه أبو داود والترمذي",
+          "reference_en": "Abu Dawud & At-Tirmidhi"
+        },
+        {
+          "id": "e11",
+          "text": "قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ",
+          "translation_en": "Say: I seek refuge in the Lord of mankind, the Sovereign of mankind, the God of mankind...",
+          "count": 3,
+          "fadl_ar": "حصن من الوساوس والشرور حين يمسي.",
+          "fadl_en": "Fortress against whispers and harm in the evening.",
+          "reference_ar": "رواه أبو داود والترمذي",
+          "reference_en": "Abu Dawud & At-Tirmidhi"
+        },
+        {
+          "id": "e12",
+          "text": "اللَّهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ",
+          "translation_en": "O Allah, I have reached the evening and call You, the bearers of Your Throne, Your angels, and all creation to witness that You are Allah alone without partner, and Muhammad is Your servant and Messenger.",
+          "count": 4,
+          "fadl_ar": "من قالها حين يمسي أربع مرات أعتقه الله من النار.",
+          "fadl_en": "Whoever says it four times in the evening, Allah frees them from the Fire.",
+          "reference_ar": "رواه أبو داود (٥٠٦٩)",
+          "reference_en": "Abu Dawud 5069"
+        },
+        {
+          "id": "e13",
+          "text": "اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ",
+          "translation_en": "O Allah, whatever blessing I or any of Your creation have reached this evening with is from You alone without partner; to You is all praise and thanks.",
+          "count": 1,
+          "fadl_ar": "من قالها حين يمسي فقد أدَّى شكر ليلته.",
+          "fadl_en": "Whoever recites it in the evening has fulfilled the gratitude of their night.",
+          "reference_ar": "رواه أبو داود (٥٠٧٣)",
+          "reference_en": "Abu Dawud 5073"
+        },
+        {
+          "id": "e14",
+          "text": "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ",
+          "translation_en": "O Allah, grant well-being to my body, hearing, and sight; I seek refuge in You from disbelief, poverty, and the punishment of the grave.",
+          "count": 3,
+          "fadl_ar": "دعاء العافية والحفظ كل مساء.",
+          "fadl_en": "Daily evening supplication for health and protection.",
+          "reference_ar": "رواه أبو داود (٥٠٩٠)",
+          "reference_en": "Abu Dawud 5090"
+        },
+        {
+          "id": "e15",
+          "text": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي، وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ، وَمِنْ خَلْفِي، وَعَنْ يَمِينِي، وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي",
+          "translation_en": "O Allah, I ask You for pardon and well-being in this life and the Hereafter, in my faith, worldly life, family, and wealth. Conceal my faults, reassure my fears, and guard me from every side.",
+          "count": 1,
+          "fadl_ar": "من الأذكار التي واظب عليها النبي ﷺ مساءً وصباحاً.",
+          "fadl_en": "Consistently recited by the Prophet ﷺ morning and evening.",
+          "reference_ar": "رواه أبو داود (٥٠٧٤) وابن ماجه",
+          "reference_en": "Abu Dawud 5074 & Ibn Majah"
+        },
+        {
+          "id": "e16",
+          "text": "اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا، أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ",
+          "translation_en": "O Allah, Knower of the unseen and the seen, Creator of the heavens and earth: I seek refuge in You from the evil of myself, Satan and his traps, and from harming myself or any Muslim.",
+          "count": 1,
+          "fadl_ar": "وقاية من شر النفس والشيطان في المساء.",
+          "fadl_en": "Refuge from one's lower self and Satan in the evening.",
+          "reference_ar": "رواه الترمذي (٣٣٩٢)",
+          "reference_en": "At-Tirmidhi 3392"
+        },
+        {
+          "id": "e17",
+          "text": "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا",
+          "translation_en": "I am pleased with Allah as my Lord, with Islam as my religion, and with Muhammad ﷺ as my Prophet.",
+          "count": 3,
+          "fadl_ar": "من قالها ثلاثاً حين يمسي كان حقاً على الله أن يرضيه يوم القيامة.",
+          "fadl_en": "Promise of Allah's pleasure on the Day of Judgment.",
+          "reference_ar": "رواه أحمد والترمذي",
+          "reference_en": "Ahmad & At-Tirmidhi"
+        },
+        {
+          "id": "e18",
+          "text": "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ أَصْلِحْ لِي شَأْنِي كُلَّهُ وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ",
+          "translation_en": "O Ever-Living, O Sustainer, in Your mercy I seek relief. Rectify all my affairs and do not leave me to myself even for the blink of an eye.",
+          "count": 1,
+          "fadl_ar": "دعاء جامع للاستعانة بالله في المساء.",
+          "fadl_en": "Comprehensive supplication seeking Allah's help in the evening.",
+          "reference_ar": "رواه الحاكم والنسائي في الكبرى",
+          "reference_en": "Al-Hakim & An-Nasa'i"
+        },
+        {
+          "id": "e19",
+          "text": "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ رَبِّ الْعَالَمِينَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذِهِ اللَّيْلَةِ: فَتْحَهَا، وَنَصْرَهَا، وَنُورَهَا، وَبَرَكَتَهَا، وَهُدَاهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهَا وَشَرِّ مَا بَعْدَهَا",
+          "translation_en": "We have reached the evening and all sovereignty belongs to Allah, Lord of the worlds. O Allah, I ask You for the goodness of this night: its victory, help, light, blessing, and guidance.",
+          "count": 1,
+          "fadl_ar": "طلب خير الليلة وبركتها ونورها وهداها.",
+          "fadl_en": "Seeking the blessing, light, and guidance of the night.",
+          "reference_ar": "رواه أبو داود (٥٠٨٤)",
+          "reference_en": "Abu Dawud 5084"
+        },
+        {
+          "id": "e20",
+          "text": "أَمْسَيْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ ﷺ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ",
+          "translation_en": "We have entered the evening upon the fitrah of Islam, the word of pure faith, the religion of Prophet Muhammad ﷺ, and the way of Ibrahim.",
+          "count": 1,
+          "fadl_ar": "تجديد التوحيد والفطرة السليمة في المساء.",
+          "fadl_en": "Affirming monotheism and pure faith at evening.",
+          "reference_ar": "رواه أحمد (١٥٣٦٠)",
+          "reference_en": "Ahmad 15360"
+        },
+        {
+          "id": "e21",
+          "text": "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ",
+          "translation_en": "I seek forgiveness from Allah and repent to Him.",
+          "count": 100,
+          "fadl_ar": "الاستغفار والتوبة من أسباب مغفرة الذنوب وطمأنينة القلب.",
+          "fadl_en": "Seeking forgiveness brings pardon and peace of heart.",
+          "reference_ar": "رواه البخاري (٦٣٠٧) ومسلم (٢٧٠٢)",
+          "reference_en": "Al-Bukhari 6307 & Muslim 2702"
+        },
+        {
+          "id": "e22",
+          "text": "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ",
+          "translation_en": "O Allah, send peace and blessings upon our Prophet Muhammad.",
+          "count": 10,
+          "fadl_ar": "من صلى عليَّ حين يصبح عشراً وحين يمسي عشراً أدركته شفاعتي يوم القيامة.",
+          "fadl_en": "Ten blessings morning and evening attain the Prophet's intercession.",
+          "reference_ar": "رواه الطبراني",
+          "reference_en": "At-Tabarani"
+        }
+      ]
+    },
+    {
+      "id": "after_prayer",
+      "title_ar": "أذكار بعد الصلاة",
+      "title_en": "After Prayer",
+      "icon": "mosque_rounded",
+      "isDaily": true,
+      "items": [
+        {
+          "id": "p1",
+          "text": "أَسْتَغْفِرُ اللَّهَ",
+          "translation_en": "I seek forgiveness from Allah.",
+          "count": 3,
+          "fadl_ar": "كان النبي ﷺ إذا انصرف من صلاته استغفر ثلاثاً.",
+          "fadl_en": "The Prophet ﷺ sought forgiveness three times immediately after Salam.",
+          "reference_ar": "رواه مسلم (٥٩١)",
+          "reference_en": "Sahih Muslim 591"
+        },
+        {
+          "id": "p2",
+          "text": "اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ",
+          "translation_en": "O Allah, You are Peace and from You comes peace. Blessed are You, O Possessor of majesty and honor.",
+          "count": 1,
+          "fadl_ar": "ذكر ثابت عقب كل صلاة مكتوبة.",
+          "fadl_en": "Recited directly after concluding every obligatory prayer.",
+          "reference_ar": "رواه مسلم (٥٩١)",
+          "reference_en": "Sahih Muslim 591"
+        },
+        {
+          "id": "p3",
+          "text": "سُبْحَانَ اللَّهِ",
+          "translation_en": "Glory be to Allah.",
+          "count": 33,
+          "fadl_ar": "التسبيح ثلاثاً وثلاثين دبر كل صلاة.",
+          "fadl_en": "Glorifying Allah 33 times after each prayer.",
+          "reference_ar": "رواه مسلم (٥٩٧)",
+          "reference_en": "Sahih Muslim 597"
+        },
+        {
+          "id": "p4",
+          "text": "الْحَمْدُ لِلَّهِ",
+          "translation_en": "All praise is for Allah.",
+          "count": 33,
+          "fadl_ar": "التحميد ثلاثاً وثلاثين دبر كل صلاة.",
+          "fadl_en": "Praising Allah 33 times after each prayer.",
+          "reference_ar": "رواه مسلم (٥٩٧)",
+          "reference_en": "Sahih Muslim 597"
+        },
+        {
+          "id": "p5",
+          "text": "اللَّهُ أَكْبَرُ",
+          "translation_en": "Allah is the Greatest.",
+          "count": 33,
+          "fadl_ar": "التكبير ثلاثاً وثلاثين دبر كل صلاة.",
+          "fadl_en": "Magnifying Allah 33 times after each prayer.",
+          "reference_ar": "رواه مسلم (٥٩٧)",
+          "reference_en": "Sahih Muslim 597"
+        },
+        {
+          "id": "p6",
+          "text": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+          "translation_en": "None has the right to be worshipped except Allah alone without partner; to Him belongs all sovereignty and praise, and He is over all things capable.",
+          "count": 1,
+          "fadl_ar": "تمام المائة؛ غُفرت خطاياه وإن كانت مثل زبد البحر.",
+          "fadl_en": "Completes the 100 after prayer, bringing immense forgiveness.",
+          "reference_ar": "رواه مسلم (٥٩٧)",
+          "reference_en": "Sahih Muslim 597"
+        },
+        {
+          "id": "p7",
+          "text": "اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ",
+          "translation_en": "O Allah, help me to remember You, to give thanks to You, and to worship You in the best of manners.",
+          "count": 1,
+          "fadl_ar": "وصية النبي ﷺ لمعاذ بن جبل رضي الله عنه ألا يدعها دبر كل صلاة.",
+          "fadl_en": "Advised by the Prophet ﷺ to Mu'adh ibn Jabal after every prayer.",
+          "reference_ar": "رواه أبو داود (١٥٢٢)",
+          "reference_en": "Abu Dawud 1522"
+        },
+        {
+          "id": "p8",
+          "text": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، اللَّهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ، وَلَا مُعْطِيَ لِمَا مَنَعْتَ، وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ",
+          "translation_en": "None has the right to be worshipped except Allah alone... O Allah, none can withhold what You give, and none can give what You withhold, and the wealth of the wealthy cannot benefit him against You.",
+          "count": 1,
+          "fadl_ar": "كان النبي ﷺ يقولها في دبر كل صلاة مكتوبة.",
+          "fadl_en": "Recited by the Prophet ﷺ after every obligatory prayer.",
+          "reference_ar": "رواه البخاري (٨٤٤) ومسلم (٥٩٣)",
+          "reference_en": "Al-Bukhari 844 & Muslim 593"
+        },
+        {
+          "id": "p9",
+          "text": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ، لَا إِلَهَ إِلَّا اللَّهُ، وَلَا نَعْبُدُ إِلَّا إِيَّاهُ، لَهُ النِّعْمَةُ وَلَهُ الْفَضْلُ وَلَهُ الثَّنَاءُ الْحَسَنُ، لَا إِلَهَ إِلَّا اللَّهُ مُخْلِصِينَ لَهُ الدِّينَ وَلَوْ كَرِهَ الْكَافِرُونَ",
+          "translation_en": "None has the right to be worshipped except Allah alone... There is no power or strength except through Allah; to Him belong all blessings, grace, and goodly praise.",
+          "count": 1,
+          "fadl_ar": "من الأذكار الجامعة دبر الصلوات المكتوبة.",
+          "fadl_en": "Comprehensive remembrance after obligatory prayers.",
+          "reference_ar": "رواه مسلم (٥٩٤)",
+          "reference_en": "Sahih Muslim 594"
+        },
+        {
+          "id": "p10",
+          "text": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ﴿قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ﴾",
+          "translation_en": "Say: He is Allah, the One; Allah, the Eternal Refuge. He neither begets nor is born, nor is there to Him any equivalent.",
+          "count": 1,
+          "fadl_ar": "أمر النبي ﷺ بقراءة المعوذات دبر كل صلاة.",
+          "fadl_en": "The Prophet ﷺ instructed reciting Al-Ikhlas after every prayer.",
+          "reference_ar": "رواه أبو داود (١٥٢٣)",
+          "reference_en": "Abu Dawud 1523"
+        },
+        {
+          "id": "p11",
+          "text": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ﴾",
+          "translation_en": "Say: I seek refuge in the Lord of daybreak, from the evil of that which He created...",
+          "count": 1,
+          "fadl_ar": "من المعوذات المأمور بها دبر كل صلاة.",
+          "fadl_en": "Part of the protective Surahs recited after every prayer.",
+          "reference_ar": "رواه أبو داود (١٥٢٣)",
+          "reference_en": "Abu Dawud 1523"
+        },
+        {
+          "id": "p12",
+          "text": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ﴿قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ﴾",
+          "translation_en": "Say: I seek refuge in the Lord of mankind, the Sovereign of mankind, the God of mankind...",
+          "count": 1,
+          "fadl_ar": "تمام المعوذات الثلاث بعد كل صلاة (تُقرأ ثلاثاً بعد الفجر والمغرب).",
+          "fadl_en": "Completes the three protective Surahs (recited 3x after Fajr and Maghrib).",
+          "reference_ar": "رواه أبو داود (١٥٢٣)",
+          "reference_en": "Abu Dawud 1523"
+        },
+        {
+          "id": "p13",
+          "text": "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",
+          "translation_en": "Allah — there is no deity except Him, the Ever-Living, the Sustainer of all existence...",
+          "count": 1,
+          "fadl_ar": "من قرأها دبر كل صلاة مكتوبة لم يمنعه من دخول الجنة إلا أن يموت.",
+          "fadl_en": "Whoever recites Ayat al-Kursi after every obligatory prayer, nothing stands between them and Paradise except death.",
+          "reference_ar": "رواه النسائي في الكبرى (٩٩٢٨)",
+          "reference_en": "An-Nasa'i al-Kubra 9928"
+        },
+        {
+          "id": "p14",
+          "text": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِي وَيُمِيتُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+          "translation_en": "None has the right to be worshipped except Allah alone without partner. To Him belongs all sovereignty and praise; He gives life and causes death, and He is over all things capable.",
+          "count": 10,
+          "prayers": [
+            "fajr",
+            "maghrib"
+          ],
+          "fadl_ar": "تُقال عشر مرات بعد صلاتي الفجر والمغرب؛ تُكتب عشر حسنات وتُمحى عشر سيئات وتُرفع عشر درجات.",
+          "fadl_en": "Recited 10 times specifically after Fajr and Maghrib prayers.",
+          "reference_ar": "رواه الترمذي (٣٤٧٤) وأحمد",
+          "reference_en": "At-Tirmidhi 3474 & Ahmad"
+        },
+        {
+          "id": "p15",
+          "text": "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا",
+          "translation_en": "O Allah, I ask You for beneficial knowledge, wholesome provision, and accepted deeds.",
+          "count": 1,
+          "prayers": [
+            "fajr"
+          ],
+          "fadl_ar": "كان النبي ﷺ يقولها إذا سلّم من صلاة الفجر.",
+          "fadl_en": "Recited by the Prophet ﷺ specifically after concluding Fajr prayer.",
+          "reference_ar": "رواه ابن ماجه (٩٢٥)",
+          "reference_en": "Ibn Majah 925"
+        }
+      ]
+    },
+    {
+      "id": "sleep",
+      "title_ar": "أذكار النوم",
+      "title_en": "Sleep Azkar",
+      "icon": "bedtime_rounded",
+      "isDaily": true,
+      "items": [
+        {
+          "id": "s1",
+          "text": "بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي، وَبِكَ أَرْفَعُهُ، فَإِنْ أَمْسَكْتَ نَفْسِي فَارْحَمْهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ",
+          "translation_en": "In Your Name, my Lord, I lie down and by You I rise. If You take my soul, have mercy upon it; and if You return it, protect it as You protect Your righteous servants.",
+          "count": 1,
+          "fadl_ar": "حفظ إلهي للنائم طوال نومه.",
+          "fadl_en": "Divine mercy and protection throughout sleep.",
+          "reference_ar": "رواه البخاري ومسلم",
+          "reference_en": "Al-Bukhari & Muslim"
+        },
+        {
+          "id": "s2",
+          "text": "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",
+          "translation_en": "In Your Name, O Allah, I die and I live.",
+          "count": 1,
+          "fadl_ar": "الذكر المختصر الثابت عند وضع الرأس للنوم.",
+          "fadl_en": "Concise authentic remembrance when lying down to sleep.",
+          "reference_ar": "رواه البخاري (٦٣٢٤)",
+          "reference_en": "Sahih al-Bukhari 6324"
+        },
+        {
+          "id": "s3",
+          "text": "اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ",
+          "translation_en": "O Allah, protect me from Your punishment on the Day You resurrect Your servants.",
+          "count": 3,
+          "fadl_ar": "كان النبي ﷺ يقولها إذا أراد أن ينام وهو واضع يده تحت خده.",
+          "fadl_en": "Recited by the Prophet ﷺ three times placing his right hand beneath his cheek.",
+          "reference_ar": "رواه أبو داود والترمذي",
+          "reference_en": "Abu Dawud & At-Tirmidhi"
+        },
+        {
+          "id": "s4",
+          "text": "اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَوَجَّهْتُ وَجْهِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ، رَغْبَةً وَرَهْبَةً إِلَيْكَ، لَا مَلْجَأَ وَلَا مَنْجَا مِنْكَ إِلَّا إِلَيْكَ، آمَنْتُ بِكِتَابِكَ الَّذِي أَنْزَلْتَ وَبِنَبِيِّكَ الَّذِي أَرْسَلْتَ",
+          "translation_en": "O Allah, I submit my soul to You, entrust my affair to You, turn my face to You, and rely upon You in hope and awe...",
+          "count": 1,
+          "fadl_ar": "من مات على ذلك مات على الفطرة.",
+          "fadl_en": "Whoever passes away upon this supplication dies upon the natural faith (fitrah).",
+          "reference_ar": "رواه البخاري (٦٣١٣)",
+          "reference_en": "Sahih al-Bukhari 6313"
+        },
+        {
+          "id": "s5",
+          "text": "سُبْحَانَ اللَّهِ (٣٣) وَالْحَمْدُ لِلَّهِ (٣٣) وَاللَّهُ أَكْبَرُ (٣٤)",
+          "translation_en": "SubhanAllah (33), Alhamdulillah (33), Allahu Akbar (34).",
+          "count": 1,
+          "fadl_ar": "وصية النبي ﷺ لفاطمة وعلي رضي الله عنهما: خير لكما من خادم.",
+          "fadl_en": "The Prophet ﷺ taught Fatimah and Ali it is better than a servant.",
+          "reference_ar": "رواه البخاري ومسلم",
+          "reference_en": "Al-Bukhari & Muslim"
+        },
+        {
+          "id": "s6",
+          "text": "يَجْمَعُ كَفَّيْهِ ثُمَّ يَنْفُثُ فِيهِمَا فَيَقْرَأُ فِيهِمَا:\nبِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ﴿قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ﴾\nبِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ﴾\nبِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ﴿قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ﴾\nثُمَّ يَمْسَحُ بِهِمَا مَا اسْتَطَاعَ مِنْ جَسَدِهِ، يَبْدَأُ بِهِمَا عَلَى رَأْسِهِ وَوَجْهِهِ وَمَا أَقْبَلَ مِنْ جَسَدِهِ.",
+          "translation_en": "Cup both palms together, blow softly into them, recite Al-Ikhlas, Al-Falaq, and An-Nas, then wipe over as much of the body as possible starting with the head and face.",
+          "count": 3,
+          "fadl_ar": "كان النبي ﷺ يفعل ذلك كل ليلة إذا أوى إلى فراشه ثلاث مرات.",
+          "fadl_en": "Done by the Prophet ﷺ three times every night before sleeping.",
+          "reference_ar": "رواه البخاري (٥٠١٧)",
+          "reference_en": "Sahih al-Bukhari 5017"
+        },
+        {
+          "id": "s7",
+          "text": "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",
+          "translation_en": "Allah — there is no deity except Him, the Ever-Living, the Sustainer of all existence...",
+          "count": 1,
+          "fadl_ar": "من قرأها إذا أوى إلى فراشه لا يزال عليه من الله حافظ ولا يقربه شيطان حتى يصبح.",
+          "fadl_en": "A guardian from Allah remains over the sleeper and no devil approaches until morning.",
+          "reference_ar": "رواه البخاري (٢٣١١)",
+          "reference_en": "Sahih al-Bukhari 2311"
+        },
+        {
+          "id": "s8",
+          "text": "﴿آمَنَ الرَّسُولُ بِمَا أُنزِلَ إِلَيْهِ مِن رَّبِّهِ وَالْمُؤْمِنُونَ ۚ كُلٌّ آمَنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِّن رُّسُلِهِ ۚ وَقَالُوا سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ ۝ لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ ۗ رَبَّنَا لَا تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِن قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ ۖ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا ۚ أَنتَ مَوْلَانَا فَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ﴾",
+          "translation_en": "The Messenger has believed in what was revealed to him from his Lord, and so have the believers... (Surah Al-Baqarah 2:285–286).",
+          "count": 1,
+          "fadl_ar": "من قرأ الآيتين من آخر سورة البقرة في ليلة كفتاه.",
+          "fadl_en": "Whoever recites the last two verses of Surah Al-Baqarah at night, they will suffice them.",
+          "reference_ar": "رواه البخاري (٥٠٠٩) ومسلم (٨٠٧)",
+          "reference_en": "Al-Bukhari 5009 & Muslim 807"
+        },
+        {
+          "id": "s9",
+          "text": "اللَّهُمَّ إِنَّكَ خَلَقْتَ نَفْسِي وَأَنْتَ تَوَفَّاهَا، لَكَ مَمَاتُهَا وَمَحْيَاهَا، إِنْ أَحْيَيْتَهَا فَاحْفَظْهَا، وَإِنْ أَمَتَّهَا فَاغْفِرْ لَهَا. اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَافِيَةَ",
+          "translation_en": "O Allah, You created my soul and You take it back; unto You is its death and life. If You keep it alive, protect it; and if You cause it to die, forgive it. O Allah, I ask You for well-being.",
+          "count": 1,
+          "fadl_ar": "تسليم النفس لله عند النوم وسؤال الحفظ والمغفرة والعافية.",
+          "fadl_en": "Entrusting one's soul to Allah seeking protection, forgiveness, and well-being.",
+          "reference_ar": "رواه مسلم (٢٧١٢)",
+          "reference_en": "Sahih Muslim 2712"
+        },
+        {
+          "id": "s10",
+          "text": "اللَّهُمَّ رَبَّ السَّمَاوَاتِ السَّبْعِ وَرَبَّ الْأَرْضِ وَرَبَّ الْعَرْشِ الْعَظِيمِ، رَبَّنَا وَرَبَّ كُلِّ شَيْءٍ، فَالِقَ الْحَبِّ وَالنَّوَى، وَمُنْزِلَ التَّوْرَاةِ وَالْإِنْجِيلِ وَالْفُرْقَانِ، أَعُوذُ بِكَ مِنْ شَرِّ كُلِّ شَيْءٍ أَنْتَ آخِذٌ بِنَاصِيَتِهِ. اللَّهُمَّ أَنْتَ الْأَوَّلُ فَلَيْسَ قَبْلَكَ شَيْءٌ، وَأَنْتَ الْآخِرُ فَلَيْسَ بَعْدَكَ شَيْءٌ، وَأَنْتَ الظَّاهِرُ فَلَيْسَ فَوْقَكَ شَيْءٌ، وَأَنْتَ الْبَاطِنُ فَلَيْسَ دُونَكَ شَيْءٌ، اقْضِ عَنَّا الدَّيْنَ وَأَغْنِنَا مِنَ الْفَقْرِ",
+          "translation_en": "O Allah, Lord of the seven heavens, the earth, and the Mighty Throne... You are the First, the Last, the Apparent, and the Unapparent; settle our debts and enrich us from poverty.",
+          "count": 1,
+          "fadl_ar": "أمر النبي ﷺ بقولها عند أخذ المضجع على الشق الأيمن لقضاء الدين والغنى.",
+          "fadl_en": "Recommended upon lying on the right side seeking relief from debt and poverty.",
+          "reference_ar": "رواه مسلم (٢٧١٣)",
+          "reference_en": "Sahih Muslim 2713"
+        },
+        {
+          "id": "s11",
+          "text": "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَكَفَانَا وَآوَانَا، فَكَمْ مِمَّنْ لَا كَافِيَ لَهُ وَلَا مُؤْوِيَ",
+          "translation_en": "All praise is for Allah who fed us, gave us drink, sufficed us, and sheltered us; how many have none to suffice them or give them shelter.",
+          "count": 1,
+          "fadl_ar": "استشعار نعم الله وشكره عند الإيواء إلى الفراش.",
+          "fadl_en": "Gratitude for sustenance, sufficiency, and shelter before sleep.",
+          "reference_ar": "رواه مسلم (٢٧١٥)",
+          "reference_en": "Sahih Muslim 2715"
+        },
+        {
+          "id": "s12",
+          "text": "اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا، أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ",
+          "translation_en": "O Allah, Knower of the unseen and the seen, Creator of the heavens and earth: I seek refuge in You from the evil of myself, Satan and his traps, and from harming myself or any Muslim.",
+          "count": 1,
+          "fadl_ar": "دعاء الحفظ عند النوم وفي الصباح والمساء.",
+          "fadl_en": "Protection supplication recommended at sleep as well as morning and evening.",
+          "reference_ar": "رواه أبو داود (٥٠٦٧)",
+          "reference_en": "Abu Dawud 5067"
+        },
+        {
+          "id": "s13",
+          "text": "يَقْرَأُ سُورَةَ السَّجْدَةِ (الم تَنزِيلُ السَّجْدَةِ) وَسُورَةَ الْمُلْكِ (تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ).",
+          "translation_en": "Recite Surah As-Sajdah (Chapter 32) and Surah Al-Mulk (Chapter 67) before sleeping.",
+          "count": 1,
+          "fadl_ar": "كان النبي ﷺ لا ينام حتى يقرأ الم تنزيل وتبارك الذي بيده الملك.",
+          "fadl_en": "The Prophet ﷺ would not sleep until reciting Surahs As-Sajdah and Al-Mulk.",
+          "reference_ar": "رواه الترمذي (٢٨٩٢)",
+          "reference_en": "At-Tirmidhi 2892"
+        },
+        {
+          "id": "s14",
+          "text": "دُعَاءُ التَّقَلُّبِ لَيْلًا: لَا إِلَهَ إِلَّا اللَّهُ الْوَاحِدُ الْقَهَّارُ، رَبُّ السَّمَاوَاتِ وَالْأَرْضِ وَمَا بَيْنَهُمَا الْعَزِيزُ الْغَفَّارُ",
+          "translation_en": "When turning over at night: There is no deity except Allah, the One, the Prevailing, Lord of the heavens and earth and all between them, the Exalted in Might, the Perpetual Forgiver.",
+          "count": 1,
+          "fadl_ar": "يُقال إذا تقلب النائم من جنب إلى جنب في الليل.",
+          "fadl_en": "Said when rolling from side to side during the night.",
+          "reference_ar": "رواه الحاكم والنسائي في اليوم والليلة",
+          "reference_en": "Al-Hakim & An-Nasa'i"
+        },
+        {
+          "id": "s15",
+          "text": "دُعَاءُ الْفَزَعِ فِي النَّوْمِ وَمَنْ بُلِيَ بِالْوَحْشَةِ: أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ غَضَبِهِ وَعِقَابِهِ، وَشَرِّ عِبَادِهِ، وَمِنْ هَمَزَاتِ الشَّيَاطِينِ وَأَنْ يَحْضُرُونِ",
+          "translation_en": "For anxiety or fright in sleep: I seek refuge in the perfect words of Allah from His anger and punishment, the evil of His servants, and from the whisperings of devils and their presence.",
+          "count": 1,
+          "fadl_ar": "أمان وطمأنينة لمن فزع في نومه أو شعر بالوحشة.",
+          "fadl_en": "Reassurance and protection for one startled or uneasy during sleep.",
+          "reference_ar": "رواه أبو داود (٣٨٩٣) والترمذي",
+          "reference_en": "Abu Dawud 3893 & At-Tirmidhi"
+        },
+        {
+          "id": "s16",
+          "text": "مَا يَفْعَلُ مَنْ رَأَى الرُّؤْيَا أَوِ الْحُلُمَ: يَنْفُثُ عَنْ يَسَارِهِ ثَلَاثًا، وَيَسْتَعِيذُ بِاللَّهِ مِنَ الشَّيْطَانِ وَمِنْ شَرِّ مَا رَأَى (ثَلَاثَ مَرَّاتٍ)، وَلَا يُحَدِّثُ بِهَا أَحَدًا، وَيَتَحَوَّلُ عَنْ جَنْبِهِ الَّذِي كَانَ عَلَيْهِ.",
+          "translation_en": "Upon seeing a bad dream: blow lightly to the left three times, seek refuge in Allah from Satan and from the evil of what was seen three times, tell no one about it, and turn onto the other side.",
+          "count": 1,
+          "fadl_ar": "من فعل ذلك لم يضره الحلم بإذن الله.",
+          "fadl_en": "Following these Prophetic steps ensures a bad dream causes no harm.",
+          "reference_ar": "رواه مسلم (٢٢٦١)",
+          "reference_en": "Sahih Muslim 2261"
+        }
+      ]
+    },
+    {
+      "id": "waking",
+      "title_ar": "أذكار الاستيقاظ",
+      "title_en": "Waking Up",
+      "icon": "wb_twilight_rounded",
+      "isDaily": true,
+      "items": [
+        {
+          "id": "w1",
+          "text": "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",
+          "translation_en": "All praise is for Allah who gave us life after having taken it from us, and unto Him is the Resurrection.",
+          "count": 1,
+          "fadl_ar": "أول ما يُقال عند الاستيقاظ من النوم شكراً لله على نعمة الحياة.",
+          "fadl_en": "First words of gratitude upon waking from sleep.",
+          "reference_ar": "رواه البخاري (٦٣١٢)",
+          "reference_en": "Sahih al-Bukhari 6312"
+        },
+        {
+          "id": "w2",
+          "text": "الْحَمْدُ لِلَّهِ الَّذِي عَافَانِي فِي جَسَدِي، وَرَدَّ عَلَيَّ رُوحِي، وَأَذِنَ لِي بِذِكْرِهِ",
+          "translation_en": "All praise is for Allah who granted well-being to my body, returned my soul to me, and permitted me to remember Him.",
+          "count": 1,
+          "fadl_ar": "شكر على العافية والتمكن من الذكر والطاعة.",
+          "fadl_en": "Gratitude for health and the blessing of remembering Allah.",
+          "reference_ar": "رواه الترمذي (٣٤٠١)",
+          "reference_en": "At-Tirmidhi 3401"
+        },
+        {
+          "id": "w3",
+          "text": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ، رَبِّ اغْفِرْ لِي",
+          "translation_en": "None has the right to be worshipped except Allah alone... O Lord, forgive me.",
+          "count": 1,
+          "fadl_ar": "من تعارّ من الليل فقالها ثم دعا استُجيب له.",
+          "fadl_en": "Whoever wakes at night and says it, their supplication is answered.",
+          "reference_ar": "رواه البخاري (١١٥٤)",
+          "reference_en": "Sahih al-Bukhari 1154"
+        },
+        {
+          "id": "w4",
+          "text": "﴿إِنَّ فِي خَلْقِ السَّمَاوَاتِ وَالْأَرْضِ وَاخْتِلَافِ اللَّيْلِ وَالنَّهَارِ لَآيَاتٍ لِّأُولِي الْأَلْبَابِ ۝ الَّذِينَ يَذْكُرُونَ اللَّهَ قِيَامًا وَقُعُودًا وَعَلَىٰ جُنُوبِهِمْ وَيَتَفَكَّرُونَ فِي خَلْقِ السَّمَاوَاتِ وَالْأَرْضِ رَبَّنَا مَا خَلَقْتَ هَٰذَا بَاطِلًا سُبْحَانَكَ فَقِنَا عَذَابَ النَّارِ ۝ رَبَّنَا إِنَّكَ مَن تُدْخِلِ النَّارَ فَقَدْ أَخْزَيْتَهُ ۖ وَمَا لِلظَّالِمِينَ مِنْ أَنصَارٍ ۝ رَّبَّنَا إِنَّنَا سَمِعْنَا مُنَادِيًا يُنَادِي لِلْإِيمَانِ أَنْ آمِنُوا بِرَبِّكُمْ فَآمَنَّا ۚ رَبَّنَا فَاغْفِرْ لَنَا ذُنُوبَنَا وَكَفِّرْ عَنَّا سَيِّئَاتِنَا وَتَوَفَّنَا مَعَ الْأَبْرَارِ ۝ رَبَّنَا وَآتِنَا مَا وَعَدتَّنَا عَلَىٰ رُسُلِكَ وَلَا تُخْزِنَا يَوْمَ الْقِيَامَةِ ۗ إِنَّكَ لَا تُخْلِفُ الْمِيعَادَ ۝ فَاسْتَجَابَ لَهُمْ رَبُّهُمْ أَنِّي لَا أُضِيعُ عَمَلَ عَامِلٍ مِّنكُم مِّن ذَكَرٍ أَوْ أُنثَىٰ ۖ بَعْضُكُم مِّن بَعْضٍ ۖ فَالَّذِينَ هَاجَرُوا وَأُخْرِجُوا مِن دِيَارِهِمْ وَأُوذُوا فِي سَبِيلِي وَقَاتَلُوا وَقُتِلُوا لَأُكَفِّرَنَّ عَنْهُمْ سَيِّئَاتِهِمْ وَلَأُدْخِلَنَّهُمْ جَنَّاتٍ تَجْرِي مِن تَحْتِهَا الْأَنْهَارُ ثَوَابًا مِّنْ عِندِ اللَّهِ ۗ وَاللَّهُ عِندَهُ حُسْنُ الثَّوَابِ ۝ لَا يَغُرَّنَّكَ تَقَلُّبُ الَّذِينَ كَفَرُوا فِي الْبِلَادِ ۝ مَتَاعٌ قَلِيلٌ ثُمَّ مَأْوَاهُمْ جَهَنَّمُ ۚ وَبِئْسَ الْمِهَادُ ۝ لَٰكِنِ الَّذِينَ اتَّقَوْا رَبَّهُمْ لَهُمْ جَنَّاتٌ تَجْرِي مِن تَحْتِهَا الْأَنْهَارُ خَالِدِينَ فِيهَا نُزُلًا مِّنْ عِندِ اللَّهِ ۗ وَمَا عِندَ اللَّهِ خَيْرٌ لِّلْأَبْرَارِ ۝ وَإِنَّ مِنْ أَهْلِ الْكِتَابِ لَمَن يُؤْمِنُ بِاللَّهِ وَمَا أُنزِلَ إِلَيْكُمْ وَمَا أُنزِلَ إِلَيْهِمْ خَاشِعِينَ لِلَّهِ لَا يَشْتَرُونَ بِآيَاتِ اللَّهِ ثَمَنًا قَلِيلًا ۗ أُولَٰئِكَ لَهُمْ أَجْرُهُمْ عِندَ رَبِّهِمْ ۗ إِنَّ اللَّهَ سَرِيعُ الْحِسَابِ ۝ يَا أَيُّهَا الَّذِينَ آمَنُوا اصْبِرُوا وَصَابِرُوا وَرَابِطُوا وَاتَّقُوا اللَّهَ لَعَلَّكُمْ تُفْلِحُونَ﴾",
+          "translation_en": "Indeed, in the creation of the heavens and the earth and the alternation of the night and the day are signs for those of understanding... (Surah Ali 'Imran 3:190–200).",
+          "count": 1,
+          "fadl_ar": "كان النبي ﷺ إذا استيقظ من الليل قرأ العشر الأواخر من سورة آل عمران.",
+          "fadl_en": "The Prophet ﷺ recited the final verses of Surah Ali 'Imran upon waking at night.",
+          "reference_ar": "رواه البخاري (٤٥٦٩) ومسلم (٢٥٦)",
+          "reference_en": "Al-Bukhari 4569 & Muslim 256"
+        }
+      ]
+    },
+    {
+      "id": "quranic_duas",
+      "title_ar": "أدعية قرآنية",
+      "title_en": "Quranic Duas",
+      "icon": "menu_book_rounded",
+      "isDaily": false,
+      "items": [
+        {
+          "id": "q1",
+          "text": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+          "translation_en": "Our Lord, grant us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.",
+          "count": 1,
+          "fadl_ar": "أكثر دعاء كان يدعو به النبي ﷺ.",
+          "fadl_en": "The most frequent supplication recited by the Prophet ﷺ.",
+          "reference_ar": "سورة البقرة: ٢٠١",
+          "reference_en": "Surah Al-Baqarah 2:201"
+        },
+        {
+          "id": "q2",
+          "text": "رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً ۚ إِنَّكَ أَنتَ الْوَهَّابُ",
+          "translation_en": "Our Lord, let not our hearts deviate after You have guided us, and grant us from Yourself mercy. Indeed, You are the Bestower.",
+          "count": 1,
+          "fadl_ar": "دعاء الثبات على الهداية وطلب الرحمة.",
+          "fadl_en": "Prayer for steadfastness upon guidance and abundant mercy.",
+          "reference_ar": "سورة آل عمران: ٨",
+          "reference_en": "Surah Ali 'Imran 3:8"
+        },
+        {
+          "id": "q3",
+          "text": "رَبِّ اشْرَحْ لِي صَدْرِي ۝ وَيَسِّرْ لِي أَمْرِي ۝ وَاحْلُلْ عُقْدَةً مِّن لِّسَانِي ۝ يَفْقَهُوا قَوْلِي",
+          "translation_en": "My Lord, expand for me my chest, ease for me my task, and untie the knot from my tongue that they may understand my speech.",
+          "count": 1,
+          "fadl_ar": "دعاء نبي الله موسى عليه السلام لتيسير الأمور وانشراح الصدر.",
+          "fadl_en": "Prophet Musa's prayer for peace of heart and ease of affairs.",
+          "reference_ar": "سورة طه: ٢٥–٢٨",
+          "reference_en": "Surah Ta-Ha 20:25-28"
+        },
+        {
+          "id": "q4",
+          "text": "لَّا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ",
+          "translation_en": "There is no deity except You; exalted are You. Indeed, I have been of the wrongdoers.",
+          "count": 3,
+          "fadl_ar": "دعوة ذي النون: لم يدعُ بها مسلم في شيء قط إلا استجاب الله له.",
+          "fadl_en": "The prayer of Yunus: no Muslim invokes it in distress except Allah answers them.",
+          "reference_ar": "سورة الأنبياء: ٨٧",
+          "reference_en": "Surah Al-Anbiya 21:87"
+        },
+        {
+          "id": "q5",
+          "text": "رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِن ذُرِّيَّتِي ۚ رَبَّنَا وَتَقَبَّلْ دُعَاءِ",
+          "translation_en": "My Lord, make me an establisher of prayer, and from my descendants. Our Lord, and accept my supplication.",
+          "count": 1,
+          "fadl_ar": "دعاء إبراهيم عليه السلام للثبات على الصلاة ولصلاح الذرية.",
+          "fadl_en": "Prophet Ibrahim's supplication for steadfast prayer and righteous family.",
+          "reference_ar": "سورة إبراهيم: ٤٠",
+          "reference_en": "Surah Ibrahim 14:40"
+        },
+        {
+          "id": "q6",
+          "text": "رَّبِّ زِدْنِي عِلْمًا",
+          "translation_en": "My Lord, increase me in knowledge.",
+          "count": 3,
+          "fadl_ar": "طلب الزيادة في العلم النافع.",
+          "fadl_en": "Seeking beneficial knowledge.",
+          "reference_ar": "سورة طه: ١١٤",
+          "reference_en": "Surah Ta-Ha 20:114"
+        }
+      ]
+    },
+    {
+      "id": "prophetic_duas",
+      "title_ar": "أدعية نبوية",
+      "title_en": "Prophetic Duas",
+      "icon": "auto_awesome_rounded",
+      "isDaily": false,
+      "items": [
+        {
+          "id": "pr1",
+          "text": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى",
+          "translation_en": "O Allah, I ask You for guidance, piety, chastity, and self-sufficiency.",
+          "count": 1,
+          "fadl_ar": "دعاء نبوي جامع لخير الدنيا والآخرة.",
+          "fadl_en": "Comprehensive prayer for guidance, righteousness, and contentment.",
+          "reference_ar": "رواه مسلم (٢٧٢١)",
+          "reference_en": "Sahih Muslim 2721"
+        },
+        {
+          "id": "pr2",
+          "text": "يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ",
+          "translation_en": "O Turner of hearts, keep my heart firm upon Your religion.",
+          "count": 3,
+          "fadl_ar": "من أكثر أدعية النبي ﷺ.",
+          "fadl_en": "One of the most frequent supplications of the Prophet ﷺ.",
+          "reference_ar": "رواه الترمذي (٢١٤٠)",
+          "reference_en": "At-Tirmidhi 2140"
+        },
+        {
+          "id": "pr3",
+          "text": "اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",
+          "translation_en": "O Allah, You are Pardoning and You love to pardon, so pardon me.",
+          "count": 3,
+          "fadl_ar": "الدعاء المأثور في ليلة القدر وفي كل وقت.",
+          "fadl_en": "The cherished prayer recommended for Laylatul Qadr and always.",
+          "reference_ar": "رواه الترمذي وابن ماجه",
+          "reference_en": "At-Tirmidhi & Ibn Majah"
+        },
+        {
+          "id": "pr4",
+          "text": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ",
+          "translation_en": "O Allah, I seek refuge in You from anxiety and sorrow, weakness and laziness, miserliness and cowardice, the burden of debt and being overpowered by men.",
+          "count": 1,
+          "fadl_ar": "دعاء تفريج الهمّ والكرب وقضاء الدين.",
+          "fadl_en": "Powerful refuge from anxiety, grief, weakness, and debt.",
+          "reference_ar": "رواه البخاري (٦٣٦٩)",
+          "reference_en": "Sahih al-Bukhari 6369"
+        },
+        {
+          "id": "pr5",
+          "text": "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا",
+          "translation_en": "O Allah, I ask You for beneficial knowledge, wholesome provision, and deeds that are accepted.",
+          "count": 1,
+          "fadl_ar": "كان النبي ﷺ يقولها إذا سلّم من صلاة الفجر.",
+          "fadl_en": "Recited by the Prophet ﷺ after the Fajr prayer.",
+          "reference_ar": "رواه ابن ماجه (٩٢٥)",
+          "reference_en": "Ibn Majah 925"
+        }
+      ]
+    },
+    {
+      "id": "ruqyah",
+      "title_ar": "الرقية الشرعية",
+      "title_en": "Ruqyah Shariah",
+      "icon": "shield_rounded",
+      "isDaily": false,
+      "items": [
+        {
+          "id": "r1",
+          "text": "بِسْمِ اللَّهِ أَرْقِيكَ، مِنْ كُلِّ شَيْءٍ يُؤْذِيكَ، مِنْ شَرِّ كُلِّ نَفْسٍ أَوْ عَيْنِ حَاسِدٍ، اللَّهُ يَشْفِيكَ، بِسْمِ اللَّهِ أَرْقِيكَ",
+          "translation_en": "In the Name of Allah I perform Ruqyah for you from everything that harms you, from the evil of every soul or envious eye. May Allah heal you.",
+          "count": 3,
+          "fadl_ar": "رقية جبريل عليه السلام للنبي ﷺ.",
+          "fadl_en": "The Ruqyah with which Angel Jibril prayed for the Prophet ﷺ.",
+          "reference_ar": "رواه مسلم (٢١٨٦)",
+          "reference_en": "Sahih Muslim 2186"
+        },
+        {
+          "id": "r2",
+          "text": "اللَّهُمَّ رَبَّ النَّاسِ، أَذْهِبِ الْبَاسَ، اشْفِ أَنْتَ الشَّافِي، لَا شِفَاءَ إِلَّا شِفَاؤُكَ، شِفَاءً لَا يُغَادِرُ سَقَمًا",
+          "translation_en": "O Allah, Lord of mankind, remove the affliction and heal, for You are the Healer. There is no healing except Your healing — a healing that leaves no illness behind.",
+          "count": 3,
+          "fadl_ar": "كان النبي ﷺ يعوّذ به بعض أهله ويمسح بيده اليمنى.",
+          "fadl_en": "Prophetic healing supplication for sickness and pain.",
+          "reference_ar": "رواه البخاري ومسلم",
+          "reference_en": "Al-Bukhari & Muslim"
+        },
+        {
+          "id": "r3",
+          "text": "أَعُوذُ بِاللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ",
+          "translation_en": "I seek refuge in Allah and His power from the evil of what I feel and what I fear.",
+          "count": 7,
+          "fadl_ar": "توضع اليد على موضع الألم ويُقال بسم الله ثلاثاً ثم هذا الدعاء سبعاً.",
+          "fadl_en": "Place hand on the area of discomfort, say Bismillah 3 times, then this 7 times.",
+          "reference_ar": "رواه مسلم (٢٢٠٢)",
+          "reference_en": "Sahih Muslim 2202"
+        },
+        {
+          "id": "r4",
+          "text": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ، وَمِنْ كُلِّ عَيْنٍ لَامَّةٍ",
+          "translation_en": "I seek refuge in the perfect words of Allah from every devil and harmful creature, and from every envious eye.",
+          "count": 3,
+          "fadl_ar": "كان النبي ﷺ يعوّذ بها الحسن والحسين رضي الله عنهما.",
+          "fadl_en": "The protection supplication used for Al-Hasan and Al-Husayn.",
+          "reference_ar": "رواه البخاري (٣٣٧١)",
+          "reference_en": "Sahih al-Bukhari 3371"
+        }
+      ]
+    },
+    {
+      "id": "various_duas",
+      "title_ar": "أدعية متنوعة",
+      "title_en": "Various Duas",
+      "icon": "explore_rounded",
+      "isDaily": false,
+      "items": [
+        {
+          "id": "v1",
+          "text": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْخَيْرَ كُلَّهُ عَاجِلَهُ وَآجِلَهُ، مَا عَلِمْتُ مِنْهُ وَمَا لَمْ أَعْلَمْ، وَأَعُوذُ بِكَ مِنَ الشَّرِّ كُلِّهِ عَاجِلَهُ وَآجِلَهُ، مَا عَلِمْتُ مِنْهُ وَمَا لَمْ أَعْلَمْ",
+          "translation_en": "O Allah, I ask You for all that is good, in this world and in the Hereafter, what I know of it and what I do not know; and I seek refuge in You from all evil...",
+          "count": 1,
+          "fadl_ar": "دعاء الخروج من البيت والسفر والاستخارة وطلب الخير الشامل.",
+          "fadl_en": "All-encompassing prayer for good in all worldly and eternal matters.",
+          "reference_ar": "رواه ابن ماجه وأحمد",
+          "reference_en": "Ibn Majah & Ahmad"
+        },
+        {
+          "id": "v2",
+          "text": "بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+          "translation_en": "In the Name of Allah, I place my trust in Allah, and there is no power nor strength except through Allah.",
+          "count": 1,
+          "fadl_ar": "دعاء الخروج من المنزل: يُقال له هُديت وكُفيت ووُقيت.",
+          "fadl_en": "When leaving home: it is said 'You are guided, sufficed, and protected.'",
+          "reference_ar": "رواه أبو داود والترمذي",
+          "reference_en": "Abu Dawud & At-Tirmidhi"
+        },
+        {
+          "id": "v3",
+          "text": "سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ ۝ وَإِنَّا إِلَىٰ رَبِّنَا لَمُنقَلِبُونَ",
+          "translation_en": "Exalted is He who has subjected this to us, and we could not have otherwise subdued it. And indeed we, to our Lord, will surely return.",
+          "count": 1,
+          "fadl_ar": "دعاء ركوب الدابة والسفر والتنقل.",
+          "fadl_en": "Supplication when boarding a vehicle or beginning a journey.",
+          "reference_ar": "سورة الزخرف: ١٣–١٤",
+          "reference_en": "Surah Az-Zukhruf 43:13-14"
+        },
+        {
+          "id": "v4",
+          "text": "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ",
+          "translation_en": "All praise is for Allah who fed me this and provided it for me without any might or power from myself.",
+          "count": 1,
+          "fadl_ar": "دعاء بعد الطعام: غُفر له ما تقدم من ذنبه.",
+          "fadl_en": "After eating: past minor sins are forgiven.",
+          "reference_ar": "رواه أبو داود والترمذي",
+          "reference_en": "Abu Dawud & At-Tirmidhi"
+        },
+        {
+          "id": "v5",
+          "text": "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ",
+          "translation_en": "Glory be to You, O Allah, and praise be to You. I bear witness that there is no deity except You; I seek Your forgiveness and repent to You.",
+          "count": 1,
+          "fadl_ar": "كفّارة المجلس.",
+          "fadl_en": "Expiation at the conclusion of a gathering.",
+          "reference_ar": "رواه أبو داود والترمذي",
+          "reference_en": "Abu Dawud & At-Tirmidhi"
+        }
+      ]
+    },
+    {
+      "id": "restroom",
+      "title_ar": "أذكار الخلاء",
+      "title_en": "Restroom Azkar",
+      "icon": "wc_rounded",
+      "isDaily": true,
+      "items": [
+        {
+          "id": "rt1",
+          "text": "دُخُولُ الْخَلَاءِ: [بِسْمِ اللَّهِ] اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبْثِ وَالْخَبَائِثِ",
+          "translation_en": "Entering the restroom: [In the Name of Allah] O Allah, I seek refuge in You from male and female unclean spirits.",
+          "count": 1,
+          "fadl_ar": "ستر وحماية من أذى الشياطين عند دخول الخلاء.",
+          "fadl_en": "Protection and modesty when entering the restroom.",
+          "reference_ar": "رواه البخاري (١٤٢) ومسلم (٣٧٥)",
+          "reference_en": "Al-Bukhari 142 & Muslim 375"
+        },
+        {
+          "id": "rt2",
+          "text": "الْخُرُوجُ مِنَ الْخَلَاءِ: غُفْرَانَكَ",
+          "translation_en": "Leaving the restroom: I seek Your forgiveness.",
+          "count": 1,
+          "fadl_ar": "سنة ثابتة عن النبي ﷺ عند الخروج من الخلاء.",
+          "fadl_en": "Authentic Sunnah when exiting the restroom.",
+          "reference_ar": "رواه أبو داود (٣٠) والترمذي (٧)",
+          "reference_en": "Abu Dawud 30 & At-Tirmidhi 7"
+        }
+      ]
+    },
+    {
+      "id": "clothing",
+      "title_ar": "لبس الثوب وخلعه",
+      "title_en": "Dressing & Undressing",
+      "icon": "checkroom_rounded",
+      "isDaily": true,
+      "items": [
+        {
+          "id": "cl1",
+          "text": "الْحَمْدُ لِلَّهِ الَّذِي كَسَانِي هَذَا الثَّوْبَ وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ",
+          "translation_en": "All praise is for Allah who clothed me with this garment and provided it for me without any might or power from myself.",
+          "count": 1,
+          "fadl_ar": "من قالها عند لبس الثوب غُفر له ما تقدم من ذنبه.",
+          "fadl_en": "Past minor sins are forgiven for the one who says this when dressing.",
+          "reference_ar": "رواه أبو داود (٤٠٢٣) والترمذي",
+          "reference_en": "Abu Dawud 4023 & At-Tirmidhi"
+        },
+        {
+          "id": "cl2",
+          "text": "إِذَا وَضَعَ (خَلَعَ) ثَوْبَهُ: بِسْمِ اللَّهِ",
+          "translation_en": "When removing clothing: In the Name of Allah.",
+          "count": 1,
+          "fadl_ar": "ستر ما بين أعين الجن وعورات بني آدم.",
+          "fadl_en": "A screen between the eyes of jinn and human modesty.",
+          "reference_ar": "رواه الترمذي (٦٠٦)",
+          "reference_en": "At-Tirmidhi 606"
+        },
+        {
+          "id": "cl3",
+          "text": "دُعَاءُ لُبْسِ الثَّوْبِ الْجَدِيدِ: اللَّهُمَّ لَكَ الْحَمْدُ أَنْتَ كَسَوْتَنِيهِ، أَسْأَلُكَ مِنْ خَيْرِهِ وَخَيْرِ مَا صُنِعَ لَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّهِ وَشَرِّ مَا صُنِعَ لَهُ",
+          "translation_en": "O Allah, to You is all praise, You have clothed me with it. I ask You for its goodness and the goodness of what it was made for, and seek refuge from its evil.",
+          "count": 1,
+          "fadl_ar": "سنة نبوية لشكر نعمة اللباس الجديد.",
+          "fadl_en": "Prophetic supplication of gratitude for new clothing.",
+          "reference_ar": "رواه أبو داود (٤٠٢٠) والترمذي",
+          "reference_en": "Abu Dawud 4020 & At-Tirmidhi"
+        }
+      ]
+    },
+    {
+      "id": "wudu",
+      "title_ar": "أذكار الوضوء",
+      "title_en": "Ablution (Wudu)",
+      "icon": "water_drop_rounded",
+      "isDaily": true,
+      "items": [
+        {
+          "id": "wu1",
+          "text": "قَبْلَ الْوُضُوءِ: بِسْمِ اللَّهِ",
+          "translation_en": "Before Wudu: In the Name of Allah.",
+          "count": 1,
+          "fadl_ar": "افتتاح الوضوء بذكر الله تعالى.",
+          "fadl_en": "Beginning ablution with the remembrance of Allah.",
+          "reference_ar": "رواه أبو داود (١٠١) وابن ماجه",
+          "reference_en": "Abu Dawud 101 & Ibn Majah"
+        },
+        {
+          "id": "wu2",
+          "text": "بَعْدَ الْوُضُوءِ: أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",
+          "translation_en": "After Wudu: I bear witness that none has the right to be worshipped except Allah alone without partner, and I bear witness that Muhammad is His servant and Messenger.",
+          "count": 1,
+          "fadl_ar": "فُتحت له أبواب الجنة الثمانية يدخل من أيها شاء.",
+          "fadl_en": "All eight gates of Paradise are opened for the one who says it after Wudu.",
+          "reference_ar": "رواه مسلم (٢٣٤)",
+          "reference_en": "Sahih Muslim 234"
+        },
+        {
+          "id": "wu3",
+          "text": "بَعْدَ الْوُضُوءِ: اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ",
+          "translation_en": "After Wudu: O Allah, make me among those who constantly repent and make me among those who purify themselves.",
+          "count": 1,
+          "fadl_ar": "تتمة الذكر المأثور بعد الفراغ من الوضوء.",
+          "fadl_en": "Supplication for repentance and spiritual purity after Wudu.",
+          "reference_ar": "رواه الترمذي (٥٥)",
+          "reference_en": "At-Tirmidhi 55"
+        },
+        {
+          "id": "wu4",
+          "text": "بَعْدَ الْوُضُوءِ: سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ",
+          "translation_en": "After Wudu: Glory be to You, O Allah, and praise be to You. I bear witness that none has the right to be worshipped except You; I seek Your forgiveness and repent to You.",
+          "count": 1,
+          "fadl_ar": "يُختم عليها بخاتم فلا يُكسر إلى يوم القيامة.",
+          "fadl_en": "Sealed with a seal that is not broken until the Day of Resurrection.",
+          "reference_ar": "رواه النسائي في اليوم والليلة",
+          "reference_en": "An-Nasa'i"
+        }
+      ]
+    },
+    {
+      "id": "home_entry",
+      "title_ar": "دخول المنزل والخروج",
+      "title_en": "Entering & Leaving Home",
+      "icon": "home_rounded",
+      "isDaily": true,
+      "items": [
+        {
+          "id": "he1",
+          "text": "دُخُولُ الْمَنْزِلِ: بِسْمِ اللَّهِ وَلَجْنَا، وَبِسْمِ اللَّهِ خَرَجْنَا، وَعَلَى اللَّهِ رَبِّنَا تَوَكَّلْنَا، ثُمَّ لِيُسَلِّمْ عَلَى أَهْلِهِ",
+          "translation_en": "Entering home: In the Name of Allah we enter, in the Name of Allah we leave, and upon Allah our Lord we rely; then greet one's family with Salam.",
+          "count": 1,
+          "fadl_ar": "إذا دخل الرجل بيته فذكر الله عند دخوله وعند طعامه قال الشيطان: لا مبيت لكم ولا عشاء.",
+          "fadl_en": "Mentioning Allah upon entering home denies Satan shelter there.",
+          "reference_ar": "رواه مسلم (٢٠١٨) وأبو داود",
+          "reference_en": "Sahih Muslim 2018 & Abu Dawud"
+        },
+        {
+          "id": "he2",
+          "text": "الْخُرُوجُ مِنَ الْمَنْزِلِ: بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ أَنْ أَضِلَّ، أَوْ أُضَلَّ، أَوْ أَزِلَّ، أَوْ أُزَلَّ، أَوْ أَظْلِمَ، أَوْ أُظْلَمَ، أَوْ أَجْهَلَ، أَوْ يُجْهَلَ عَلَيَّ",
+          "translation_en": "Leaving home: In the Name of Allah, I trust in Allah; there is no power nor strength except through Allah. O Allah, I seek refuge in You from misguiding or being misguided, slipping, oppressing or being oppressed, acting ignorantly or being treated ignorantly.",
+          "count": 1,
+          "fadl_ar": "يُقال له: هُديت وكُفيت ووُقيت، وتنحّى عنه الشيطان.",
+          "fadl_en": "It is said: 'You are guided, sufficed, and protected,' and Satan turns away.",
+          "reference_ar": "رواه أبو داود (٥٠٩٤–٥٠٩٥) والترمذي",
+          "reference_en": "Abu Dawud 5094–5095 & At-Tirmidhi"
+        }
+      ]
+    },
+    {
+      "id": "mosque_entry",
+      "title_ar": "المسجد دخول وخروج",
+      "title_en": "Entering & Leaving Mosque",
+      "icon": "door_front_door_rounded",
+      "isDaily": true,
+      "items": [
+        {
+          "id": "mq1",
+          "text": "دُخُولُ الْمَسْجِدِ (يَبْدَأُ بِرِجْلِهِ الْيُمْنَى): أَعُوذُ بِاللَّهِ الْعَظِيمِ، وَبِوَجْهِهِ الْكَرِيمِ، وَسُلْطَانِهِ الْقَدِيمِ، مِنَ الشَّيْطَانِ الرَّجِيمِ، بِسْمِ اللَّهِ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، اللَّهُمَّ اغْفِرْ لِي ذُنُوبِي، وَافْتَحْ لِي أَبْوَابَ رَحْمَتِكَ",
+          "translation_en": "Entering the mosque (right foot first): I seek refuge in Allah the Almighty from the accursed Satan. In the Name of Allah, peace and blessings upon the Messenger of Allah. O Allah, forgive my sins and open for me the gates of Your mercy.",
+          "count": 1,
+          "fadl_ar": "حُفظ من الشيطان سائر اليوم وافتُتحت له أبواب الرحمة.",
+          "fadl_en": "Protected from Satan for the rest of the day while seeking Allah's mercy.",
+          "reference_ar": "رواه مسلم (٧١٣) وأبو داود (٤٦٦)",
+          "reference_en": "Sahih Muslim 713 & Abu Dawud 466"
+        },
+        {
+          "id": "mq2",
+          "text": "الْخُرُوجُ مِنَ الْمَسْجِدِ (يَبْدَأُ بِرِجْلِهِ الْيُسْرَى): بِسْمِ اللَّهِ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ، اللَّهُمَّ اعْصِمْنِي مِنَ الشَّيْطَانِ الرَّجِيمِ",
+          "translation_en": "Leaving the mosque (left foot first): In the Name of Allah, peace and blessings upon the Messenger of Allah. O Allah, I ask You from Your bounty; O Allah, protect me from the accursed Satan.",
+          "count": 1,
+          "fadl_ar": "سؤال الفضل والرزق والعصمة عند الخروج من بيت الله.",
+          "fadl_en": "Asking for Allah's bounty and protection when departing the mosque.",
+          "reference_ar": "رواه مسلم (٧١٣) وابن ماجه (٧٧٣)",
+          "reference_en": "Sahih Muslim 713 & Ibn Majah 773"
+        }
+      ]
+    },
+    {
+      "id": "walking_mosque",
+      "title_ar": "المشي إلى المسجد",
+      "title_en": "Walking to the Mosque",
+      "icon": "directions_walk_rounded",
+      "isDaily": true,
+      "items": [
+        {
+          "id": "wm1",
+          "text": "اللَّهُمَّ اجْعَلْ فِي قَلْبِي نُورًا، وَفِي لِسَانِي نُورًا، وَفِي سَمْعِي نُورًا، وَفِي بَصَرِي نُورًا، وَمِنْ فَوْقِي نُورًا، وَمِنْ تَحْتِي نُورًا، وَعَنْ يَمِينِي نُورًا، وَعَنْ شِمَالِي نُورًا، وَمِنْ أَمَامِي نُورًا، وَمِنْ خَلْفِي نُورًا، وَاجْعَلْ فِي نَفْسِي نُورًا، وَأَعْظِمْ لِي نُورًا، وَعَظِّمْ لِي نُورًا، وَاجْعَلْ لِي نُورًا، وَاجْعَلْنِي نُورًا، اللَّهُمَّ أَعْطِنِي نُورًا، وَاجْعَلْ فِي عَصَبِي نُورًا، وَفِي لَحْمِي نُورًا، وَفِي دَمِي نُورًا، وَفِي شَعْرِي نُورًا، وَفِي بَشَرِي نُورًا، اللَّهُمَّ اجْعَلْ لِي نُورًا فِي قَبْرِي وَنُورًا فِي عِظَامِي، وَزِدْنِي نُورًا، وَزِدْنِي نُورًا، وَزِدْنِي نُورًا، وَهَبْ لِي نُورًا عَلَى نُورٍ",
+          "translation_en": "O Allah, place light in my heart, on my tongue, in my hearing, in my sight, above me, below me, to my right and left, before and behind me, in my soul, nerves, flesh, blood, hair, skin, grave, and bones — increase me in light upon light.",
+          "count": 1,
+          "fadl_ar": "دعاء النور المأثور عن النبي ﷺ عند خروجه إلى الصلاة.",
+          "fadl_en": "The sublime supplication for light recited by the Prophet ﷺ walking to prayer.",
+          "reference_ar": "رواه البخاري (٦٣١٦) ومسلم (٧٦٣)",
+          "reference_en": "Al-Bukhari 6316 & Muslim 763"
+        }
+      ]
+    },
+    {
+      "id": "food_drink",
+      "title_ar": "الأكل والشرب",
+      "title_en": "Eating & Drinking",
+      "icon": "restaurant_rounded",
+      "isDaily": true,
+      "items": [
+        {
+          "id": "fd1",
+          "text": "قَبْلَ الطَّعَامِ: بِسْمِ اللَّهِ. فَإِنْ نَسِيَ فِي أَوَّلِهِ فَلْيَقُلْ: بِسْمِ اللَّهِ فِي أَوَّلِهِ وَآخِرِهِ",
+          "translation_en": "Before eating: In the Name of Allah. If forgotten at the start: In the Name of Allah at its beginning and its end.",
+          "count": 1,
+          "fadl_ar": "البركة في الطعام ومنع الشيطان من مشاركته.",
+          "fadl_en": "Brings blessing to the meal and keeps Satan from sharing it.",
+          "reference_ar": "رواه أبو داود (٣٧٦٧) والترمذي",
+          "reference_en": "Abu Dawud 3767 & At-Tirmidhi"
+        },
+        {
+          "id": "fd2",
+          "text": "دُعَاءُ الْبَرَكَةِ: اللَّهُمَّ بَارِكْ لَنَا فِيهِ وَأَطْعِمْنَا خَيْرًا مِنْهُ. (وَفِي اللَّبَنِ): اللَّهُمَّ بَارِكْ لَنَا فِيهِ وَزِدْنَا مِنْهُ",
+          "translation_en": "O Allah, bless it for us and feed us what is better than it. (And for milk): O Allah, bless it for us and grant us more of it.",
+          "count": 1,
+          "fadl_ar": "طلب البركة والخير في الطعام والشراب.",
+          "fadl_en": "Seeking blessing and goodness in food and drink.",
+          "reference_ar": "رواه أبو داود (٣٧٣٠) والترمذي",
+          "reference_en": "Abu Dawud 3730 & At-Tirmidhi"
+        },
+        {
+          "id": "fd3",
+          "text": "بَعْدَ الطَّعَامِ: الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا، وَرَزَقَنِيهِ، مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ",
+          "translation_en": "After eating: All praise is for Allah who fed me this and provided it for me without any might or power from myself.",
+          "count": 1,
+          "fadl_ar": "غُفر له ما تقدم من ذنبه.",
+          "fadl_en": "Past minor sins are forgiven.",
+          "reference_ar": "رواه أبو داود (٤٠٢٣) والترمذي",
+          "reference_en": "Abu Dawud 4023 & At-Tirmidhi"
+        },
+        {
+          "id": "fd4",
+          "text": "بَعْدَ الطَّعَامِ: الْحَمْدُ لِلَّهِ حَمْدًا كَثِيرًا طَيِّبًا مُبَارَكًا فِيهِ، غَيْرَ مَكْفِيٍّ وَلَا مُوَدَّعٍ، وَلَا مُسْتَغْنًى عَنْهُ رَبَّنَا",
+          "translation_en": "All praise is for Allah — abundant, pure, blessed praise — never abandoned, never forsaken, nor ever dispensed with, our Lord.",
+          "count": 1,
+          "fadl_ar": "كان النبي ﷺ يقولها إذا رفع مائدته.",
+          "fadl_en": "Recited by the Prophet ﷺ upon finishing a meal.",
+          "reference_ar": "رواه البخاري (٥٤٥٨)",
+          "reference_en": "Sahih al-Bukhari 5458"
+        }
+      ]
+    },
+    {
+      "id": "riding",
+      "title_ar": "أذكار الركوب",
+      "title_en": "Riding & Travel",
+      "icon": "directions_car_rounded",
+      "isDaily": true,
+      "items": [
+        {
+          "id": "rd1",
+          "text": "بِسْمِ اللَّهِ، وَالْحَمْدُ لِلَّهِ، ﴿سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ ۝ وَإِنَّا إِلَىٰ رَبِّنَا لَمُنقَلِبُونَ﴾، الْحَمْدُ لِلَّهِ (٣)، اللَّهُ أَكْبَرُ (٣)، سُبْحَانَكَ اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي فَاغْفِرْ لِي؛ فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
+          "translation_en": "In the Name of Allah, all praise is for Allah. Exalted is He who subjected this to us... Alhamdulillah (3x), Allahu Akbar (3x). Glory be to You, O Allah, I have wronged myself so forgive me, for none forgives sins except You.",
+          "count": 1,
+          "fadl_ar": "ذكر الركوب الكامل الذي علّمه النبي ﷺ لأصحابه.",
+          "fadl_en": "The complete boarding and travel remembrance taught by the Prophet ﷺ.",
+          "reference_ar": "رواه أبو داود (٢٦٠٢) والترمذي (٣٤٤٦)",
+          "reference_en": "Abu Dawud 2602 & At-Tirmidhi 3446"
+        }
+      ]
+    },
+    {
+      "id": "witr_qunut",
+      "title_ar": "دعاء القنوت والوتر",
+      "title_en": "Witr & Qunut Duas",
+      "icon": "dark_mode_rounded",
+      "isDaily": true,
+      "items": [
+        {
+          "id": "wq1",
+          "text": "اللَّهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ، وَعَافِنِي فِيمَنْ عَافَيْتَ، وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ، وَبَارِكْ لِي فِيمَا أَعْطَيْتَ، وَقِنِي شَرَّ مَا قَضَيْتَ، فَإِنَّكَ تَقْضِي وَلَا يُقْضَى عَلَيْكَ، إِنَّهُ لَا يَذِلُّ مَنْ وَالَيْتَ، وَلَا يَعِزُّ مَنْ عَادَيْتَ، تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ",
+          "translation_en": "O Allah, guide me among those You have guided, grant me well-being among those You have pardoned, take me into Your care among those You have cared for, bless me in what You have given, and protect me from the evil of what You have decreed. Surely You decree and none decrees against You; blessed are You, our Lord, and Exalted.",
+          "count": 1,
+          "fadl_ar": "دعاء القنوت الذي علّمه النبي ﷺ للحسن بن علي رضي الله عنهما في صلاة الوتر.",
+          "fadl_en": "The authentic Qunut supplication taught by the Prophet ﷺ to Al-Hasan ibn Ali for Witr prayer.",
+          "reference_ar": "رواه أبو داود (١٤٢٥) والترمذي (٤٦٤)",
+          "reference_en": "Abu Dawud 1425 & At-Tirmidhi 464"
+        },
+        {
+          "id": "wq2",
+          "text": "سُبْحَانَ الْمَلِكِ الْقُدُّوسِ (ثلاثاً، ويمدّ بها صوته في الثالثة، ويقول:) رَبِّ الْمَلَائِكَةِ وَالرُّوحِ",
+          "translation_en": "Glory be to the Sovereign, the Most Holy (three times, raising and lengthening the voice on the third), Lord of the angels and the Spirit.",
+          "count": 3,
+          "fadl_ar": "كان النبي ﷺ يقولها ثلاث مرات عقب السلام من صلاة الوتر.",
+          "fadl_en": "Recited three times by the Prophet ﷺ immediately after completing Witr prayer.",
+          "reference_ar": "رواه أبو داود (١٤٣٠) والنسائي (١٦٩٩)",
+          "reference_en": "Abu Dawud 1430 & An-Nasa'i 1699"
+        }
+      ]
+    },
+    {
+      "id": "fasting_duas",
+      "title_ar": "أدعية الصيام والإفطار",
+      "title_en": "Fasting & Iftar Duas",
+      "icon": "brightness_3_rounded",
+      "isDaily": true,
+      "items": [
+        {
+          "id": "fs1",
+          "text": "ذَهَبَ الظَّمَأُ، وَابْتَلَّتِ الْعُرُوقُ، وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ",
+          "translation_en": "The thirst has gone, the veins are moistened, and the reward is confirmed, if Allah wills.",
+          "count": 1,
+          "fadl_ar": "كان النبي ﷺ يقولها إذا أفطر.",
+          "fadl_en": "Recited by the Prophet ﷺ when breaking his fast.",
+          "reference_ar": "رواه أبو داود (٢٣٥٧)",
+          "reference_en": "Abu Dawud 2357"
+        },
+        {
+          "id": "fs2",
+          "text": "اللَّهُمَّ إِنِّي أَسْأَلُكَ بِرَحْمَتِكَ الَّتِي وَسِعَتْ كُلَّ شَيْءٍ أَنْ تَغْفِرَ لِي",
+          "translation_en": "O Allah, I ask You by Your mercy which encompasses all things to forgive me.",
+          "count": 1,
+          "fadl_ar": "للصائم عند فطره دعوة ما تُردّ، ومن المأثور سؤال الله المغفرة برحمته الواسعة.",
+          "fadl_en": "A fasting person's supplication at breaking fast is answered; asking forgiveness through Allah's all-encompassing mercy.",
+          "reference_ar": "رواه ابن ماجه (١٧٥٣)",
+          "reference_en": "Ibn Majah 1753"
+        }
+      ]
+    }
+  ]
+}

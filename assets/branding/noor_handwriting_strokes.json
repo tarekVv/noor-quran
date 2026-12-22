@@ -1,0 +1,106 @@
+{
+  "version": 2,
+  "viewBox": { "width": 1024, "height": 1024 },
+  "durationMs": 3200,
+  "emblemAsset": "assets/branding/noor_emblem.svg",
+  "emblemRasterFallback": "assets/branding/splash_logo.png",
+  "palette": {
+    "backgroundCenter": "#071A29",
+    "backgroundEdge": "#000000",
+    "inkColor": "#FFE9A6"
+  },
+  "blendMode": "dstIn",
+  "description": "Two-phase ordered centerline brush-reveal strokes writing all Noor (نور) letter bodies FIRST (0.00-0.66), then placing dots and Tashkeel including the Quranic Qaf wavy Maddah (~) AFTERWARDS (0.69-1.00). All coordinates match noor_emblem.svg (1024x1024).",
+  "strokes": [
+    {
+      "id": "noon_bowl",
+      "phase": "word",
+      "group": "letter-noon",
+      "label": "Noon bowl (top-right serif down around bowl to left horn)",
+      "start": 0.00,
+      "end": 0.22,
+      "width": 92,
+      "d": "M 566 256 C 588 308 594 374 550 422 C 502 472 414 484 360 442 C 314 406 312 344 338 304"
+    },
+    {
+      "id": "qaf_loop_and_sweep",
+      "phase": "word",
+      "group": "letter-qaf-sad",
+      "label": "Qaf head loop descending powerfully into lower sweep",
+      "start": 0.22,
+      "end": 0.44,
+      "width": 120,
+      "d": "M 696 516 C 756 520 770 598 712 664 C 646 738 518 764 446 708 C 414 684 410 626 424 576"
+    },
+    {
+      "id": "qaf_neck_fill",
+      "phase": "word",
+      "group": "letter-qaf-sad",
+      "label": "Tight inner shoulder seal for Qaf neck",
+      "start": 0.36,
+      "end": 0.42,
+      "width": 68,
+      "d": "M 664 584 L 708 584"
+    },
+    {
+      "id": "sad_loop_and_tail",
+      "phase": "word",
+      "group": "letter-qaf-sad",
+      "label": "Sad crest loop sweeping across base into deep bowl and rising 9 o'clock tip",
+      "start": 0.42,
+      "end": 0.66,
+      "width": 120,
+      "d": "M 498 544 C 542 466 644 468 642 528 C 640 584 532 582 478 556 C 458 618 408 692 328 676 C 254 662 248 566 286 446"
+    },
+    {
+      "id": "noon_dot",
+      "phase": "tashkeel",
+      "group": "letter-noon",
+      "label": "Noon diamond dot",
+      "start": 0.69,
+      "end": 0.75,
+      "width": 74,
+      "d": "M 438 258 L 490 296"
+    },
+    {
+      "id": "qaf_dots",
+      "phase": "tashkeel",
+      "group": "letter-qaf-sad",
+      "label": "Qaf twin diamond dots (right-to-left)",
+      "start": 0.74,
+      "end": 0.80,
+      "width": 76,
+      "d": "M 754 458 L 656 432"
+    },
+    {
+      "id": "qaf_maddah",
+      "phase": "tashkeel",
+      "group": "tashkeel-ornaments",
+      "label": "Quranic Qaf wavy Maddah and floating ornamental curl (right-to-left)",
+      "start": 0.79,
+      "end": 0.89,
+      "width": 112,
+      "d": "M 768 358 C 742 380 714 352 688 344 C 664 344 642 374 624 402"
+    },
+    {
+      "id": "tashkeel_ihmal",
+      "phase": "tashkeel",
+      "group": "tashkeel-ornaments",
+      "label": "Left ihmal chevron (علامة الإهمال)",
+      "start": 0.88,
+      "end": 0.94,
+      "width": 54,
+      "d": "M 328 544 L 358 600 L 386 544"
+    },
+    {
+      "id": "tashkeel_mini_sad",
+      "phase": "tashkeel",
+      "group": "tashkeel-ornaments",
+      "label": "Miniature Sad glide tucked inside Qaf bowl",
+      "start": 0.93,
+      "end": 1.00,
+      "width": 64,
+      "d": "M 642 614 C 626 632 586 646 508 686"
+    }
+  ]
+}

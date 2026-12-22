@@ -1,0 +1,77 @@
+name: Build Noor iOS (.ipa)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "lib/**"
+      - "ios/**"
+      - "assets/**"
+      - "pubspec.yaml"
+      - "pubspec.lock"
+
+jobs:
+  build-ios-ipa:
+    name: Build iOS Release (.ipa)
+    runs-on: macos-15
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter (stable)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Show environment info
+        run: |
+          flutter --version
+          xcodebuild -version
+
+      - name: Install dependencies & generate localizations
+        run: |
+          flutter pub get
+          flutter gen-l10n
+
+      - name: Analyze & run tests
+        run: |
+          flutter analyze --no-fatal-infos
+          flutter test test/unit_tests.dart test/widget_responsive_test.dart test/mobile_platform_test.dart
+
+      - name: Build iOS release app (unsigned for Sideloadly / AltStore)
+        run: |
+          flutter build ios --release --no-codesign
+
+      - name: Verify iOS bundle integrity (PrivacyInfo, Info.plist, ar/en labels)
+        run: |
+          APP_DIR="build/ios/iphoneos/Runner.app"
+          test -d "$APP_DIR"
+          test -f "$APP_DIR/PrivacyInfo.xcprivacy"
+          test -f "$APP_DIR/ar.lproj/InfoPlist.strings"
+          test -f "$APP_DIR/en.lproj/InfoPlist.strings"
+          plutil -lint "$APP_DIR/Info.plist"
+          echo "Verified PrivacyInfo.xcprivacy, ar/en InfoPlist.strings, and valid Info.plist"
+
+      - name: Package unsigned .ipa
+        run: |
+          mkdir -p release Payload
+          cp -R build/ios/iphoneos/Runner.app Payload/Runner.app
+          zip -qry release/Noor-v1.0.0-unsigned.ipa Payload
+          rm -rf Payload
+          ls -lh release/Noor-v1.0.0-unsigned.ipa
+
+      - name: Upload unsigned .ipa artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Noor-iOS-IPA
+          path: release/Noor-v1.0.0-unsigned.ipa
+          retention-days: 30
+
+      # Optional: To build a signed App Store / TestFlight .ipa automatically,
+      # add your Apple Distribution .p12 certificate and provisioning profile
+      # as GitHub Actions Secrets and run `flutter build ipa --release`.
