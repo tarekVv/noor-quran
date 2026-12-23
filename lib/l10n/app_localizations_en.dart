@@ -899,4 +899,17 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get wordCommonFallback =>
       'Common clear Arabic word — see the full simplified tafsir below.';
+
+  @override
+  String get flexPagesBadge => 'Flex Pages';
+
+  @override
+  String get ayahOptions => 'Ayah Options';
+
+  @override
+  String get fullTafsir => 'Full Tafsir';
+
+  @override
+  String get holdWordHint =>
+      'Long-press any word for its meaning, or tap an ayah number for ayah options';
 }
