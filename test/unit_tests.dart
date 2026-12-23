@@ -583,6 +583,23 @@ void main() {
         expect(idx, greaterThanOrEqualTo(prevPageIdx));
         prevPageIdx = idx;
       }
+
+      // Benchmark fresh re-pagination (zero-RegExp pre-tokenized fast path)
+      FlexMushafPaginator.clearCache();
+      final sw = Stopwatch()..start();
+      final bench = FlexMushafPaginator.paginateSync(
+        ayahs: ayahs,
+        usableWidth: 349,
+        usableHeight: 680,
+        fontScale: 1.35,
+      );
+      sw.stop();
+      expect(bench.pageCount, greaterThan(604));
+      expect(
+        sw.elapsedMilliseconds,
+        lessThan(150),
+        reason: 'Full 6,236-ayah re-pagination took ${sw.elapsedMilliseconds}ms',
+      );
     });
   });
 }

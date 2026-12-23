@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="نور" />
-  <title>نور | Noor — القرآن الكريم والسنة والأذكار والإذاعات</title>
+  <title>نور | Noor — تحميل التطبيق</title>
   <style>
     :root {
       --navy: #071A29;
@@ -180,56 +180,6 @@
       color: var(--cream);
     }
 
-    .sources-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .source-card {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px 12px;
-      padding: 10px 14px;
-      border-radius: 12px;
-      background: rgba(7, 26, 41, 0.62);
-      border: 1px solid rgba(255, 233, 166, 0.16);
-      text-decoration: none;
-      color: var(--cream);
-      font-size: 13px;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-
-    a.source-card:hover {
-      border-color: rgba(255, 233, 166, 0.45);
-      background: rgba(15, 46, 70, 0.85);
-    }
-
-    .source-name {
-      font-weight: 600;
-      color: var(--cream);
-    }
-
-    .source-url {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 11px;
-      color: var(--gold);
-      direction: ltr;
-      text-align: left;
-      white-space: nowrap;
-      overflow-wrap: anywhere;
-    }
-
-    .source-desc {
-      display: block;
-      font-size: 11.5px;
-      color: var(--muted);
-      font-weight: 400;
-    }
-
     .en-note {
       margin-top: 16px;
       padding: 12px 14px;
@@ -276,7 +226,7 @@
 
     <a class="btn btn-primary" href="https://github.com/tarekVv/noor-quran/releases/latest/download/Noor-v1.0.0.apk" download="Noor-v1.0.0.apk" target="_blank" rel="noopener noreferrer">
       <span class="btn-title">⬇ تحميل تطبيق أندرويد (APK)</span>
-      <span class="btn-meta">Noor-v1.0.0.apk • 66.17 MB • GitHub Releases • R8 Hardened • Android 6.0+ (API 23+)</span>
+      <span class="btn-meta">Noor-v1.0.0.apk • 66.08 MB • GitHub Releases • R8 Hardened • Android 6.0+ (API 23+)</span>
     </a>
 
     <a class="btn btn-secondary" href="./">
@@ -299,110 +249,6 @@
         <li><strong>فوراً عبر Safari:</strong> افتح زر <strong>فتح التطبيق مباشرة على الويب</strong> في <strong>Safari</strong>، ثم اضغط المشاركة ← <strong>«إضافة إلى الشاشة الرئيسية» (Add to Home Screen)</strong>.</li>
         <li><strong>ملف <code>.ipa</code> أصلي بدون Mac:</strong> شغّل سير العمل <code>Build Noor iOS (.ipa)</code> عبر GitHub Actions أو Codemagic وثبّت الملف عبر Sideloadly أو AltStore.</li>
       </ol>
-    </section>
-
-    <section class="section" id="sources">
-      <h2>المصادر والروابط المستخدمة في تطوير البرنامج والموقع / Sources &amp; Credits</h2>
-      <div class="sources-grid">
-        <a class="source-card" href="https://qurancomplex.gov.sa" target="_blank" rel="noopener noreferrer">
-          <div>
-            <span class="source-name">مجمع الملك فهد لطباعة المصحف الشريف</span>
-            <span class="source-desc">الرسم العثماني لحفص والتفسير الميسر • King Fahd Complex</span>
-          </div>
-          <span class="source-url">qurancomplex.gov.sa</span>
-        </a>
-        <a class="source-card" href="https://github.com/meibassam/Quran-Data-JSON" target="_blank" rel="noopener noreferrer">
-          <div>
-            <span class="source-name">الميسر في غريب القرآن (MIT)</span>
-            <span class="source-desc">معاني كلمات القرآن الكريم بدون إنترنت • Al-Muyassar Gharib Data</span>
-          </div>
-          <span class="source-url">github.com/meibassam/Quran-Data-JSON</span>
-        </a>
-        <a class="source-card" href="https://quran.com" target="_blank" rel="noopener noreferrer">
-          <div>
-            <span class="source-name">Quran.com</span>
-            <span class="source-desc">مرجع تجربة القراءة وآية الأسبوع وإذاعات القرآن • Reading &amp; Radio Reference</span>
-          </div>
-          <span class="source-url">quran.com</span>
-        </a>
-        <a class="source-card" href="https://sunnah.com" target="_blank" rel="noopener noreferrer">
-          <div>
-            <span class="source-name">Sunnah.com</span>
-            <span class="source-desc">تصنيف كتب السنة النبوية العشرة • Hadith Collections Reference</span>
-          </div>
-          <span class="source-url">sunnah.com</span>
-        </a>
-        <a class="source-card" href="https://github.com/fawazahmed0/hadith-api" target="_blank" rel="noopener noreferrer">
-          <div>
-            <span class="source-name">Hadith API (fawazahmed0)</span>
-            <span class="source-desc">بيانات الأحاديث وأحكام العلماء بالعربية والإنجليزية</span>
-          </div>
-          <span class="source-url">github.com/fawazahmed0/hadith-api</span>
-        </a>
-        <a class="source-card" href="https://github.com/AhmedBaset/hadith-json" target="_blank" rel="noopener noreferrer">
-          <div>
-            <span class="source-name">Hadith JSON (AhmedBaset)</span>
-            <span class="source-desc">عناوين الأبواب العربية وكتب السنة الـ 18 كاملة</span>
-          </div>
-          <span class="source-url">github.com/AhmedBaset/hadith-json</span>
-        </a>
-        <a class="source-card" href="https://www.mp3quran.net" target="_blank" rel="noopener noreferrer">
-          <div>
-            <span class="source-name">MP3Quran.net</span>
-            <span class="source-desc">تلاوات كبار القراء والإذاعات القرآنية • Quran Recitations &amp; API</span>
-          </div>
-          <span class="source-url">mp3quran.net</span>
-        </a>
-        <a class="source-card" href="https://everyayah.com" target="_blank" rel="noopener noreferrer">
-          <div>
-            <span class="source-name">EveryAyah.com</span>
-            <span class="source-desc">تلاوة الآيات آية بآية أثناء القراءة بصوت كبار القراء • Verse-by-Verse Audio</span>
-          </div>
-          <span class="source-url">everyayah.com</span>
-        </a>
-        <a class="source-card" href="https://stream.radiojar.com/8s5u5tpdtwzuv" target="_blank" rel="noopener noreferrer">
-          <div>
-            <span class="source-name">إذاعة القرآن الكريم — القاهرة والسعودية (24/7)</span>
-            <span class="source-desc">بث مباشر لإذاعة القرآن الكريم من القاهرة والسعودية عبر HTTPS</span>
-          </div>
-          <span class="source-url">stream.radiojar.com</span>
-        </a>
-        <a class="source-card" href="https://backup.qurango.net/radio/mix" target="_blank" rel="noopener noreferrer">
-          <div>
-            <span class="source-name">شبكة الإذاعات القرآنية العامة (24/7)</span>
-            <span class="source-desc">الإذاعة العامة، التراتيل، التفسير، الرقية، وأذكار الصباح والمساء</span>
-          </div>
-          <span class="source-url">backup.qurango.net</span>
-        </a>
-        <a class="source-card" href="https://www.amgadsamir.com/accountability" target="_blank" rel="noopener noreferrer">
-          <div>
-            <span class="source-name">جدول المحاسبة اليومية — أمجد سمير</span>
-            <span class="source-desc">مرجع قسم المحاسبة اليومية داخل تبويب الأذكار</span>
-          </div>
-          <span class="source-url">amgadsamir.com/accountability</span>
-        </a>
-        <div class="source-card">
-          <div>
-            <span class="source-name">حصن المسلم — الشيخ سعيد بن علي بن وهف القحطاني</span>
-            <span class="source-desc">مرجع الأذكار والأدعية المأثورة من الكتاب والسنة (مدمجة محلياً)</span>
-          </div>
-          <span class="source-url">Hisn al-Muslim</span>
-        </div>
-        <a class="source-card" href="https://freesound.org/people/black_trillium/sounds/397282/" target="_blank" rel="noopener noreferrer">
-          <div>
-            <span class="source-name">صوت القلم والكتابة (Freesound CC0)</span>
-            <span class="source-desc">مؤثر صوتي مجاني (CC0 Public Domain) لصوت قلم الخط على الورق</span>
-          </div>
-          <span class="source-url">freesound.org/s/397282</span>
-        </a>
-        <a class="source-card" href="https://flutter.dev" target="_blank" rel="noopener noreferrer">
-          <div>
-            <span class="source-name">Flutter &amp; Open-Source Packages</span>
-            <span class="source-desc">إطار العمل لتطبيق أندرويد وآيفون والويب (mushaf_text, just_audio, Riverpod)</span>
-          </div>
-          <span class="source-url">flutter.dev</span>
-        </a>
-      </div>
     </section>
 
     <div class="en-note">

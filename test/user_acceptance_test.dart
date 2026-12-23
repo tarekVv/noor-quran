@@ -794,5 +794,94 @@ void main() {
         }
       },
     );
+
+    testWidgets(
+      'TC-13: Ayah-style page header & non-blocking inline selection bar work on both standard and flex pages',
+      (tester) async {
+        SharedPreferences.setMockInitialValues({
+          'noor.locale': 'ar',
+          'noor.theme': 'dark',
+        });
+        final prefs = await SharedPreferences.getInstance();
+        final audio = _UatAudioEngine();
+        tester.view.physicalSize = const Size(360, 640);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
+
+        await tester.pumpWidget(
+          buildApp(
+            scopeKey: const ValueKey('tc13_ayah_bar_scope'),
+            prefs: prefs,
+            size: const Size(360, 640),
+            audio: audio,
+            home: const MediaQuery(
+              data: MediaQueryData(
+                size: Size(360, 640),
+                textScaler: TextScaler.linear(1.3),
+              ),
+              child: MushafReaderScreen(initialPage: 1),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        // Ayah-style subtle header renders Surah name & Juz label.
+        expect(find.textContaining('الفاتحة'), findsWidgets);
+        expect(find.textContaining('الجزء'), findsWidgets);
+
+        // Long-press a word on the standard page -> inline bar appears while page stays visible.
+        final pageRect =
+            tester.getRect(find.byKey(const ValueKey('interactive_mushaf_page_1')));
+        await tester.longPressAt(
+          Offset(pageRect.center.dx + pageRect.width * 0.16, pageRect.top + pageRect.height * 0.44),
+        );
+        await tester.pumpAndSettle();
+        expect(find.byKey(const ValueKey('ayah_selection_bar')), findsOneWidget);
+        expect(find.byKey(const ValueKey('word_and_ayah_sheet')), findsOneWidget);
+        expect(find.byType(InteractiveMushafPage), findsOneWidget);
+
+        // Play, Bookmark, Copy, Close all work without overflow.
+        await tester.tap(find.byKey(const ValueKey('ayah_bar_play_btn')));
+        await tester.pumpAndSettle();
+        expect(audio.lastUrl, contains('everyayah.com'));
+
+        await tester.tap(find.byKey(const ValueKey('ayah_bar_bookmark_btn')));
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.byKey(const ValueKey('ayah_bar_copy_btn')));
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.byKey(const ValueKey('ayah_bar_close_btn')));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const ValueKey('ayah_selection_bar')), findsNothing);
+        expect(tester.takeException(), isNull);
+
+        // Enlarge to 1.45x -> flex justified page renders & supports word long-press cleanly!
+        await tester.tap(find.byKey(MushafReaderScreen.fontSizeButtonKey));
+        await tester.pumpAndSettle();
+        final slider =
+            tester.widget<Slider>(find.byKey(MushafReaderScreen.fontSizeSliderKey));
+        slider.onChanged!(1.45);
+        await tester.pump(const Duration(milliseconds: 200));
+        await tester.pumpAndSettle();
+        Navigator.of(
+          tester.element(find.byKey(MushafReaderScreen.fontSizeSliderKey)),
+        ).pop();
+        await tester.pumpAndSettle();
+
+        expect(find.byType(InteractiveFlexPage), findsOneWidget);
+        final flexRect = tester.getRect(find.byType(InteractiveFlexPage));
+        await tester.longPressAt(
+          Offset(flexRect.center.dx, flexRect.top + flexRect.height * 0.35),
+        );
+        await tester.pumpAndSettle();
+        expect(find.byKey(const ValueKey('ayah_selection_bar')), findsOneWidget);
+        expect(find.byKey(const ValueKey('word_and_ayah_sheet')), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
   });
 }

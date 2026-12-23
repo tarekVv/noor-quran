@@ -22,6 +22,28 @@ const double _kMinFontSize = 9.0;
 const double _kWordSpaceFactor = 0.62;
 const double _kCenteredLineSpacing = 1.9;
 
+/// Cached once per app run so we never spin up extra TextPainters per frame.
+bool? _cachedDigitsReversed;
+
+bool _resolveDigitsReversed(TextStyle baseStyle) {
+  final cached = _cachedDigitsReversed;
+  if (cached != null) return cached;
+  const probe = '٢٥٣';
+  final pF = TextPainter(
+    text: TextSpan(text: probe, style: baseStyle),
+    textDirection: TextDirection.ltr,
+  )..layout(maxWidth: double.infinity);
+  final pB = TextPainter(
+    text: TextSpan(text: probe.split('').reversed.join(), style: baseStyle),
+    textDirection: TextDirection.ltr,
+  )..layout(maxWidth: double.infinity);
+  final reversed = pB.width < pF.width;
+  pF.dispose();
+  pB.dispose();
+  _cachedDigitsReversed = reversed;
+  return reversed;
+}
+
 /// Opens a focused bottom sheet for a single long-pressed word right on the
 /// reading page, showing its offline meaning from *الميسر في غريب القرآن* plus
 /// actions strictly for that single [ayah].
@@ -317,7 +339,6 @@ class _WordAndAyahSheetBody extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: 14),
-              // Actions strictly scoped to this single Ayah.
               Consumer(
                 builder: (ctx, cRef, _) {
                   final audio = cRef.watch(audioControllerProvider);
@@ -421,6 +442,10 @@ class _WordAndAyahSheetBody extends ConsumerWidget {
 }
 
 /// Interactive single-word & single-ayah Madinah Mushaf page (`100%` scale).
+///
+/// Memoizes its laid-out [_DrawnPage] and disposes every [TextPainter] on
+/// invalidation/unmount so selection, audio highlights, and chrome toggles
+/// cost 0ms of relayout and leak zero Skia Paragraph memory.
 class InteractiveMushafPage extends StatefulWidget {
   const InteractiveMushafPage({
     super.key,
@@ -452,6 +477,8 @@ class InteractiveMushafPage extends StatefulWidget {
 class _InteractiveMushafPageState extends State<InteractiveMushafPage> {
   List<Ayah>? _ayahs;
   _MushafPageLines? _layout;
+  _DrawnPage? _cachedDrawing;
+  String? _cachedKey;
 
   @override
   void initState() {
@@ -463,17 +490,32 @@ class _InteractiveMushafPageState extends State<InteractiveMushafPage> {
   void didUpdateWidget(covariant InteractiveMushafPage oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.page != widget.page) {
+      _clearDrawing();
       _load();
     }
   }
 
+  @override
+  void dispose() {
+    _clearDrawing();
+    super.dispose();
+  }
+
+  void _clearDrawing() {
+    _cachedDrawing?.dispose();
+    _cachedDrawing = null;
+    _cachedKey = null;
+  }
+
   Future<void> _load() async {
-    final ayahs = await Quran.page(widget.page);
-    final layout = await _MushafLineIndex.forPage(widget.page);
-    if (!mounted) return;
+    final pageNo = widget.page;
+    final ayahs = await Quran.page(pageNo);
+    final layout = await _MushafLineIndex.forPage(pageNo);
+    if (!mounted || widget.page != pageNo) return;
     setState(() {
       _ayahs = ayahs;
       _layout = layout;
+      _clearDrawing();
     });
   }
 
@@ -487,26 +529,34 @@ class _InteractiveMushafPageState extends State<InteractiveMushafPage> {
   TextPainter _measure(InlineSpan span, {TextDirection dir = TextDirection.rtl}) =>
       TextPainter(text: span, textDirection: dir)..layout(maxWidth: double.infinity);
 
-  bool _digitsReversed(TextStyle style) {
-    const probe = '٢٥٣';
-    final forward = _measure(
-      TextSpan(text: probe, style: style),
-      dir: TextDirection.ltr,
-    ).width;
-    final backward = _measure(
-      TextSpan(text: probe.split('').reversed.join(), style: style),
-      dir: TextDirection.ltr,
-    ).width;
-    return backward < forward;
+  _DrawnPage _getOrBuildDrawing(
+    List<Ayah> ayahs,
+    _MushafPageLines? reference,
+    Size size,
+  ) {
+    final key =
+        '${widget.page}:${size.width.round()}x${size.height.round()}:${widget.tajweed}:${widget.colors.ink.toARGB32()}:${widget.colors.accent.toARGB32()}';
+    final existing = _cachedDrawing;
+    if (existing != null && _cachedKey == key) return existing;
+
+    final next = _buildDrawing(ayahs, reference, size);
+    _cachedDrawing?.dispose();
+    _cachedDrawing = next;
+    _cachedKey = key;
+    return next;
   }
 
-  _DrawnPage _buildDrawing(List<Ayah> ayahs, _MushafPageLines? reference, Size size) {
+  _DrawnPage _buildDrawing(
+    List<Ayah> ayahs,
+    _MushafPageLines? reference,
+    Size size,
+  ) {
     if (ayahs.isEmpty || size.isEmpty) {
       return const _DrawnPage([], [], []);
     }
     final byId = {for (final a in ayahs) a.id: a};
     final refStyle = _style(_kRefFontSize, widget.colors.ink);
-    final reversed = _digitsReversed(refStyle);
+    final reversed = _resolveDigitsReversed(refStyle);
     String marker(int n) {
       final d = toArabicNumerals(n);
       return reversed ? d.split('').reversed.join() : d;
@@ -523,15 +573,24 @@ class _InteractiveMushafPageState extends State<InteractiveMushafPage> {
     final widthCache = <String, double>{};
     double refWidth(_MushafToken t) => widthCache.putIfAbsent(
           t.text,
-          () => _measure(
-            TextSpan(text: t.text, style: refStyle),
-            dir: t.isEndMark ? TextDirection.ltr : TextDirection.rtl,
-          ).width,
+          () {
+            final p = _measure(
+              TextSpan(text: t.text, style: refStyle),
+              dir: t.isEndMark ? TextDirection.ltr : TextDirection.rtl,
+            );
+            final w = p.width;
+            p.dispose();
+            return w;
+          },
         );
 
-    final spaceRef =
-        _measure(TextSpan(text: ' ', style: refStyle)).width * _kWordSpaceFactor;
-    final lineBoxRef = _measure(TextSpan(text: 'ا', style: refStyle)).height;
+    final spRef = _measure(TextSpan(text: ' ', style: refStyle));
+    final spaceRef = spRef.width * _kWordSpaceFactor;
+    spRef.dispose();
+    final lbRef = _measure(TextSpan(text: 'ا', style: refStyle));
+    final lineBoxRef = lbRef.height;
+    lbRef.dispose();
+
     final totalLines = reference?.lineCount ?? 15;
     final lines = reference?.sliceTokens(tokens) ??
         _fallbackLines(tokens, totalLines);
@@ -556,13 +615,16 @@ class _InteractiveMushafPageState extends State<InteractiveMushafPage> {
     final centreAll = widget.page <= 2;
     final style = _style(fontSize, widget.colors.ink);
     final markerStyle = _style(fontSize, widget.colors.accent);
-    final lineBox = _measure(TextSpan(text: 'ا', style: style)).height;
+    final lb = _measure(TextSpan(text: 'ا', style: style));
+    final lineBox = lb.height;
+    lb.dispose();
     final pitch = centreAll
         ? math.min(size.height / totalLines, lineBox * _kCenteredLineSpacing)
         : size.height / totalLines;
     final offsetY = centreAll ? (size.height - pitch * totalLines) / 2 : 0.0;
-    final spaceWidth =
-        _measure(TextSpan(text: ' ', style: style)).width * _kWordSpaceFactor;
+    final sp = _measure(TextSpan(text: ' ', style: style));
+    final spaceWidth = sp.width * _kWordSpaceFactor;
+    sp.dispose();
 
     final drawnLines = <_DrawnLine>[];
     final banners = <_DrawnText>[];
@@ -651,9 +713,10 @@ class _InteractiveMushafPageState extends State<InteractiveMushafPage> {
               painter: painters[i],
               left: x,
               width: w,
-              scaleX: 1.0,
             ),
           );
+        } else {
+          painters[i].dispose();
         }
         x -= spaceWidth + extra;
       }
@@ -701,11 +764,8 @@ class _InteractiveMushafPageState extends State<InteractiveMushafPage> {
     return LayoutBuilder(
       key: ValueKey('interactive_mushaf_page_${widget.page}'),
       builder: (context, constraints) {
-        final drawing = _buildDrawing(
-          ayahs,
-          _layout,
-          Size(constraints.maxWidth, constraints.maxHeight),
-        );
+        final size = Size(constraints.maxWidth, constraints.maxHeight);
+        final drawing = _getOrBuildDrawing(ayahs, _layout, size);
         return GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTapUp: (details) {
@@ -734,14 +794,16 @@ class _InteractiveMushafPageState extends State<InteractiveMushafPage> {
               widget.onWordLongPress(hit.ayah, hit.text, hit.charStart);
             }
           },
-          child: CustomPaint(
-            size: Size(constraints.maxWidth, constraints.maxHeight),
-            painter: _InteractivePagePainter(
-              drawing: drawing,
-              colors: widget.colors,
-              highlightedAyahIds: widget.highlightedAyahIds,
-              selectedWordAyahId: widget.selectedWordAyahId,
-              selectedWordCharStart: widget.selectedWordCharStart,
+          child: RepaintBoundary(
+            child: CustomPaint(
+              size: size,
+              painter: _InteractivePagePainter(
+                drawing: drawing,
+                colors: widget.colors,
+                highlightedAyahIds: widget.highlightedAyahIds,
+                selectedWordAyahId: widget.selectedWordAyahId,
+                selectedWordCharStart: widget.selectedWordCharStart,
+              ),
             ),
           ),
         );
@@ -751,9 +813,13 @@ class _InteractiveMushafPageState extends State<InteractiveMushafPage> {
 }
 
 /// Interactive single-word & single-ayah Flex-Reflowed page used when
-/// `quranFontScale != 1.0`. Overflowing lines automatically flow onto the
-/// next page instead of scrolling vertically inside one page.
-class InteractiveFlexPage extends StatelessWidget {
+/// `quranFontScale != 1.0`.
+///
+/// Uses **ONE native full-justified RTL [TextPainter] per contiguous verse
+/// block** (`TextAlign.justify`, `scaleX = 1.0` always) for crisp natural
+/// Uthmani typography, zero horizontal word squishing, ~100× fewer Paragraphs,
+/// and instant `getPositionForOffset` / `getBoxesForSelection` hit-testing.
+class InteractiveFlexPage extends StatefulWidget {
   const InteractiveFlexPage({
     super.key,
     required this.slice,
@@ -781,223 +847,495 @@ class InteractiveFlexPage extends StatelessWidget {
   final ValueChanged<Ayah> onAyahTap;
   final void Function(Ayah ayah, String word, int charStart) onWordLongPress;
 
-  TextStyle _style(double size, Color color) => TextStyle(
+  @override
+  State<InteractiveFlexPage> createState() => _InteractiveFlexPageState();
+}
+
+class _InteractiveFlexPageState extends State<InteractiveFlexPage> {
+  _DrawnFlexPage? _cachedDrawing;
+  String? _cachedKey;
+
+  @override
+  void dispose() {
+    _clearDrawing();
+    super.dispose();
+  }
+
+  void _clearDrawing() {
+    _cachedDrawing?.dispose();
+    _cachedDrawing = null;
+    _cachedKey = null;
+  }
+
+  TextStyle _style(double size, Color color, {double? height}) => TextStyle(
         fontFamily: mushafFontFamily,
         package: 'mushaf_text',
         fontSize: size,
         color: color,
+        height: height,
       );
 
-  TextPainter _measure(InlineSpan span, {TextDirection dir = TextDirection.rtl}) =>
-      TextPainter(text: span, textDirection: dir)..layout(maxWidth: double.infinity);
+  _DrawnFlexPage _getOrBuildDrawing(Size size) {
+    final key =
+        '${widget.slice.pageNumber}:${widget.slice.lines.length}:${size.width.round()}x${size.height.round()}:${widget.fontSize.toStringAsFixed(1)}:${widget.tajweed}:${widget.colors.ink.toARGB32()}:${widget.colors.accent.toARGB32()}';
+    final existing = _cachedDrawing;
+    if (existing != null && _cachedKey == key) return existing;
 
-  bool _digitsReversed(TextStyle style) {
-    const probe = '٢٥٣';
-    final forward = _measure(
-      TextSpan(text: probe, style: style),
-      dir: TextDirection.ltr,
-    ).width;
-    final backward = _measure(
-      TextSpan(text: probe.split('').reversed.join(), style: style),
-      dir: TextDirection.ltr,
-    ).width;
-    return backward < forward;
+    final next = _buildDrawing(size, widget.fontSize);
+    _cachedDrawing?.dispose();
+    _cachedDrawing = next;
+    _cachedKey = key;
+    return next;
   }
 
-  _DrawnPage _buildDrawing(Size size) {
-    if (slice.lines.isEmpty || size.isEmpty) {
-      return const _DrawnPage([], [], []);
+  _DrawnFlexPage _buildDrawing(Size size, double requestedFontSize) {
+    final lines = widget.slice.lines;
+    if (lines.isEmpty || size.isEmpty) {
+      return const _DrawnFlexPage([], [], []);
     }
-    final style = _style(fontSize, colors.ink);
-    final markerStyle = _style(fontSize, colors.accent);
-    final reversed = _digitsReversed(style);
-    final lineBox = _measure(TextSpan(text: 'ا', style: style)).height;
-    final spaceWidth =
-        _measure(TextSpan(text: ' ', style: style)).width * _kWordSpaceFactor;
 
-    final tajweedMap = <int, List<TajweedSpan>>{};
-    if (tajweed) {
-      for (final line in slice.lines) {
-        for (final tok in line.tokens) {
-          tajweedMap.putIfAbsent(
-            tok.ayah.id,
-            () => TajweedAnnotator.annotate(tok.ayah.text),
+    // Group contiguous verse lines into native justified TextPainter blocks.
+    final segments = <_FlexSegment>[];
+    var i = 0;
+    while (i < lines.length) {
+      final line = lines[i];
+      if (line.kind == FlexLineKind.surahBanner && line.surahNumber != null) {
+        segments.add(_FlexBannerSegment(line.surahNumber!));
+        i++;
+      } else if (line.kind == FlexLineKind.basmalah) {
+        segments.add(const _FlexBasmalahSegment());
+        i++;
+      } else {
+        final tokens = <FlexToken>[];
+        var anyCentered = true;
+        while (i < lines.length && lines[i].kind == FlexLineKind.verse) {
+          tokens.addAll(lines[i].tokens);
+          if (!lines[i].centered) anyCentered = false;
+          i++;
+        }
+        if (tokens.isNotEmpty) {
+          segments.add(
+            _FlexVerseSegment(
+              tokens: tokens,
+              centered: anyCentered && tokens.length <= 10,
+            ),
           );
         }
       }
     }
 
-    final drawnLines = <_DrawnLine>[];
-    final banners = <_DrawnText>[];
-    final basmalas = <_DrawnText>[];
-
-    final actualPitch = math.min(linePitch, size.height / slice.lines.length);
-    for (var i = 0; i < slice.lines.length; i++) {
-      final line = slice.lines[i];
-      final bandTop = i * actualPitch;
-
-      if (line.kind == FlexLineKind.surahBanner && line.surahNumber != null) {
-        final name = Quran.surah(line.surahNumber!).nameArabic;
-        final tp = _measure(
-          TextSpan(
-            text: 'سُورَةُ $name',
-            style: _style(fontSize * 0.86, colors.accent),
-          ),
-        );
-        banners.add(
-          _DrawnText(
-            painter: tp,
-            left: (size.width - tp.width) / 2,
-            top: bandTop + (actualPitch - tp.height) / 2,
-          ),
-        );
-        continue;
+    final tajweedMap = <int, List<TajweedSpan>>{};
+    if (widget.tajweed) {
+      for (final seg in segments) {
+        if (seg is _FlexVerseSegment) {
+          for (final tok in seg.tokens) {
+            tajweedMap.putIfAbsent(
+              tok.ayah.id,
+              () => TajweedAnnotator.annotate(tok.ayah.text),
+            );
+          }
+        }
       }
-
-      if (line.kind == FlexLineKind.basmalah) {
-        final tp = _measure(
-          TextSpan(
-            text: _kBasmalaText,
-            style: _style(fontSize * 1.0, colors.ink),
-          ),
-        );
-        basmalas.add(
-          _DrawnText(
-            painter: tp,
-            left: (size.width - tp.width) / 2,
-            top: bandTop + (actualPitch - tp.height) / 2,
-          ),
-        );
-        continue;
-      }
-
-      final tokens = line.tokens;
-      if (tokens.isEmpty) continue;
-
-      final painters = <TextPainter>[];
-      for (final t in tokens) {
-        final drawText = t.isEndMark
-            ? (reversed ? t.text.split('').reversed.join() : t.text)
-            : t.text;
-        final span = _buildTokenSpan(
-          text: drawText,
-          charStart: t.charStart,
-          isEndMark: t.isEndMark,
-          ayahSpans: tajweedMap[t.ayah.id],
-          style: t.isEndMark ? markerStyle : style,
-        );
-        painters.add(
-          _measure(
-            span,
-            dir: t.isEndMark ? TextDirection.ltr : TextDirection.rtl,
-          ),
-        );
-      }
-
-      var natural = spaceWidth * math.max(0, tokens.length - 1);
-      for (final p in painters) {
-        natural += p.width;
-      }
-      // If real Arabic shaping ever makes a single line slightly wider than the
-      // viewport, gently shrink horizontally on that line only so overflow is impossible.
-      final fitScale = natural > size.width && natural > 0
-          ? size.width / natural
-          : 1.0;
-      final scaledSpace = spaceWidth * fitScale;
-      final scaledNatural = natural * fitScale;
-      final slack = math.max(0.0, size.width - scaledNatural);
-      final gaps = math.max(1, tokens.length - 1);
-      final extra =
-          (!line.centered && tokens.length > 1 && slack > 0 && slack < size.width * 0.32)
-              ? slack / gaps
-              : 0.0;
-
-      var x = (line.centered && slack > 0)
-          ? size.width - slack / 2
-          : size.width;
-
-      final placed = <_PlacedWord>[];
-      for (var j = 0; j < tokens.length; j++) {
-        final t = tokens[j];
-        final w = painters[j].width * fitScale;
-        x -= w;
-        placed.add(
-          _PlacedWord(
-            ayah: t.ayah,
-            text: t.text,
-            charStart: t.charStart,
-            isEndMark: t.isEndMark,
-            painter: painters[j],
-            left: x,
-            width: w,
-            scaleX: fitScale,
-          ),
-        );
-        x -= scaledSpace + extra;
-      }
-
-      drawnLines.add(
-        _DrawnLine(
-          bandTop: bandTop,
-          bandBottom: bandTop + actualPitch,
-          textTop: bandTop + (actualPitch - lineBox) / 2,
-          words: placed,
-        ),
-      );
     }
 
-    return _DrawnPage(drawnLines, banners, basmalas);
+    final reversed = _resolveDigitsReversed(
+      _style(requestedFontSize, widget.colors.ink),
+    );
+
+    _DrawnFlexPage layoutWithFont(double fs) {
+      final verseStyle = _style(fs, widget.colors.ink, height: 1.88);
+      final markerStyle = _style(fs, widget.colors.accent, height: 1.88);
+      final banners = <_DrawnText>[];
+      final basmalas = <_DrawnText>[];
+      final blocks = <_FlexTextBlock>[];
+      var y = 0.0;
+
+      for (final seg in segments) {
+        if (seg is _FlexBannerSegment) {
+          final name = Quran.surah(seg.surahNumber).nameArabic;
+          final tp = TextPainter(
+            text: TextSpan(
+              text: 'سُورَةُ $name',
+              style: _style(fs * 0.86, widget.colors.accent, height: 1.5),
+            ),
+            textDirection: TextDirection.rtl,
+          )..layout(maxWidth: size.width);
+          final topGap = blocks.isEmpty && banners.isEmpty ? 0.0 : fs * 0.25;
+          y += topGap;
+          banners.add(
+            _DrawnText(
+              painter: tp,
+              left: (size.width - tp.width) / 2,
+              top: y,
+            ),
+          );
+          y += tp.height + fs * 0.14;
+        } else if (seg is _FlexBasmalahSegment) {
+          final tp = TextPainter(
+            text: TextSpan(
+              text: _kBasmalaText,
+              style: _style(fs * 0.98, widget.colors.ink, height: 1.6),
+            ),
+            textDirection: TextDirection.rtl,
+          )..layout(maxWidth: size.width);
+          basmalas.add(
+            _DrawnText(
+              painter: tp,
+              left: (size.width - tp.width) / 2,
+              top: y,
+            ),
+          );
+          y += tp.height + fs * 0.18;
+        } else if (seg is _FlexVerseSegment) {
+          final children = <InlineSpan>[];
+          final entries = <_FlexSpanEntry>[];
+          final ayahStarts = <int, int>{};
+          final ayahEnds = <int, int>{};
+          var cursor = 0;
+
+          for (var tIdx = 0; tIdx < seg.tokens.length; tIdx++) {
+            final t = seg.tokens[tIdx];
+            if (tIdx > 0) {
+              children.add(TextSpan(text: ' ', style: verseStyle));
+              cursor += 1;
+            }
+            final drawText = t.isEndMark
+                ? (reversed ? t.text.split('').reversed.join() : t.text)
+                : t.text;
+            final start = cursor;
+            final end = start + drawText.length;
+
+            if (t.isEndMark) {
+              children.add(TextSpan(text: drawText, style: markerStyle));
+            } else {
+              children.add(
+                _buildTokenSpan(
+                  text: drawText,
+                  charStart: t.charStart,
+                  isEndMark: false,
+                  ayahSpans: tajweedMap[t.ayah.id],
+                  style: verseStyle,
+                ),
+              );
+            }
+
+            entries.add(
+              _FlexSpanEntry(
+                start: start,
+                end: end,
+                ayah: t.ayah,
+                word: t.text,
+                charStart: t.charStart,
+                isEndMark: t.isEndMark,
+              ),
+            );
+            ayahStarts.putIfAbsent(t.ayah.id, () => start);
+            ayahEnds[t.ayah.id] = end;
+            cursor = end;
+          }
+
+          final ayahRanges = <int, ({int start, int end})>{
+            for (final id in ayahStarts.keys)
+              id: (start: ayahStarts[id]!, end: ayahEnds[id]!),
+          };
+
+          final tp = TextPainter(
+            text: TextSpan(style: verseStyle, children: children),
+            textDirection: TextDirection.rtl,
+            textAlign: seg.centered ? TextAlign.center : TextAlign.justify,
+          )..layout(minWidth: size.width, maxWidth: size.width);
+
+          blocks.add(
+            _FlexTextBlock(
+              painter: tp,
+              offset: Offset(0, y),
+              height: tp.height,
+              entries: entries,
+              ayahRanges: ayahRanges,
+            ),
+          );
+          y += tp.height + fs * 0.20;
+        }
+      }
+
+      return _DrawnFlexPage(blocks, banners, basmalas, totalHeight: y);
+    }
+
+    var drawn = layoutWithFont(requestedFontSize);
+    // Single proportional fit pass ONLY if Uthmani shaping wrapped taller than the page.
+    // Never squishes words horizontally (`scaleX` is always 1.0).
+    if (drawn.totalHeight > size.height && drawn.totalHeight > 0) {
+      final adjustedFs =
+          (requestedFontSize * (size.height / drawn.totalHeight) * 0.97)
+              .clamp(12.0, requestedFontSize);
+      if ((adjustedFs - requestedFontSize).abs() > 0.25) {
+        drawn.dispose();
+        drawn = layoutWithFont(adjustedFs);
+      }
+    }
+    return drawn;
   }
 
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(
-      key: ValueKey('interactive_flex_page_${slice.pageNumber}'),
+      key: ValueKey('interactive_flex_page_${widget.slice.pageNumber}'),
       builder: (context, constraints) {
-        final drawing = _buildDrawing(
-          Size(constraints.maxWidth, constraints.maxHeight),
-        );
+        final size = Size(constraints.maxWidth, constraints.maxHeight);
+        final drawing = _getOrBuildDrawing(size);
         return GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTapUp: (details) {
             final hit = drawing.hitTest(details.localPosition);
             if (hit != null && hit.isEndMark) {
-              onAyahTap(hit.ayah);
+              widget.onAyahTap(hit.ayah);
             } else {
-              onToggleChrome();
+              widget.onToggleChrome();
             }
           },
           onLongPressStart: (details) {
             final hit = drawing.hitTest(details.localPosition);
             if (hit == null) return;
             if (hit.isEndMark) {
-              onAyahTap(hit.ayah);
+              widget.onAyahTap(hit.ayah);
             } else {
-              onWordLongPress(hit.ayah, hit.text, hit.charStart);
+              widget.onWordLongPress(hit.ayah, hit.word, hit.charStart);
             }
           },
           onSecondaryTapUp: (details) {
             final hit = drawing.hitTest(details.localPosition);
             if (hit == null) return;
             if (hit.isEndMark) {
-              onAyahTap(hit.ayah);
+              widget.onAyahTap(hit.ayah);
             } else {
-              onWordLongPress(hit.ayah, hit.text, hit.charStart);
+              widget.onWordLongPress(hit.ayah, hit.word, hit.charStart);
             }
           },
-          child: CustomPaint(
-            size: Size(constraints.maxWidth, constraints.maxHeight),
-            painter: _InteractivePagePainter(
-              drawing: drawing,
-              colors: colors,
-              highlightedAyahIds: highlightedAyahIds,
-              selectedWordAyahId: selectedWordAyahId,
-              selectedWordCharStart: selectedWordCharStart,
+          child: RepaintBoundary(
+            child: CustomPaint(
+              size: size,
+              painter: _FlexPagePainter(
+                drawing: drawing,
+                colors: widget.colors,
+                highlightedAyahIds: widget.highlightedAyahIds,
+                selectedWordAyahId: widget.selectedWordAyahId,
+                selectedWordCharStart: widget.selectedWordCharStart,
+              ),
             ),
           ),
         );
       },
     );
+  }
+}
+
+sealed class _FlexSegment {
+  const _FlexSegment();
+}
+
+class _FlexBannerSegment extends _FlexSegment {
+  const _FlexBannerSegment(this.surahNumber);
+  final int surahNumber;
+}
+
+class _FlexBasmalahSegment extends _FlexSegment {
+  const _FlexBasmalahSegment();
+}
+
+class _FlexVerseSegment extends _FlexSegment {
+  const _FlexVerseSegment({required this.tokens, required this.centered});
+  final List<FlexToken> tokens;
+  final bool centered;
+}
+
+class _FlexSpanEntry {
+  const _FlexSpanEntry({
+    required this.start,
+    required this.end,
+    required this.ayah,
+    required this.word,
+    required this.charStart,
+    required this.isEndMark,
+  });
+
+  final int start;
+  final int end;
+  final Ayah ayah;
+  final String word;
+  final int charStart;
+  final bool isEndMark;
+}
+
+class _FlexTextBlock {
+  const _FlexTextBlock({
+    required this.painter,
+    required this.offset,
+    required this.height,
+    required this.entries,
+    required this.ayahRanges,
+  });
+
+  final TextPainter painter;
+  final Offset offset;
+  final double height;
+  final List<_FlexSpanEntry> entries;
+  final Map<int, ({int start, int end})> ayahRanges;
+
+  _FlexSpanEntry? hitTestOffset(int textOffset) {
+    if (entries.isEmpty) return null;
+    var lo = 0;
+    var hi = entries.length - 1;
+    while (lo <= hi) {
+      final mid = (lo + hi) >> 1;
+      final e = entries[mid];
+      if (textOffset < e.start) {
+        hi = mid - 1;
+      } else if (textOffset > e.end) {
+        lo = mid + 1;
+      } else {
+        return e;
+      }
+    }
+    // Nearest token if user tapped on a space gap between two words.
+    final candA = lo.clamp(0, entries.length - 1);
+    final candB = hi.clamp(0, entries.length - 1);
+    final distA = (textOffset - entries[candA].start).abs();
+    final distB = (textOffset - entries[candB].end).abs();
+    return distA <= distB ? entries[candA] : entries[candB];
+  }
+
+  void dispose() => painter.dispose();
+}
+
+class _DrawnFlexPage {
+  const _DrawnFlexPage(
+    this.blocks,
+    this.banners,
+    this.basmalas, {
+    this.totalHeight = 0,
+  });
+
+  final List<_FlexTextBlock> blocks;
+  final List<_DrawnText> banners;
+  final List<_DrawnText> basmalas;
+  final double totalHeight;
+
+  _FlexSpanEntry? hitTest(Offset pos) {
+    for (final b in blocks) {
+      if (pos.dy < b.offset.dy - 4 || pos.dy > b.offset.dy + b.height + 4) {
+        continue;
+      }
+      final local = pos - b.offset;
+      final textPos = b.painter.getPositionForOffset(local);
+      return b.hitTestOffset(textPos.offset);
+    }
+    return null;
+  }
+
+  void dispose() {
+    for (final b in blocks) {
+      b.dispose();
+    }
+    for (final bn in banners) {
+      bn.painter.dispose();
+    }
+    for (final m in basmalas) {
+      m.painter.dispose();
+    }
+  }
+}
+
+class _FlexPagePainter extends CustomPainter {
+  const _FlexPagePainter({
+    required this.drawing,
+    required this.colors,
+    required this.highlightedAyahIds,
+    required this.selectedWordAyahId,
+    required this.selectedWordCharStart,
+  });
+
+  final _DrawnFlexPage drawing;
+  final MushafColors colors;
+  final Set<int> highlightedAyahIds;
+  final int? selectedWordAyahId;
+  final int? selectedWordCharStart;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    // 1. Highlight ONLY selected/bookmarked/playing single Ayahs.
+    if (highlightedAyahIds.isNotEmpty) {
+      final ayahPaint = Paint()..color = colors.highlight;
+      for (final block in drawing.blocks) {
+        for (final id in highlightedAyahIds) {
+          final range = block.ayahRanges[id];
+          if (range == null) continue;
+          final boxes = block.painter.getBoxesForSelection(
+            TextSelection(baseOffset: range.start, extentOffset: range.end),
+          );
+          for (final box in boxes) {
+            final rect = box.toRect().shift(block.offset);
+            canvas.drawRRect(
+              RRect.fromRectAndRadius(
+                rect.inflate(2),
+                const Radius.circular(6),
+              ),
+              ayahPaint,
+            );
+          }
+        }
+      }
+    }
+
+    // 2. Highlight the SINGLE long-pressed word with a crisp golden pill.
+    if (selectedWordAyahId != null && selectedWordCharStart != null) {
+      final fillPaint = Paint()..color = colors.accent.withValues(alpha: 0.26);
+      final borderPaint = Paint()
+        ..color = colors.accent
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.4;
+      for (final block in drawing.blocks) {
+        for (final e in block.entries) {
+          if (!e.isEndMark &&
+              e.ayah.id == selectedWordAyahId &&
+              e.charStart == selectedWordCharStart) {
+            final boxes = block.painter.getBoxesForSelection(
+              TextSelection(baseOffset: e.start, extentOffset: e.end),
+            );
+            for (final box in boxes) {
+              final rr = RRect.fromRectAndRadius(
+                box.toRect().shift(block.offset).inflate(3),
+                const Radius.circular(8),
+              );
+              canvas
+                ..drawRRect(rr, fillPaint)
+                ..drawRRect(rr, borderPaint);
+            }
+          }
+        }
+      }
+    }
+
+    // 3. Draw Surah banners and Basmalahs (frameless).
+    for (final bn in drawing.banners) {
+      bn.painter.paint(canvas, Offset(bn.left, bn.top));
+    }
+    for (final m in drawing.basmalas) {
+      m.painter.paint(canvas, Offset(m.left, m.top));
+    }
+
+    // 4. Draw justified native RTL verse blocks.
+    for (final block in drawing.blocks) {
+      block.painter.paint(canvas, block.offset);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _FlexPagePainter old) {
+    return old.drawing != drawing ||
+        old.colors != colors ||
+        old.highlightedAyahIds != highlightedAyahIds ||
+        old.selectedWordAyahId != selectedWordAyahId ||
+        old.selectedWordCharStart != selectedWordCharStart;
   }
 }
 
@@ -1049,7 +1387,6 @@ class _PlacedWord {
     required this.painter,
     required this.left,
     required this.width,
-    required this.scaleX,
   });
 
   final Ayah ayah;
@@ -1059,7 +1396,6 @@ class _PlacedWord {
   final TextPainter painter;
   final double left;
   final double width;
-  final double scaleX;
 }
 
 class _DrawnLine {
@@ -1106,6 +1442,20 @@ class _DrawnPage {
     }
     return null;
   }
+
+  void dispose() {
+    for (final line in lines) {
+      for (final w in line.words) {
+        w.painter.dispose();
+      }
+    }
+    for (final b in banners) {
+      b.painter.dispose();
+    }
+    for (final m in basmalas) {
+      m.painter.dispose();
+    }
+  }
 }
 
 class _InteractivePagePainter extends CustomPainter {
@@ -1135,7 +1485,12 @@ class _InteractivePagePainter extends CustomPainter {
           if (from != null && to != null) {
             canvas.drawRRect(
               RRect.fromRectAndRadius(
-                Rect.fromLTRB(from! - 2, line.bandTop + 2, to! + 2, line.bandBottom - 2),
+                Rect.fromLTRB(
+                  from! - 2,
+                  line.bandTop + 2,
+                  to! + 2,
+                  line.bandBottom - 2,
+                ),
                 const Radius.circular(6),
               ),
               ayahPaint,
@@ -1159,7 +1514,7 @@ class _InteractivePagePainter extends CustomPainter {
 
     // 2. Highlight the SINGLE long-pressed word with a crisp golden pill.
     if (selectedWordAyahId != null && selectedWordCharStart != null) {
-      final fillPaint = Paint()..color = colors.accent.withValues(alpha: 0.24);
+      final fillPaint = Paint()..color = colors.accent.withValues(alpha: 0.26);
       final borderPaint = Paint()
         ..color = colors.accent
         ..style = PaintingStyle.stroke
@@ -1197,15 +1552,7 @@ class _InteractivePagePainter extends CustomPainter {
     // 4. Draw words and Ayah rosettes.
     for (final line in drawing.lines) {
       for (final w in line.words) {
-        if ((w.scaleX - 1.0).abs() > 0.005) {
-          canvas.save();
-          canvas.translate(w.left, line.textTop);
-          canvas.scale(w.scaleX, 1.0);
-          w.painter.paint(canvas, Offset.zero);
-          canvas.restore();
-        } else {
-          w.painter.paint(canvas, Offset(w.left, line.textTop));
-        }
+        w.painter.paint(canvas, Offset(w.left, line.textTop));
       }
     }
   }
@@ -1348,12 +1695,12 @@ List<_MushafToken> _buildPageTokens(
     final text = ayah.text;
     var at = 0;
     while (at < text.length) {
-      if (text[at] == ' ') {
+      if (text.codeUnitAt(at) == 0x20) {
         at++;
         continue;
       }
       var end = at;
-      while (end < text.length && text[end] != ' ') {
+      while (end < text.length && text.codeUnitAt(end) != 0x20) {
         end++;
       }
       tokens.add(

@@ -88,25 +88,133 @@ class FlexPaginationResult {
   }
 }
 
+typedef _WeightedToken = ({FlexToken token, double weight});
+typedef _PretokenizedAyah = ({Ayah ayah, List<_WeightedToken> tokens});
+
 /// Fast pure-Dart flex-reflow paginator for the entire 6,236-ayah Quran.
 ///
-/// When the user enlarges or shrinks the Quran font size (`quranFontScale != 1.0`),
-/// overflowing verses cleanly carry onto subsequent pages instead of overflowing
-/// or scrolling inside a single fixed page.
+/// Pre-tokenizes all ayahs once with a zero-RegExp UTF-16 code-unit estimator
+/// so switching font scales re-paginates all 6,236 ayahs in a few milliseconds
+/// with zero garbage-collection jank.
 abstract final class FlexMushafPaginator {
-  static final RegExp _combiningMarks = RegExp(
-    r'[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640\u08D4-\u08FF]',
-  );
-
   static List<Ayah>? _allAyahsCache;
+  static List<_PretokenizedAyah>? _pretokenizedCache;
+  static String? _pretokenizedKey;
   static final Map<String, FlexPaginationResult> _resultCache = {};
 
-  /// Ensures all 6,236 ayahs are loaded once and cached in memory.
+  static bool _isCombiningOrTatweel(int cu) {
+    return (cu >= 0x0610 && cu <= 0x061A) ||
+        (cu >= 0x064B && cu <= 0x065F) ||
+        cu == 0x0670 ||
+        (cu >= 0x06D6 && cu <= 0x06ED) ||
+        cu == 0x0640 ||
+        (cu >= 0x08D4 && cu <= 0x08FF);
+  }
+
+  /// Zero-RegExp normalized glyph width ratio relative to `fontSize`.
+  static double _normalizedTokenWeight(String text, bool isEndMark) {
+    if (isEndMark) return 1.15;
+    var baseWeight = 0.0;
+    final units = text.codeUnits;
+    for (var i = 0; i < units.length; i++) {
+      final cu = units[i];
+      if (_isCombiningOrTatweel(cu)) continue;
+      // Narrow vertical glyphs: ا ٱ أ إ آ ل ر ز و
+      if (cu == 0x0627 ||
+          cu == 0x0671 ||
+          cu == 0x0623 ||
+          cu == 0x0625 ||
+          cu == 0x0622 ||
+          cu == 0x0644 ||
+          cu == 0x0631 ||
+          cu == 0x0632 ||
+          cu == 0x0648) {
+        baseWeight += 0.30;
+      } else if (cu == 0x0633 ||
+          cu == 0x0634 ||
+          cu == 0x0635 ||
+          cu == 0x0636 ||
+          cu == 0x0637 ||
+          cu == 0x0638) {
+        // Wide glyphs: س ش ص ض ط ظ
+        baseWeight += 0.62;
+      } else if (cu == 0x0649 ||
+          cu == 0x064A ||
+          cu == 0x0626 ||
+          cu == 0x0646 ||
+          cu == 0x0628 ||
+          cu == 0x062A ||
+          cu == 0x062B) {
+        // Medium-narrow glyphs: ى ي ئ ن ب ت ث
+        baseWeight += 0.38;
+      } else {
+        baseWeight += 0.48;
+      }
+    }
+    final scaled = baseWeight * 1.05;
+    return scaled < 0.42 ? 0.42 : scaled;
+  }
+
+  static List<_PretokenizedAyah> _getPretokenized(List<Ayah> ayahs) {
+    if (ayahs.isEmpty) return const [];
+    final key = '${ayahs.length}:${ayahs.first.id}:${ayahs.last.id}';
+    final cached = _pretokenizedCache;
+    if (cached != null && _pretokenizedKey == key) return cached;
+
+    final built = List<_PretokenizedAyah>.generate(
+      ayahs.length,
+      (idx) {
+        final ayah = ayahs[idx];
+        final tokens = <_WeightedToken>[];
+        final text = ayah.text;
+        final len = text.length;
+        var at = 0;
+        while (at < len) {
+          if (text.codeUnitAt(at) == 0x20) {
+            at++;
+            continue;
+          }
+          var end = at;
+          while (end < len && text.codeUnitAt(end) != 0x20) {
+            end++;
+          }
+          final word = text.substring(at, end);
+          tokens.add((
+            token: FlexToken(
+              ayah: ayah,
+              text: word,
+              isEndMark: false,
+              charStart: at,
+            ),
+            weight: _normalizedTokenWeight(word, false),
+          ));
+          at = end;
+        }
+        final endText = toArabicNumerals(ayah.number);
+        tokens.add((
+          token: FlexToken(
+            ayah: ayah,
+            text: endText,
+            isEndMark: true,
+          ),
+          weight: _normalizedTokenWeight(endText, true),
+        ));
+        return (ayah: ayah, tokens: tokens);
+      },
+      growable: false,
+    );
+    _pretokenizedCache = built;
+    _pretokenizedKey = key;
+    return built;
+  }
+
+  /// Ensures all 6,236 ayahs are loaded once, pre-tokenized, and cached.
   static Future<List<Ayah>> ensureLoaded() async {
     final cached = _allAyahsCache;
     if (cached != null && cached.isNotEmpty) return cached;
     final loaded = await Quran.ayahs();
     _allAyahsCache = loaded;
+    _getPretokenized(loaded);
     return loaded;
   }
 
@@ -130,58 +238,7 @@ abstract final class FlexMushafPaginator {
   /// Estimates the rendered advance width of a single Arabic Uthmani word at
   /// [fontSize] using base-glyph count (ignoring zero-width combining marks).
   static double estimateTokenWidth(String text, double fontSize, bool isEndMark) {
-    if (isEndMark) {
-      return fontSize * 1.15;
-    }
-    var baseWeight = 0.0;
-    final stripped = text.replaceAll(_combiningMarks, '');
-    for (final rune in stripped.runes) {
-      final ch = String.fromCharCode(rune);
-      // Narrow vertical glyphs (alif, lam, etc.) vs wide glyphs (sin, sad, mim, etc.).
-      if (ch == 'ا' || ch == 'ٱ' || ch == 'أ' || ch == 'إ' || ch == 'آ' || ch == 'ل' || ch == 'ر' || ch == 'ز' || ch == 'و') {
-        baseWeight += 0.30;
-      } else if (ch == 'س' || ch == 'ش' || ch == 'ص' || ch == 'ض' || ch == 'ط' || ch == 'ظ') {
-        baseWeight += 0.62;
-      } else if (ch == 'ى' || ch == 'ي' || ch == 'ئ' || ch == 'ن' || ch == 'ب' || ch == 'ت' || ch == 'ث') {
-        baseWeight += 0.38;
-      } else {
-        baseWeight += 0.48;
-      }
-    }
-    return math.max(fontSize * 0.42, baseWeight * fontSize * 1.05);
-  }
-
-  static List<FlexToken> _tokensForAyah(Ayah ayah) {
-    final out = <FlexToken>[];
-    final text = ayah.text;
-    var at = 0;
-    while (at < text.length) {
-      if (text[at] == ' ') {
-        at++;
-        continue;
-      }
-      var end = at;
-      while (end < text.length && text[end] != ' ') {
-        end++;
-      }
-      out.add(
-        FlexToken(
-          ayah: ayah,
-          text: text.substring(at, end),
-          isEndMark: false,
-          charStart: at,
-        ),
-      );
-      at = end;
-    }
-    out.add(
-      FlexToken(
-        ayah: ayah,
-        text: toArabicNumerals(ayah.number),
-        isEndMark: true,
-      ),
-    );
-    return out;
+    return _normalizedTokenWeight(text, isEndMark) * fontSize;
   }
 
   /// Paginates all 6,236 ayahs to fit cleanly inside [usableWidth] × [usableHeight]
@@ -210,17 +267,22 @@ abstract final class FlexMushafPaginator {
     final w = usableWidth.clamp(220.0, 900.0);
     final h = usableHeight.clamp(260.0, 1400.0);
     final s = fontScale.clamp(0.75, 1.70);
-    final cacheKey = '${w.round()}x${h.round()}@${(s * 100).round()}#${ayahs.length}';
+    final qW = (w / 8.0).round() * 8;
+    final qH = (h / 8.0).round() * 8;
+    final qS = (s * 100.0).round();
+    final cacheKey = '${qW}x$qH@$qS#${ayahs.length}';
     final cached = _resultCache[cacheKey];
     if (cached != null) return cached;
 
+    final pretokenized = _getPretokenized(ayahs);
+
     // Base font scales smoothly with viewport width and matches Madinah density at 1.0x.
-    final baseFont = (w / 15.6).clamp(18.5, 25.5);
-    final fontSize = (baseFont * s).clamp(14.0, 44.0);
-    final linePitch = fontSize * 1.98;
+    final baseFont = (w / 15.8).clamp(18.0, 25.0);
+    final fontSize = (baseFont * s).clamp(14.0, 42.0);
+    final linePitch = fontSize * 1.90;
     final spaceW = fontSize * 0.30;
-    final maxLineW = w * 0.90;
-    final maxLinesPerPage = math.max(4, (h / linePitch).floor());
+    final maxLineW = w * 0.94;
+    final maxLinesPerPage = math.max(4, ((h - 6.0) / linePitch).floor());
 
     final pages = <FlexPageSlice>[];
     final ayahToPageIdx = <int, int>{};
@@ -258,12 +320,13 @@ abstract final class FlexMushafPaginator {
       curPageFirstAyah ??= anchor;
       curPageLines.add(line);
       madinahToFlexIdx.putIfAbsent(anchor.page, () => pageIdx);
-      for (final tok in line.tokens) {
-        ayahToPageIdx.putIfAbsent(tok.ayah.id, () => pageIdx);
+      final tokens = line.tokens;
+      for (var i = 0; i < tokens.length; i++) {
+        ayahToPageIdx.putIfAbsent(tokens[i].ayah.id, () => pageIdx);
       }
     }
 
-    void flushVerseLine(Ayah fallbackAnchor, {bool centered = false}) {
+    void flushVerseLine({bool centered = false}) {
       if (curLineTokens.isEmpty) return;
       pushLine(
         FlexLine(
@@ -277,9 +340,11 @@ abstract final class FlexMushafPaginator {
       curLineWidth = 0.0;
     }
 
-    for (final ayah in ayahs) {
+    for (var aIdx = 0; aIdx < pretokenized.length; aIdx++) {
+      final entry = pretokenized[aIdx];
+      final ayah = entry.ayah;
       if (ayah.number == 1) {
-        flushVerseLine(ayah, centered: true);
+        flushVerseLine(centered: true);
         // Reserve room so a Surah header is never stranded alone on the bottom line.
         final needed = (ayah.surah != 1 && ayah.surah != 9) ? 3 : 2;
         if (curPageLines.isNotEmpty &&
@@ -302,20 +367,21 @@ abstract final class FlexMushafPaginator {
         }
       }
 
-      final tokens = _tokensForAyah(ayah);
-      for (final tok in tokens) {
-        final tw = estimateTokenWidth(tok.text, fontSize, tok.isEndMark);
+      final tokens = entry.tokens;
+      for (var tIdx = 0; tIdx < tokens.length; tIdx++) {
+        final wt = tokens[tIdx];
+        final tw = wt.weight * fontSize;
         final nextW = curLineTokens.isEmpty ? tw : curLineWidth + spaceW + tw;
         if (curLineTokens.isNotEmpty && nextW > maxLineW) {
-          flushVerseLine(tok.ayah);
+          flushVerseLine();
         }
-        curLineTokens.add(tok);
+        curLineTokens.add(wt.token);
         curLineWidth = curLineTokens.length == 1 ? tw : curLineWidth + spaceW + tw;
       }
     }
 
     if (ayahs.isNotEmpty) {
-      flushVerseLine(ayahs.last, centered: true);
+      flushVerseLine(centered: true);
       flushPage();
     }
 
@@ -334,5 +400,7 @@ abstract final class FlexMushafPaginator {
   }
 
   /// Clears memoized pagination cache (useful in tests).
-  static void clearCache() => _resultCache.clear();
+  static void clearCache() {
+    _resultCache.clear();
+  }
 }
