@@ -11,6 +11,7 @@ import 'package:noor_quran/features/azkar/azkar_repository.dart';
 import 'package:noor_quran/features/azkar/azkar_screen.dart';
 import 'package:noor_quran/features/home/home_screen.dart';
 import 'package:noor_quran/features/khatmah/khatmah_screen.dart';
+import 'package:noor_quran/features/quran/interactive_mushaf_page.dart';
 import 'package:noor_quran/features/quran/mushaf_reader_screen.dart';
 import 'package:noor_quran/features/quran/quran_controller.dart';
 import 'package:noor_quran/features/quran/quran_search_screen.dart';
@@ -371,7 +372,7 @@ void main() {
           lessThanOrEqualTo(profile.size.height - profile.padding.bottom + 0.5),
           reason: 'Bottom bar must clear nav bar / Home Indicator',
         );
-        expect(find.byType(MushafPage), findsWidgets);
+        expect(find.byType(InteractiveMushafPage), findsWidgets);
         expect(tester.takeException(), isNull);
         debugDefaultTargetPlatformOverride = null;
       });
