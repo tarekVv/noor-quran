@@ -37,6 +37,7 @@ flutter:
   assets:
     - assets/branding/
     - assets/data/
+    - assets/audio/
 
   fonts:
     - family: IBMPlexSansArabic
