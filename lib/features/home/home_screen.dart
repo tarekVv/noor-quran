@@ -60,14 +60,41 @@ const TafsirEntry _fallbackDailyTafsir = TafsirEntry(
   en: 'Will these people who turn away not ponder over the Qur’ān and reflect over what is in it? If they pondered over it, it will guide them to every good and will distance them from every evil. Or are there locks on the hearts of these people that are tightly closed, so that no advice reaches them and no reminder benefits them?',
 );
 
-class HomeScreen extends ConsumerWidget {
+class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
 
   static const continueReadingCardKey =
       ValueKey('home_continue_reading_card');
+  static const homeLogoButtonKey = ValueKey('home_logo_btn');
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends ConsumerState<HomeScreen> {
+  final ScrollController _scrollCtrl = ScrollController();
+
+  @override
+  void dispose() {
+    _scrollCtrl.dispose();
+    super.dispose();
+  }
+
+  void _scrollToTop() {
+    if (_scrollCtrl.hasClients && _scrollCtrl.offset > 0) {
+      _scrollCtrl.animateTo(
+        0,
+        duration: const Duration(milliseconds: 280),
+        curve: Curves.easeOutCubic,
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    ref.listen<int>(homeScrollToTopTriggerProvider, (prev, next) {
+      if (prev != next) _scrollToTop();
+    });
     final l10n = AppLocalizations.of(context);
     final c = context.noor;
     final settings = ref.watch(settingsProvider);
@@ -120,19 +147,38 @@ class HomeScreen extends ConsumerWidget {
     return Scaffold(
       body: SafeArea(
         child: CustomScrollView(
+          controller: _scrollCtrl,
           slivers: [
             SliverToBoxAdapter(
               child: Padding(
                 padding: EdgeInsetsDirectional.fromSTEB(hPad, 16, hPad, 12),
                 child: Row(
                   children: [
-                    Image.asset(
-                      'assets/branding/splash_logo.png',
-                      width: 44,
-                      height: 44,
-                      color: c.isDark
-                          ? NoorColors.warmPaleGold
-                          : NoorColors.midnightNavy,
+                    Tooltip(
+                      message: l10n.navHome,
+                      child: Semantics(
+                        button: true,
+                        label: l10n.navHome,
+                        child: InkWell(
+                          key: HomeScreen.homeLogoButtonKey,
+                          borderRadius: BorderRadius.circular(12),
+                          onTap: () {
+                            ref.read(activeTabProvider.notifier).state = 0;
+                            _scrollToTop();
+                          },
+                          child: Padding(
+                            padding: const EdgeInsets.all(2),
+                            child: Image.asset(
+                              'assets/branding/splash_logo.png',
+                              width: 44,
+                              height: 44,
+                              color: c.isDark
+                                  ? NoorColors.warmPaleGold
+                                  : NoorColors.midnightNavy,
+                            ),
+                          ),
+                        ),
+                      ),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
@@ -140,20 +186,22 @@ class HomeScreen extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            l10n.assalamuAlaikum,
+                            greeting,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               fontFamily: isArabic
                                   ? settings.arabicFont.fontFamily
                                   : 'Inter',
-                              fontSize: isArabic ? 22 : 19,
+                              fontSize: isArabic ? 20 : 18,
                               fontWeight: FontWeight.w700,
                               color: c.textPrimary,
                             ),
                           ),
                           Text(
-                            greeting,
+                            l10n.appTagline,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               fontSize: 12.5,
                               color: c.textSecondary,
