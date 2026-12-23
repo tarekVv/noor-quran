@@ -479,8 +479,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shortcuts => 'اختصارات';
 
   @override
-  String get offlineBadge =>
-      'يعمل بالكامل دون إنترنت • بدون إعلانات • بدون تتبّع';
+  String get offlineBadge => 'يعمل بالكامل دون إنترنت • بدون إعلانات';
 
   @override
   String get secLanguage => 'اللغة';
@@ -692,7 +691,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get privacyNoticeBody =>
-      'يعمل القرآن والتفسير والأذكار والأحاديث المدمجة 100% دون إنترنت. يُستخدم الإنترنت عند الطلب فقط عبر اتصال HTTPS مُشفَّر ومقيّد بقائمة خوادم موثوقة لتشغيل تلاوات mp3quran.net وإذاعة القرآن وتحميل أبواب الحديث الإضافية (مع حفظها محلياً). بدون إعلانات أو تتبّع أو جمع أي بيانات شخصية.';
+      'يعمل القرآن والتفسير والأذكار والأحاديث المدمجة 100% دون إنترنت. يُستخدم الإنترنت عند الطلب فقط عبر اتصال HTTPS مُشفَّر ومقيّد بقائمة خوادم موثوقة لتشغيل تلاوات mp3quran.net وإذاعة القرآن وتحميل أبواب الحديث الإضافية (مع حفظها محلياً). بدون إعلانات أو جمع لأي بيانات شخصية.';
 
   @override
   String get appVersion => 'الإصدار 1.0.0';
