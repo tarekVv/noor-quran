@@ -9,10 +9,12 @@ import '../../core/widgets/surah_calligraphy_name.dart';
 import '../../l10n/app_localizations.dart';
 import '../quran/mushaf_reader_screen.dart';
 import '../quran/quran_controller.dart';
+import '../quran/surah_ayah_picker_sheet.dart';
 import '../settings/settings_controller.dart';
 import 'audio_catalog_defaults.dart';
 import 'audio_controller.dart';
 import 'audio_models.dart';
+import 'reader_ayah_player_bar.dart';
 
 /// Combined **الاستماع للقرآن (mp3quran.net)** & **إذاعة القرآن الكريم (Quran Radio)**
 /// screen supporting 246 HTTPS reciters, all 114 Surahs, speed/loop/sleep timer,
@@ -139,6 +141,10 @@ class _QuranAudioScreenState extends ConsumerState<QuranAudioScreen>
     final audio = ref.watch(audioControllerProvider);
 
     return Scaffold(
+      bottomNavigationBar: const SafeArea(
+        top: false,
+        child: ReaderAyahPlayerBar(),
+      ),
       appBar: AppBar(
         title: Text(l10n.audioTitle),
         actions: [
@@ -461,7 +467,20 @@ class _RecitersTabState extends ConsumerState<_RecitersTab> {
                             ],
                           ),
                         ),
-                        if (audio.surahNumber != null)
+                        if (audio.surahNumber != null) ...[
+                          IconButton(
+                            key: const ValueKey('active_surah_pick_ayah_btn'),
+                            tooltip: l10n.pickAyahToPlay,
+                            onPressed: () => showSurahAyahPickerSheet(
+                              context: context,
+                              ref: ref,
+                              surahNumber: audio.surahNumber!,
+                            ),
+                            icon: const Icon(
+                              Icons.playlist_play_rounded,
+                              color: NoorColors.warmPaleGold,
+                            ),
+                          ),
                           IconButton(
                             tooltip: l10n.readInMushaf,
                             onPressed: () {
@@ -482,6 +501,7 @@ class _RecitersTabState extends ConsumerState<_RecitersTab> {
                               color: NoorColors.warmPaleGold,
                             ),
                           ),
+                        ],
                       ],
                     ),
                     const SizedBox(height: 8),
@@ -669,12 +689,38 @@ class _RecitersTabState extends ConsumerState<_RecitersTab> {
                           : c.textSecondary,
                     ),
                   ),
-                  trailing: Icon(
-                    isCurrent && audio.isPlaying
-                        ? Icons.pause_circle_filled_rounded
-                        : Icons.play_circle_fill_rounded,
-                    size: 32,
-                    color: isCurrent ? c.onHighlightChip : c.accent,
+                  trailing: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      IconButton(
+                        key: ValueKey('audio_pick_ayah_${s.number}'),
+                        tooltip: l10n.pickAyahToPlay,
+                        constraints: const BoxConstraints(
+                          minWidth: 38,
+                          minHeight: 38,
+                        ),
+                        padding: EdgeInsets.zero,
+                        onPressed: () => showSurahAyahPickerSheet(
+                          context: context,
+                          ref: ref,
+                          surahNumber: s.number,
+                        ),
+                        icon: Icon(
+                          Icons.playlist_play_rounded,
+                          size: 26,
+                          color: isCurrent
+                              ? c.onHighlightChip
+                              : c.textSecondary,
+                        ),
+                      ),
+                      Icon(
+                        isCurrent && audio.isPlaying
+                            ? Icons.pause_circle_filled_rounded
+                            : Icons.play_circle_fill_rounded,
+                        size: 32,
+                        color: isCurrent ? c.onHighlightChip : c.accent,
+                      ),
+                    ],
                   ),
                   onTap: () {
                     if (isCurrent) {
