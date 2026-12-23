@@ -8,7 +8,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/theme/noor_theme.dart';
 import '../../core/utils/number_formatter.dart';
+import '../../core/utils/web_download_helper.dart';
 import '../../core/widgets/surah_calligraphy_name.dart';
+import '../../core/widgets/web_apk_download_card.dart';
 import '../../l10n/app_localizations.dart';
 import '../audio/quran_audio_screen.dart';
 import '../azkar/azkar_controller.dart';
@@ -676,6 +678,17 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 child: const AyahOfTheWeekCard(),
               ),
             ),
+            if (isWebDownloadSupported)
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: EdgeInsetsDirectional.fromSTEB(hPad, 0, hPad, 28),
+                  child: const WebApkDownloadCard(
+                    key: ValueKey('home_download_apk_card'),
+                    downloadButtonKey: ValueKey('home_download_apk_btn'),
+                    guideButtonKey: ValueKey('home_download_guide_btn'),
+                  ),
+                ),
+              ),
           ],
         ),
       ),

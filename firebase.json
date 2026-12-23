@@ -26,6 +26,12 @@
         ]
       },
       {
+        "source": "**/MaterialIcons-Regular.otf",
+        "headers": [
+          { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+        ]
+      },
+      {
         "source": "**/*.@(js|json|tsv)",
         "headers": [
           { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }

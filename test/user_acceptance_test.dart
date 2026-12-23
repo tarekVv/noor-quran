@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mushaf_text/mushaf_text.dart';
 import 'package:noor_quran/core/theme/noor_theme.dart';
 import 'package:noor_quran/core/utils/arabic_normalizer.dart';
+import 'package:noor_quran/core/utils/web_download_helper.dart';
 import 'package:noor_quran/features/audio/audio_catalog_defaults.dart';
 import 'package:noor_quran/features/audio/audio_controller.dart';
 import 'package:noor_quran/features/audio/audio_engine.dart';
@@ -624,6 +625,173 @@ void main() {
         expect(find.byKey(const ValueKey('word_and_ayah_sheet')), findsOneWidget);
         expect(find.textContaining('معنى الكلمة'), findsOneWidget);
         expect(tester.takeException(), isNull);
+      },
+    );
+
+    testWidgets(
+      'TC-12: Web APK download UI is hidden on native builds and works cleanly on Web mode',
+      (tester) async {
+        addTearDown(() {
+          debugForceWebDownloadCard = false;
+          debugOnDownloadApkOverride = null;
+          debugOnOpenDownloadPageOverride = null;
+        });
+
+        // 1) Native mode (default): all APK download UI must remain hidden.
+        debugForceWebDownloadCard = false;
+        SharedPreferences.setMockInitialValues({
+          'noor.locale': 'ar',
+          'noor.theme': 'dark',
+        });
+        final prefs = await SharedPreferences.getInstance();
+        tester.view.physicalSize = const Size(393, 852);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
+
+        await tester.pumpWidget(
+          buildApp(
+            scopeKey: const ValueKey('tc12_native_more'),
+            prefs: prefs,
+            size: const Size(393, 852),
+            home: const MoreScreen(),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.byKey(const ValueKey('more_download_apk_card')), findsNothing);
+
+        await tester.pumpWidget(
+          buildApp(
+            scopeKey: const ValueKey('tc12_native_home'),
+            prefs: prefs,
+            size: const Size(393, 852),
+            home: const HomeScreen(),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.byKey(const ValueKey('home_download_apk_card')), findsNothing);
+
+        await tester.pumpWidget(
+          buildApp(
+            scopeKey: const ValueKey('tc12_native_settings'),
+            prefs: prefs,
+            size: const Size(393, 852),
+            home: const SettingsScreen(),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.byKey(const ValueKey('settings_download_apk_tile')), findsNothing);
+
+        // 2) Web mode: verify cards/tiles render overflow-free on 360x640 @ 1.3x in ar & en
+        // and invoke the APK download URL and install guide page callbacks.
+        debugForceWebDownloadCard = true;
+        String? lastDownloadUrl;
+        String? lastGuidePath;
+        debugOnDownloadApkOverride = (url) => lastDownloadUrl = url;
+        debugOnOpenDownloadPageOverride = (path) => lastGuidePath = path;
+
+        tester.view.physicalSize = const Size(360, 640);
+        for (final locale in ['ar', 'en']) {
+          SharedPreferences.setMockInitialValues({
+            'noor.locale': locale,
+            'noor.theme': 'dark',
+          });
+          final webPrefs = await SharedPreferences.getInstance();
+          lastDownloadUrl = null;
+          lastGuidePath = null;
+
+          // MoreScreen
+          await tester.pumpWidget(
+            buildApp(
+              scopeKey: ValueKey('tc12_web_more_$locale'),
+              prefs: webPrefs,
+              size: const Size(360, 640),
+              home: const MediaQuery(
+                data: MediaQueryData(
+                  size: Size(360, 640),
+                  textScaler: TextScaler.linear(1.3),
+                ),
+                child: MoreScreen(),
+              ),
+            ),
+          );
+          await tester.pumpAndSettle();
+          expect(find.byKey(const ValueKey('more_download_apk_card')), findsOneWidget);
+          await tester.tap(find.byKey(const ValueKey('more_download_apk_btn')));
+          await tester.pumpAndSettle();
+          expect(lastDownloadUrl, kNoorApkDownloadUrl);
+          expect(
+            find.text(
+              locale == 'ar'
+                  ? 'جاري تحميل تطبيق نور (Noor-v1.0.0.apk)...'
+                  : 'Downloading Noor Android App (Noor-v1.0.0.apk)...',
+            ),
+            findsOneWidget,
+          );
+          await tester.tap(find.byKey(const ValueKey('more_download_guide_btn')));
+          await tester.pumpAndSettle();
+          expect(lastGuidePath, kNoorDownloadPagePath);
+          expect(tester.takeException(), isNull);
+
+          // HomeScreen
+          await tester.pumpWidget(
+            buildApp(
+              scopeKey: ValueKey('tc12_web_home_$locale'),
+              prefs: webPrefs,
+              size: const Size(360, 640),
+              home: const MediaQuery(
+                data: MediaQueryData(
+                  size: Size(360, 640),
+                  textScaler: TextScaler.linear(1.3),
+                ),
+                child: HomeScreen(),
+              ),
+            ),
+          );
+          await tester.pumpAndSettle();
+          final homeCard = find.byKey(const ValueKey('home_download_apk_card'));
+          await tester.scrollUntilVisible(
+            homeCard,
+            400,
+            scrollable: find.byType(Scrollable).first,
+          );
+          await tester.pumpAndSettle();
+          expect(homeCard, findsOneWidget);
+          expect(tester.takeException(), isNull);
+
+          // SettingsScreen
+          lastDownloadUrl = null;
+          await tester.pumpWidget(
+            buildApp(
+              scopeKey: ValueKey('tc12_web_settings_$locale'),
+              prefs: webPrefs,
+              size: const Size(360, 640),
+              home: const MediaQuery(
+                data: MediaQueryData(
+                  size: Size(360, 640),
+                  textScaler: TextScaler.linear(1.3),
+                ),
+                child: SettingsScreen(),
+              ),
+            ),
+          );
+          await tester.pumpAndSettle();
+          final settingsTile =
+              find.byKey(const ValueKey('settings_download_apk_tile'));
+          await tester.scrollUntilVisible(
+            settingsTile,
+            400,
+            scrollable: find.byType(Scrollable).first,
+          );
+          await tester.pumpAndSettle();
+          expect(settingsTile, findsOneWidget);
+          await tester.tap(settingsTile);
+          await tester.pumpAndSettle();
+          expect(lastDownloadUrl, kNoorApkDownloadUrl);
+          expect(tester.takeException(), isNull);
+        }
       },
     );
   });

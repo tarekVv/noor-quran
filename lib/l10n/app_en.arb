@@ -299,5 +299,10 @@
   "flexPagesBadge": "Flex Pages",
   "ayahOptions": "Ayah Options",
   "fullTafsir": "Full Tafsir",
-  "holdWordHint": "Long-press any word for its meaning, or tap an ayah number for ayah options"
+  "holdWordHint": "Long-press any word for its meaning, or tap an ayah number for ayah options",
+  "downloadAndroidApk": "Download Android App (APK)",
+  "downloadAndroidApkSub": "Install Noor on Android — Quran & Azkar 100% offline",
+  "downloadApkBtn": "Download APK",
+  "downloadGuideBtn": "Install Guide",
+  "apkDownloadStarted": "Downloading Noor Android App (Noor-v1.0.0.apk)..."
 }

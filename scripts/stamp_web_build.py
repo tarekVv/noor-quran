@@ -112,6 +112,40 @@ def main() -> int:
     with open(bootstrap_path, "w", encoding="utf-8", newline="\n") as f:
         f.write(bootstrap_js)
 
+    # 4b. Version-stamp MaterialIcons-Regular.otf and FontManifest.json filenames
+    # so browsers holding a legacy 1-year immutable cache entry fetch fresh glyphs.
+    icons_src = os.path.join(build_dir, "assets", "fonts", "MaterialIcons-Regular.otf")
+    font_manifest_path = os.path.join(build_dir, "assets", "FontManifest.json")
+    main_js_path = os.path.join(build_dir, "main.dart.js")
+    if os.path.isfile(icons_src) and os.path.isfile(font_manifest_path) and os.path.isfile(main_js_path):
+        stamped_icons_name = f"MaterialIcons-Regular.{build_id}.otf"
+        stamped_icons_dst = os.path.join(build_dir, "assets", "fonts", stamped_icons_name)
+        shutil.copyfile(icons_src, stamped_icons_dst)
+
+        with open(font_manifest_path, "r", encoding="utf-8") as f:
+            font_manifest = f.read()
+        if "fonts/MaterialIcons-Regular.otf" in font_manifest:
+            font_manifest = font_manifest.replace(
+                "fonts/MaterialIcons-Regular.otf",
+                f"fonts/{stamped_icons_name}",
+            )
+            with open(font_manifest_path, "w", encoding="utf-8", newline="\n") as f:
+                f.write(font_manifest)
+
+        stamped_manifest_name = f"FontManifest.{build_id}.json"
+        stamped_manifest_dst = os.path.join(build_dir, "assets", stamped_manifest_name)
+        with open(stamped_manifest_dst, "w", encoding="utf-8", newline="\n") as f:
+            f.write(font_manifest)
+
+        with open(main_js_path, "r", encoding="utf-8") as f:
+            main_js = f.read()
+        if '"FontManifest.json"' in main_js:
+            main_js = main_js.replace('"FontManifest.json"', f'"{stamped_manifest_name}"')
+            with open(main_js_path, "w", encoding="utf-8", newline="\n") as f:
+                f.write(main_js)
+        print(f"STAMPED_FONT_MANIFEST={stamped_manifest_name}")
+        print(f"STAMPED_MATERIAL_ICONS={stamped_icons_name}")
+
     # 5. Copy self-destructing cleanup service worker.
     src_sw = os.path.join(repo_root, "web", "flutter_service_worker.js")
     dst_sw = os.path.join(build_dir, "flutter_service_worker.js")

@@ -912,4 +912,21 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get holdWordHint =>
       'Long-press any word for its meaning, or tap an ayah number for ayah options';
+
+  @override
+  String get downloadAndroidApk => 'Download Android App (APK)';
+
+  @override
+  String get downloadAndroidApkSub =>
+      'Install Noor on Android — Quran & Azkar 100% offline';
+
+  @override
+  String get downloadApkBtn => 'Download APK';
+
+  @override
+  String get downloadGuideBtn => 'Install Guide';
+
+  @override
+  String get apkDownloadStarted =>
+      'Downloading Noor Android App (Noor-v1.0.0.apk)...';
 }

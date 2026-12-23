@@ -1804,6 +1804,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Long-press any word for its meaning, or tap an ayah number for ayah options'**
   String get holdWordHint;
+
+  /// No description provided for @downloadAndroidApk.
+  ///
+  /// In en, this message translates to:
+  /// **'Download Android App (APK)'**
+  String get downloadAndroidApk;
+
+  /// No description provided for @downloadAndroidApkSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Install Noor on Android — Quran & Azkar 100% offline'**
+  String get downloadAndroidApkSub;
+
+  /// No description provided for @downloadApkBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Download APK'**
+  String get downloadApkBtn;
+
+  /// No description provided for @downloadGuideBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Install Guide'**
+  String get downloadGuideBtn;
+
+  /// No description provided for @apkDownloadStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading Noor Android App (Noor-v1.0.0.apk)...'**
+  String get apkDownloadStarted;
 }
 
 class _AppLocalizationsDelegate

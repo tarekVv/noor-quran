@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mushaf_text/mushaf_text.dart';
 
 import '../../core/theme/noor_theme.dart';
+import '../../core/utils/web_download_helper.dart';
 import '../../core/widgets/surah_calligraphy_name.dart';
 import '../../l10n/app_localizations.dart';
 import '../audio/audio_catalog_defaults.dart';
@@ -952,6 +953,26 @@ class _DataAboutSection extends StatelessWidget {
       padding: EdgeInsets.zero,
       child: Column(
         children: [
+          if (isWebDownloadSupported) ...[
+            ListTile(
+              key: const ValueKey('settings_download_apk_tile'),
+              leading: Icon(Icons.android_rounded, color: c.accent),
+              title: Text(l10n.downloadAndroidApk),
+              subtitle: Text(
+                l10n.downloadAndroidApkSub,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+              trailing: Icon(Icons.download_rounded, color: c.accent),
+              onTap: () {
+                triggerWebApkDownload();
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(l10n.apkDownloadStarted)),
+                );
+              },
+            ),
+            Divider(color: c.divider),
+          ],
           ListTile(
             leading: Icon(Icons.draw_rounded, color: c.accent),
             title: Text(l10n.replayIntro),

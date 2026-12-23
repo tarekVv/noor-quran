@@ -912,4 +912,20 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get holdWordHint =>
       'اضغط مطولاً على أي كلمة لمعرفة معناها، أو اضغط رقم الآية لخياراتها';
+
+  @override
+  String get downloadAndroidApk => 'تحميل تطبيق أندرويد (APK)';
+
+  @override
+  String get downloadAndroidApkSub =>
+      'ثبّت تطبيق نور على هاتفك الأندرويد — المصحف والأذكار بدون إنترنت';
+
+  @override
+  String get downloadApkBtn => 'تحميل APK';
+
+  @override
+  String get downloadGuideBtn => 'دليل التثبيت';
+
+  @override
+  String get apkDownloadStarted => 'جاري تحميل تطبيق نور (Noor-v1.0.0.apk)...';
 }

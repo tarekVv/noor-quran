@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/noor_theme.dart';
 import '../../core/utils/number_formatter.dart';
+import '../../core/utils/web_download_helper.dart';
+import '../../core/widgets/web_apk_download_card.dart';
 import '../../l10n/app_localizations.dart';
 import '../audio/quran_audio_screen.dart';
 import '../khatmah/khatmah_controller.dart';
@@ -131,6 +133,14 @@ class MoreScreen extends ConsumerWidget {
               ),
             ),
           ),
+          if (isWebDownloadSupported) ...[
+            const SizedBox(height: 14),
+            const WebApkDownloadCard(
+              key: ValueKey('more_download_apk_card'),
+              downloadButtonKey: ValueKey('more_download_apk_btn'),
+              guideButtonKey: ValueKey('more_download_guide_btn'),
+            ),
+          ],
           const SizedBox(height: 24),
           Text(
             l10n.dailyTools,

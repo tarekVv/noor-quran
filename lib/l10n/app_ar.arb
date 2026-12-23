@@ -284,5 +284,10 @@
   "flexPagesBadge": "صفحات مرنة",
   "ayahOptions": "خيارات الآية",
   "fullTafsir": "التفسير الكامل",
-  "holdWordHint": "اضغط مطولاً على أي كلمة لمعرفة معناها، أو اضغط رقم الآية لخياراتها"
+  "holdWordHint": "اضغط مطولاً على أي كلمة لمعرفة معناها، أو اضغط رقم الآية لخياراتها",
+  "downloadAndroidApk": "تحميل تطبيق أندرويد (APK)",
+  "downloadAndroidApkSub": "ثبّت تطبيق نور على هاتفك الأندرويد — المصحف والأذكار بدون إنترنت",
+  "downloadApkBtn": "تحميل APK",
+  "downloadGuideBtn": "دليل التثبيت",
+  "apkDownloadStarted": "جاري تحميل تطبيق نور (Noor-v1.0.0.apk)..."
 }
