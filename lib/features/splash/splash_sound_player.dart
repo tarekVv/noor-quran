@@ -31,7 +31,7 @@ class SplashSoundPlayer {
       }
       await p.setVolume(1.0);
       if (seekTo != null) {
-        final clampedMs = seekTo.inMilliseconds.clamp(0, 5500);
+        final clampedMs = seekTo.inMilliseconds.clamp(0, 6450);
         await p.seek(Duration(milliseconds: clampedMs));
       }
       await p.play();
