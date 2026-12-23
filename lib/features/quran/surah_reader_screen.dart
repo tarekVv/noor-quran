@@ -12,6 +12,8 @@ import '../audio/reader_ayah_player_bar.dart';
 import '../settings/settings_controller.dart';
 import 'mushaf_reader_screen.dart';
 import 'quran_controller.dart';
+import 'surah_ayah_picker_sheet.dart';
+import 'tafsir_sheet.dart';
 
 /// Scrollable Surah/Ayah reader supporting adjustable font scaling (`0.85x–1.50x`)
 /// while keeping Quran verses strictly RTL in authentic Uthmanic Hafs script.
@@ -42,6 +44,17 @@ class SurahReaderScreen extends ConsumerWidget {
               : (meta?.nameEn ?? ''),
         ),
         actions: [
+          IconButton(
+            key: const ValueKey('surah_reader_pick_ayah_btn'),
+            tooltip: l10n.pickAyahToPlay,
+            constraints: const BoxConstraints(minWidth: 42, minHeight: 48),
+            onPressed: () => showSurahAyahPickerSheet(
+              context: context,
+              ref: ref,
+              surahNumber: surahNumber,
+            ),
+            icon: Icon(Icons.playlist_play_rounded, color: c.accent),
+          ),
           IconButton(
             tooltip: l10n.listenToSurah,
             constraints: const BoxConstraints(minWidth: 42, minHeight: 48),
@@ -218,6 +231,27 @@ class SurahReaderScreen extends ConsumerWidget {
                                     size: 18,
                                     color: c.accent,
                                   ),
+                                IconButton(
+                                  key: ValueKey('surah_tafsir_ayah_${ayah.number}'),
+                                  tooltip: l10n.tafsirMuyassar,
+                                  constraints: const BoxConstraints(
+                                    minWidth: 36,
+                                    minHeight: 36,
+                                  ),
+                                  padding: EdgeInsets.zero,
+                                  onPressed: () => showAyahTafsirModal(
+                                    context: context,
+                                    ref: ref,
+                                    ayah: ayah,
+                                  ),
+                                  icon: Icon(
+                                    Icons.menu_book_outlined,
+                                    size: 20,
+                                    color: isAudioCurrent
+                                        ? c.onHighlightChip
+                                        : c.textSecondary,
+                                  ),
+                                ),
                                 IconButton(
                                   key: ValueKey('surah_play_ayah_${ayah.number}'),
                                   tooltip: l10n.listenToAyah,
