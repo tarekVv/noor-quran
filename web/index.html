@@ -129,32 +129,95 @@
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
   <script>
+    window.__NOOR_BUILD_ID__ = "__NOOR_BUILD_ID_PLACEHOLDER__";
     (function () {
-      if (!('serviceWorker' in navigator)) return;
-      var flag = 'noor_sw_v2_cleaned';
-      var hadSW = false;
-      navigator.serviceWorker.getRegistrations().then(function (regs) {
-        if (!regs || regs.length === 0) return null;
-        hadSW = true;
-        return Promise.all(regs.map(function (r) { return r.unregister(); }));
-      }).then(function () {
-        if (!('caches' in window)) return null;
-        return caches.keys().then(function (keys) {
-          var stale = keys.filter(function (k) { return k.indexOf('flutter') !== -1; });
-          if (stale.length === 0) return null;
-          hadSW = true;
-          return Promise.all(stale.map(function (k) { return caches.delete(k); }));
-        });
-      }).then(function () {
-        if (hadSW) {
-          try {
-            if (!sessionStorage.getItem(flag)) {
-              sessionStorage.setItem(flag, '1');
-              window.location.reload();
-            }
-          } catch (_) {}
+      var swFlag = 'noor_sw_v2_cleaned';
+      var reloadFlag = 'noor_reloaded_for';
+
+      function clearSwAndCaches() {
+        var tasks = [];
+        if ('serviceWorker' in navigator) {
+          tasks.push(
+            navigator.serviceWorker.getRegistrations().then(function (regs) {
+              if (!regs || regs.length === 0) return false;
+              return Promise.all(regs.map(function (r) { return r.unregister(); }))
+                .then(function () { return true; });
+            }).catch(function () { return false; })
+          );
         }
-      }).catch(function () {});
+        if ('caches' in window) {
+          tasks.push(
+            caches.keys().then(function (keys) {
+              if (!keys || keys.length === 0) return false;
+              return Promise.all(keys.map(function (k) { return caches.delete(k); }))
+                .then(function () { return true; });
+            }).catch(function () { return false; })
+          );
+        }
+        return Promise.all(tasks).then(function (results) {
+          return results.some(Boolean);
+        });
+      }
+
+      // One-time cleanup for returning browsers carrying a legacy Flutter SW.
+      if ('serviceWorker' in navigator) {
+        var hadSW = false;
+        navigator.serviceWorker.getRegistrations().then(function (regs) {
+          if (!regs || regs.length === 0) return null;
+          hadSW = true;
+          return Promise.all(regs.map(function (r) { return r.unregister(); }));
+        }).then(function () {
+          if (!('caches' in window)) return null;
+          return caches.keys().then(function (keys) {
+            var stale = keys.filter(function (k) { return k.indexOf('flutter') !== -1; });
+            if (stale.length === 0) return null;
+            hadSW = true;
+            return Promise.all(stale.map(function (k) { return caches.delete(k); }));
+          });
+        }).then(function () {
+          if (hadSW) {
+            try {
+              if (!sessionStorage.getItem(swFlag)) {
+                sessionStorage.setItem(swFlag, '1');
+                window.location.reload();
+              }
+            } catch (_) {}
+          }
+        }).catch(function () {});
+      }
+
+      // Live auto-update watcher: fetches noor_build.json and reloads cleanly
+      // whenever a newer version is deployed to Firebase Hosting.
+      function checkForNewBuild() {
+        var current = window.__NOOR_BUILD_ID__;
+        if (!current || current.indexOf('__') === 0) return;
+        fetch('noor_build.json?t=' + Date.now(), { cache: 'no-store' })
+          .then(function (res) {
+            if (!res || !res.ok) return null;
+            return res.json();
+          })
+          .then(function (data) {
+            if (!data || !data.buildId || typeof data.buildId !== 'string') return;
+            if (data.buildId === current) return;
+            try {
+              if (sessionStorage.getItem(reloadFlag) === data.buildId) return;
+              sessionStorage.setItem(reloadFlag, data.buildId);
+            } catch (_) {}
+            clearSwAndCaches().finally(function () {
+              window.location.reload();
+            });
+          })
+          .catch(function () {});
+      }
+
+      setTimeout(checkForNewBuild, 3000);
+      setInterval(checkForNewBuild, 180000);
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible') {
+          checkForNewBuild();
+        }
+      });
+      window.addEventListener('focus', checkForNewBuild);
     })();
   </script>
   <script src="flutter_bootstrap.js" async=""></script>
