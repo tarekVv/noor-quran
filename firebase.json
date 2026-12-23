@@ -26,7 +26,7 @@
         ]
       },
       {
-        "source": "/@(index.html|download.html|flutter_service_worker.js|flutter_bootstrap.js|manifest.json)",
+        "source": "/@(index.html|download.html|main.dart.js|flutter.js|flutter_service_worker.js|flutter_bootstrap.js|manifest.json)",
         "headers": [
           { "key": "Cache-Control", "value": "no-cache" }
         ]
