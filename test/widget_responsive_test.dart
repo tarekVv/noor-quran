@@ -8,6 +8,8 @@ import 'package:noor_quran/core/theme/noor_theme.dart';
 import 'package:noor_quran/features/azkar/azkar_controller.dart';
 import 'package:noor_quran/features/azkar/azkar_repository.dart';
 import 'package:noor_quran/features/more/more_screen.dart';
+import 'package:noor_quran/features/quran/flex_mushaf_paginator.dart';
+import 'package:noor_quran/features/quran/interactive_mushaf_page.dart';
 import 'package:noor_quran/features/quran/mushaf_reader_screen.dart';
 import 'package:noor_quran/features/settings/settings_controller.dart';
 import 'package:noor_quran/features/settings/settings_screen.dart';
@@ -22,6 +24,10 @@ import 'package:noor_quran/main.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
+  setUpAll(() async {
+    await FlexMushafPaginator.ensureLoaded();
+  });
+
   final sampleAzkarJson =
       File('assets/data/azkar_hisn_almuslim.json').readAsStringSync();
   final sampleCategories = AzkarRepository.parseJson(sampleAzkarJson);
@@ -282,7 +288,7 @@ void main() {
           reason: 'Bottom bar must not overlap Mushaf content area',
         );
 
-        final mushafFinder = find.byType(MushafPage);
+        final mushafFinder = find.byType(InteractiveMushafPage);
         expect(mushafFinder, findsWidgets);
         for (final el in mushafFinder.evaluate()) {
           final box = el.renderObject! as RenderBox;
@@ -344,7 +350,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byKey(const ValueKey('mushaf_page_canvas_2')), findsOneWidget);
-    expect(find.byType(MushafPage), findsOneWidget);
+    expect(find.byType(InteractiveMushafPage), findsOneWidget);
     expect(find.textContaining('البقرة'), findsWidgets);
     expect(tester.takeException(), isNull);
   });
@@ -529,11 +535,12 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      // Default 100% renders standard MushafPage
-      expect(find.byType(MushafPage), findsOneWidget);
+      // Default 100% renders standard InteractiveMushafPage
+      expect(find.byType(InteractiveMushafPage), findsOneWidget);
       expect(find.byKey(MushafReaderScreen.fontSizeButtonKey), findsOneWidget);
       expect(tester.takeException(), isNull);
 
+      // Open live Quran Font Size sheet and enlarge to 1.45x
       // Open live Quran Font Size sheet and enlarge to 1.45x
       await tester.tap(find.byKey(MushafReaderScreen.fontSizeButtonKey));
       await tester.pumpAndSettle();
@@ -550,9 +557,12 @@ void main() {
       ).pop();
       await tester.pumpAndSettle();
 
-      // Reflowable enlarged page renders cleanly
-      expect(find.byKey(const ValueKey('reflowable_mushaf_page_5')),
-          findsOneWidget);
+      // Flex-reflowed enlarged page renders cleanly with > 604 total pages
+      expect(find.byType(InteractiveFlexPage), findsOneWidget);
+      expect(
+        find.textContaining(RegExp(r'/[ \u00A0]*([6-9]\d{2}|[1-9]\d{3})|[٦-٩][٠-٩]{2}|[١-٩][٠-٩]{3}')),
+        findsWidgets,
+      );
       expect(tester.takeException(), isNull);
 
       // Tap center still enters & exits fullscreen cleanly at resized scale
@@ -577,7 +587,7 @@ void main() {
       ).pop();
       await tester.pumpAndSettle();
 
-      expect(find.byType(MushafPage), findsOneWidget);
+      expect(find.byType(InteractiveMushafPage), findsOneWidget);
       expect(tester.takeException(), isNull);
     }
 
