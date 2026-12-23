@@ -880,4 +880,24 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get nextAyah => 'الآية التالية';
+
+  @override
+  String get pickAyahToPlay => 'اختر آية للتشغيل';
+
+  @override
+  String get searchAyahHint => 'ابحث برقم الآية أو كلمة...';
+
+  @override
+  String get tapWordForMeaning =>
+      'اضغط على أي كلمة لمعرفة معناها في الميسر في غريب القرآن';
+
+  @override
+  String get wordMeaningTitle => 'معنى الكلمة — الميسر في غريب القرآن';
+
+  @override
+  String get wordMeaningRelatedTitle => 'معنى مقارب من مواضع أخرى';
+
+  @override
+  String get wordCommonFallback =>
+      'لفظ واضح شائع الاستخدام — راجع المعنى الكامل في التفسير الميسر أدناه.';
 }
