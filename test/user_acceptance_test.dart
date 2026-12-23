@@ -20,6 +20,7 @@ import 'package:noor_quran/features/azkar/azkar_repository.dart';
 import 'package:noor_quran/features/home/home_screen.dart';
 import 'package:noor_quran/features/khatmah/khatmah_controller.dart';
 import 'package:noor_quran/features/more/more_screen.dart';
+import 'package:noor_quran/features/quran/interactive_mushaf_page.dart';
 import 'package:noor_quran/features/quran/mushaf_reader_screen.dart';
 import 'package:noor_quran/features/quran/quran_search_screen.dart';
 import 'package:noor_quran/features/quran/tafsir_repository.dart';
@@ -583,6 +584,45 @@ void main() {
         await tester.pump(const Duration(milliseconds: 400));
         await tester.pumpAndSettle();
         expect(find.textContaining('الفاتحة'), findsWidgets);
+        expect(tester.takeException(), isNull);
+      },
+    );
+
+    testWidgets(
+      'TC-11: Long-pressing a word directly on Mushaf page opens single-word meaning sheet (not whole page)',
+      (tester) async {
+        SharedPreferences.setMockInitialValues({
+          'noor.locale': 'ar',
+          'noor.theme': 'dark',
+        });
+        final prefs = await SharedPreferences.getInstance();
+        tester.view.physicalSize = const Size(393, 852);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
+
+        await tester.pumpWidget(
+          buildApp(
+            scopeKey: const ValueKey('tc11_mushaf_word_scope'),
+            prefs: prefs,
+            size: const Size(393, 852),
+            home: const MushafReaderScreen(initialPage: 1),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.byType(InteractiveMushafPage), findsOneWidget);
+
+        // Long-press right over the center of line 3/4 of Al-Fatiha (page 1)
+        final pageRect =
+            tester.getRect(find.byKey(const ValueKey('interactive_mushaf_page_1')));
+        await tester.longPressAt(Offset(pageRect.center.dx, pageRect.top + pageRect.height * 0.44));
+        await tester.pumpAndSettle();
+
+        // Must open single-word + single-ayah sheet (NOT the full-page ayahs sheet!)
+        expect(find.byKey(const ValueKey('word_and_ayah_sheet')), findsOneWidget);
+        expect(find.textContaining('معنى الكلمة'), findsOneWidget);
         expect(tester.takeException(), isNull);
       },
     );
