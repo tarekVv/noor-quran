@@ -1106,6 +1106,12 @@ class _SourcesAndLicensesSheetState extends State<_SourcesAndLicensesSheet> {
         null,
       ),
       (
+        isArabic
+            ? 'صوت القلم والكتابة (Freesound CC0)'
+            : 'Calligraphy Pen Writing SFX (Freesound CC0)',
+        'https://freesound.org/people/black_trillium/sounds/397282/',
+      ),
+      (
         isArabic ? 'Flutter وحزم المصدر المفتوح' : 'Flutter & Open-Source Packages',
         'https://flutter.dev',
       ),
