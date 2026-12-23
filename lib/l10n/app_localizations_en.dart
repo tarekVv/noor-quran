@@ -879,4 +879,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nextAyah => 'Next Ayah';
+
+  @override
+  String get pickAyahToPlay => 'Pick Ayah to Play';
+
+  @override
+  String get searchAyahHint => 'Search by Ayah # or word...';
+
+  @override
+  String get tapWordForMeaning =>
+      'Tap any word to view its meaning (Al-Muyassar Gharib)';
+
+  @override
+  String get wordMeaningTitle => 'Word Meaning — Al-Muyassar Gharib';
+
+  @override
+  String get wordMeaningRelatedTitle => 'Related Meaning in Other Verses';
+
+  @override
+  String get wordCommonFallback =>
+      'Common clear Arabic word — see the full simplified tafsir below.';
 }
