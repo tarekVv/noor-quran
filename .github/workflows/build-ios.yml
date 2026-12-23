@@ -41,7 +41,7 @@ jobs:
       - name: Analyze & run tests
         run: |
           flutter analyze --no-fatal-infos
-          flutter test test/unit_tests.dart test/widget_responsive_test.dart test/mobile_platform_test.dart
+          flutter test test/unit_tests.dart test/widget_responsive_test.dart test/mobile_platform_test.dart test/security_and_features_test.dart
 
       - name: Build iOS release app (unsigned for Sideloadly / AltStore)
         run: |
