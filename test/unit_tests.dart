@@ -14,6 +14,7 @@ import 'package:noor_quran/features/azkar/azkar_models.dart';
 import 'package:noor_quran/features/azkar/azkar_repository.dart';
 import 'package:noor_quran/features/home/home_screen.dart';
 import 'package:noor_quran/features/khatmah/khatmah_controller.dart';
+import 'package:noor_quran/features/quran/flex_mushaf_paginator.dart';
 import 'package:noor_quran/features/quran/quran_controller.dart';
 import 'package:noor_quran/features/quran/tafsir_repository.dart';
 import 'package:noor_quran/features/quran/word_tafsir_repository.dart';
@@ -540,6 +541,48 @@ void main() {
         dailyMemorialDuaIndex(start.add(const Duration(days: 6))),
         dailyMemorialDuaIndex(start),
       );
+    });
+  });
+
+  group('FlexMushafPaginator (dynamic font reflow)', () {
+    test('preserves all 6236 ayahs in order and scales page count monotonically',
+        () async {
+      FlexMushafPaginator.clearCache();
+      final ayahs = await Quran.ayahs();
+      expect(ayahs.length, 6236);
+
+      final small = FlexMushafPaginator.paginateSync(
+        ayahs: ayahs,
+        usableWidth: 349,
+        usableHeight: 680,
+        fontScale: 0.75,
+      );
+      final large = FlexMushafPaginator.paginateSync(
+        ayahs: ayahs,
+        usableWidth: 349,
+        usableHeight: 680,
+        fontScale: 1.45,
+      );
+      expect(small.pageCount, lessThan(604));
+      expect(large.pageCount, greaterThan(604));
+      expect(large.pageCount, greaterThan(small.pageCount));
+
+      // Verify every single ayah ID is mapped in monotonic order.
+      final seenAyahIds = <int>{};
+      var prevPageIdx = 0;
+      for (final p in large.pages) {
+        for (final line in p.lines) {
+          for (final tok in line.tokens) {
+            seenAyahIds.add(tok.ayah.id);
+          }
+        }
+      }
+      expect(seenAyahIds.length, 6236);
+      for (final a in ayahs) {
+        final idx = large.pageIndexForAyahId(a.id);
+        expect(idx, greaterThanOrEqualTo(prevPageIdx));
+        prevPageIdx = idx;
+      }
     });
   });
 }
