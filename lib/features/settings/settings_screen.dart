@@ -1069,6 +1069,12 @@ class _SourcesAndLicensesSheetState extends State<_SourcesAndLicensesSheet> {
             : 'King Fahd Glorious Quran Printing Complex',
         'https://qurancomplex.gov.sa',
       ),
+      (
+        isArabic
+            ? 'الميسر في غريب القرآن (MIT)'
+            : 'Al-Muyassar fi Gharib al-Quran (MIT)',
+        'https://github.com/meibassam/Quran-Data-JSON',
+      ),
       ('Quran.com', 'https://quran.com'),
       ('Sunnah.com', 'https://sunnah.com'),
       (
