@@ -7,7 +7,7 @@ Android APK binaries (`Noor-v1.0.0.apk`, `65.22 MB`) are excluded from Firebase 
 ## Free Tier Limits (Spark Plan)
 - **Storage:** 10 GB
 - **Bandwidth:** 360 MB/day (~10 GB/month)
-- **Free SSL & URL:** `https://noor-d045d.web.app` & `https://noor-d045d.firebaseapp.com`
+- **Free SSL & URL:** `https://noor-quran-eg.web.app` & `https://noor-quran-eg.firebaseapp.com`
 
 ## One-Time Setup & Deploy
 1. Open [https://console.firebase.google.com/](https://console.firebase.google.com/).
@@ -22,8 +22,8 @@ Android APK binaries (`Noor-v1.0.0.apk`, `65.22 MB`) are excluded from Firebase 
    ```
 
 ## Live URLs
-- **Web App / iPhone Safari PWA:** `https://noor-d045d.web.app/`
-- **Download Page & Full Sources/Credits:** `https://noor-d045d.web.app/download.html`
+- **Web App / iPhone Safari PWA:** `https://noor-quran-eg.web.app/`
+- **Download Page & Full Sources/Credits:** `https://noor-quran-eg.web.app/download.html`
 - **Android APK (GitHub Releases):** `https://github.com/tarekVv/noor-quran/releases/latest/download/Noor-v1.0.0.apk`
 
 ## Custom Domain Note (e.g. `noor.com`)
