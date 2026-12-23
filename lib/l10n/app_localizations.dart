@@ -1780,6 +1780,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Common clear Arabic word — see the full simplified tafsir below.'**
   String get wordCommonFallback;
+
+  /// No description provided for @flexPagesBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Flex Pages'**
+  String get flexPagesBadge;
+
+  /// No description provided for @ayahOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayah Options'**
+  String get ayahOptions;
+
+  /// No description provided for @fullTafsir.
+  ///
+  /// In en, this message translates to:
+  /// **'Full Tafsir'**
+  String get fullTafsir;
+
+  /// No description provided for @holdWordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Long-press any word for its meaning, or tap an ayah number for ayah options'**
+  String get holdWordHint;
 }
 
 class _AppLocalizationsDelegate
