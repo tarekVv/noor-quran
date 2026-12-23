@@ -1,11 +1,14 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:mushaf_text/mushaf_text.dart';
 import 'package:noor_quran/core/security/secure_network.dart';
 import 'package:noor_quran/core/services/backup_service.dart';
 import 'package:noor_quran/core/theme/noor_theme.dart';
@@ -18,6 +21,9 @@ import 'package:noor_quran/features/audio/quran_audio_screen.dart';
 import 'package:noor_quran/features/audio/reader_ayah_player_bar.dart';
 import 'package:noor_quran/features/quran/mushaf_reader_screen.dart';
 import 'package:noor_quran/features/quran/surah_reader_screen.dart';
+import 'package:noor_quran/features/quran/tafsir_repository.dart';
+import 'package:noor_quran/features/quran/tafsir_sheet.dart';
+import 'package:noor_quran/features/quran/word_tafsir_repository.dart';
 import 'package:noor_quran/features/settings/settings_controller.dart';
 import 'package:noor_quran/features/settings/settings_screen.dart';
 import 'package:noor_quran/features/sunnah/sunnah_models.dart';
@@ -35,9 +41,13 @@ class _FakeAudioEngine implements NoorAudioEngine {
 
   String? lastUrl;
   bool lastLoop = false;
+  bool lastIsLive = false;
   double lastSpeed = 1.0;
   bool isPlaying = false;
   bool stopped = false;
+  int stopCalls = 0;
+  final List<String> callHistory = [];
+  final List<bool> isLiveCalls = [];
 
   @override
   Stream<bool> get playingStream => _playing.stream;
@@ -51,23 +61,32 @@ class _FakeAudioEngine implements NoorAudioEngine {
   Stream<void> get completedStream => _completed.stream;
 
   @override
-  Future<void> setUrlAndPlay(String url, {required bool loop}) async {
+  Future<void> setUrlAndPlay(
+    String url, {
+    required bool loop,
+    bool isLive = false,
+  }) async {
     lastUrl = url;
     lastLoop = loop;
+    lastIsLive = isLive;
     isPlaying = true;
     stopped = false;
+    isLiveCalls.add(isLive);
+    callHistory.add('play:$url:live=$isLive');
     _playing.add(true);
   }
 
   @override
   Future<void> play() async {
     isPlaying = true;
+    callHistory.add('resume');
     _playing.add(true);
   }
 
   @override
   Future<void> pause() async {
     isPlaying = false;
+    callHistory.add('pause');
     _playing.add(false);
   }
 
@@ -75,6 +94,8 @@ class _FakeAudioEngine implements NoorAudioEngine {
   Future<void> stop() async {
     isPlaying = false;
     stopped = true;
+    stopCalls++;
+    callHistory.add('stop');
     _playing.add(false);
   }
 
@@ -796,6 +817,180 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(listenTile, findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
+
+    test(
+      'switching Recitation -> Radio stops old stream and passes isLive: true',
+      () async {
+        SharedPreferences.setMockInitialValues({'noor.locale': 'ar'});
+        final prefs = await SharedPreferences.getInstance();
+        final fake = _FakeAudioEngine();
+        final container = ProviderContainer(
+          overrides: [
+            sharedPreferencesProvider.overrideWithValue(prefs),
+            audioEngineProvider.overrideWithValue(fake),
+            audioUriResolverProvider.overrideWithValue((url) async => url),
+          ],
+        );
+        addTearDown(container.dispose);
+
+        final ctrl = container.read(audioControllerProvider.notifier);
+        final rec = defaultMp3QuranReciters.first;
+        await ctrl.playSurah(
+          reciter: rec,
+          moshaf: rec.moshafs.first,
+          surahNumber: 1,
+        );
+        expect(container.read(audioControllerProvider).mode, AudioPlaybackMode.surah);
+        expect(fake.lastIsLive, isFalse);
+
+        final prevStops = fake.stopCalls;
+        await ctrl.playRadio(defaultQuranRadioStations.first);
+        expect(fake.stopCalls, greaterThan(prevStops));
+        expect(fake.lastIsLive, isTrue);
+        expect(container.read(audioControllerProvider).mode, AudioPlaybackMode.radio);
+        expect(container.read(audioControllerProvider).isPlaying, isTrue);
+        expect(fake.lastUrl, defaultQuranRadioStations.first.validatedUrl);
+      },
+    );
+
+    test(
+      'selectReciter while Surah is playing immediately reloads new reciter URL',
+      () async {
+        SharedPreferences.setMockInitialValues({'noor.locale': 'ar'});
+        final prefs = await SharedPreferences.getInstance();
+        final fake = _FakeAudioEngine();
+        final container = ProviderContainer(
+          overrides: [
+            sharedPreferencesProvider.overrideWithValue(prefs),
+            audioEngineProvider.overrideWithValue(fake),
+            audioUriResolverProvider.overrideWithValue((url) async => url),
+          ],
+        );
+        addTearDown(container.dispose);
+
+        final ctrl = container.read(audioControllerProvider.notifier);
+        final recA = defaultMp3QuranReciters[0];
+        final recB = defaultMp3QuranReciters[1];
+        await ctrl.playSurah(
+          reciter: recA,
+          moshaf: recA.moshafs.first,
+          surahNumber: 2,
+        );
+        final urlA = fake.lastUrl;
+        final stopsBefore = fake.stopCalls;
+
+        await ctrl.selectReciter(recB);
+        expect(fake.stopCalls, greaterThan(stopsBefore));
+        expect(fake.lastUrl, isNot(equals(urlA)));
+        expect(fake.lastUrl, recB.moshafs.first.surahAudioUrl(2));
+        expect(container.read(audioControllerProvider).reciter?.id, recB.id);
+        expect(container.read(audioControllerProvider).surahNumber, 2);
+        expect(container.read(audioControllerProvider).isPlaying, isTrue);
+      },
+    );
+
+    testWidgets(
+      'QuranAudioScreen pick-ayah sheet plays Ayah 255 and tafsir sheet shows tapped word meaning',
+      (tester) async {
+        SharedPreferences.setMockInitialValues({
+          'noor.locale': 'ar',
+          'noor.theme': 'dark',
+        });
+        final prefs = await SharedPreferences.getInstance();
+        final fake = _FakeAudioEngine();
+        final gharibRaw =
+            File('assets/data/gharib_ar_muyassar.tsv').readAsStringSync();
+        WordTafsirRepository.seedForTests(gharibRaw);
+        TafsirRepository.seedForTests(
+          ar: {'1:1': 'أبتدئ القراءة باسم الله الرحمن الرحيم.'},
+          en: {'1:1': 'In the name of Allah, the Most Gracious.'},
+        );
+
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              sharedPreferencesProvider.overrideWithValue(prefs),
+              audioEngineProvider.overrideWithValue(fake),
+              audioUriResolverProvider.overrideWithValue((url) async => url),
+              recitersCatalogProvider.overrideWith(
+                (_) async => defaultMp3QuranReciters,
+              ),
+              radiosCatalogProvider.overrideWith(
+                (_) async => defaultQuranRadioStations,
+              ),
+            ],
+            child: MaterialApp(
+              locale: const Locale('ar'),
+              supportedLocales: AppLocalizations.supportedLocales,
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              theme: NoorTheme.build(NoorColors.dark, isArabic: true),
+              home: const QuranAudioScreen(initialTab: 0),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const ValueKey('audio_pick_ayah_2')));
+        await tester.pumpAndSettle();
+
+        await tester.enterText(
+          find.byKey(const ValueKey('ayah_picker_search')),
+          '٢٥٥',
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const ValueKey('picker_play_ayah_255')));
+        await tester.pumpAndSettle();
+
+        expect(fake.lastUrl, contains('002255.mp3'));
+        expect(find.byKey(ReaderAyahPlayerBar.barKey), findsOneWidget);
+        expect(tester.takeException(), isNull);
+
+        // Close picker and open tappable-word Tafsir modal for 1:1
+        await tester.tapAt(const Offset(10, 10));
+        await tester.pumpAndSettle();
+
+        final fatihaAyah1 = (await Quran.surahAyahs(1)).first;
+        await tester.pumpWidget(
+          ProviderScope(
+            key: const ValueKey('word_tafsir_scope'),
+            overrides: [
+              sharedPreferencesProvider.overrideWithValue(prefs),
+              audioEngineProvider.overrideWithValue(fake),
+            ],
+            child: MaterialApp(
+              locale: const Locale('ar'),
+              supportedLocales: AppLocalizations.supportedLocales,
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              theme: NoorTheme.build(NoorColors.dark, isArabic: true),
+              home: Scaffold(
+                body: Consumer(
+                  builder: (ctx, ref, _) => Center(
+                    child: ElevatedButton(
+                      onPressed: () => showAyahTafsirModal(
+                        context: ctx,
+                        ref: ref,
+                        ayah: fatihaAyah1,
+                      ),
+                      child: const Text('OPEN_TAFSIR'),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('OPEN_TAFSIR'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const ValueKey('tafsir_word_2')));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const ValueKey('word_meaning_card')), findsOneWidget);
+        expect(
+          find.textContaining('ذي', findRichText: true),
+          findsWidgets,
+        );
         expect(tester.takeException(), isNull);
       },
     );
