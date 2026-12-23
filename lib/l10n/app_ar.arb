@@ -274,5 +274,11 @@
   "listeningReciterSub": "القارئ الافتراضي عند فتح شاشة تلاوات القرآن",
   "repeatAyah": "تكرار الآية",
   "previousAyah": "الآية السابقة",
-  "nextAyah": "الآية التالية"
+  "nextAyah": "الآية التالية",
+  "pickAyahToPlay": "اختر آية للتشغيل",
+  "searchAyahHint": "ابحث برقم الآية أو كلمة...",
+  "tapWordForMeaning": "اضغط على أي كلمة لمعرفة معناها في الميسر في غريب القرآن",
+  "wordMeaningTitle": "معنى الكلمة — الميسر في غريب القرآن",
+  "wordMeaningRelatedTitle": "معنى مقارب من مواضع أخرى",
+  "wordCommonFallback": "لفظ واضح شائع الاستخدام — راجع المعنى الكامل في التفسير الميسر أدناه."
 }
