@@ -128,6 +128,35 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
+  <script>
+    (function () {
+      if (!('serviceWorker' in navigator)) return;
+      var flag = 'noor_sw_v2_cleaned';
+      var hadSW = false;
+      navigator.serviceWorker.getRegistrations().then(function (regs) {
+        if (!regs || regs.length === 0) return null;
+        hadSW = true;
+        return Promise.all(regs.map(function (r) { return r.unregister(); }));
+      }).then(function () {
+        if (!('caches' in window)) return null;
+        return caches.keys().then(function (keys) {
+          var stale = keys.filter(function (k) { return k.indexOf('flutter') !== -1; });
+          if (stale.length === 0) return null;
+          hadSW = true;
+          return Promise.all(stale.map(function (k) { return caches.delete(k); }));
+        });
+      }).then(function () {
+        if (hadSW) {
+          try {
+            if (!sessionStorage.getItem(flag)) {
+              sessionStorage.setItem(flag, '1');
+              window.location.reload();
+            }
+          } catch (_) {}
+        }
+      }).catch(function () {});
+    })();
+  </script>
   <script src="flutter_bootstrap.js" async=""></script>
 
 
