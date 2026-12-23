@@ -289,5 +289,11 @@
   "listeningReciterSub": "Default reciter when opening Quran Audio mode",
   "repeatAyah": "Repeat Ayah",
   "previousAyah": "Previous Ayah",
-  "nextAyah": "Next Ayah"
+  "nextAyah": "Next Ayah",
+  "pickAyahToPlay": "Pick Ayah to Play",
+  "searchAyahHint": "Search by Ayah # or word...",
+  "tapWordForMeaning": "Tap any word to view its meaning (Al-Muyassar Gharib)",
+  "wordMeaningTitle": "Word Meaning — Al-Muyassar Gharib",
+  "wordMeaningRelatedTitle": "Related Meaning in Other Verses",
+  "wordCommonFallback": "Common clear Arabic word — see the full simplified tafsir below."
 }
