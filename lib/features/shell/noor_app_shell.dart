@@ -13,6 +13,10 @@ import '../sunnah/sunnah_screen.dart';
 
 final activeTabProvider = StateProvider<int>((ref) => 0);
 
+/// Incremented whenever the user taps the Noor logo to jump back to the top
+/// of the Home tab (`activeTabProvider == 0`).
+final homeScrollToTopTriggerProvider = StateProvider<int>((ref) => 0);
+
 /// Adaptive 5-destination shell (`NavigationBar` on phones < 750dp,
 /// `NavigationRail` on tablets/foldables >= 750dp) preserving tab state via
 /// `IndexedStack` with a persistent [MiniAudioPlayerBar] docked when active.
@@ -47,13 +51,36 @@ class NoorAppShell extends ConsumerWidget {
               labelType: NavigationRailLabelType.all,
               leading: Padding(
                 padding: const EdgeInsets.only(top: 12, bottom: 16),
-                child: Image.asset(
-                  'assets/branding/splash_logo.png',
-                  width: 40,
-                  height: 40,
-                  color: c.isDark
-                      ? NoorColors.warmPaleGold
-                      : NoorColors.midnightNavy,
+                child: Tooltip(
+                  message: l10n.navHome,
+                  child: Semantics(
+                    button: true,
+                    label: l10n.navHome,
+                    child: InkWell(
+                      key: const ValueKey('shell_logo_home_btn'),
+                      borderRadius: BorderRadius.circular(12),
+                      onTap: () {
+                        ref
+                            .read(azkarProgressProvider.notifier)
+                            .checkMidnightReset();
+                        ref.read(activeTabProvider.notifier).state = 0;
+                        ref
+                            .read(homeScrollToTopTriggerProvider.notifier)
+                            .state++;
+                      },
+                      child: Padding(
+                        padding: const EdgeInsets.all(4),
+                        child: Image.asset(
+                          'assets/branding/splash_logo.png',
+                          width: 40,
+                          height: 40,
+                          color: c.isDark
+                              ? NoorColors.warmPaleGold
+                              : NoorColors.midnightNavy,
+                        ),
+                      ),
+                    ),
+                  ),
                 ),
               ),
               destinations: [
