@@ -307,6 +307,7 @@ void main() {
             profile: profile,
             home: CalligraphicSplashScreen(
               onFinished: () => finished = true,
+              enableSound: false,
             ),
           ),
         );
