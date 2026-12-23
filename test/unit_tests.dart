@@ -433,25 +433,44 @@ void main() {
       expect(assets.wordEnd, lessThanOrEqualTo(assets.firstTashkeelStart));
     });
 
-    test('bundled calligraphy writing WAV is valid PCM under 350 KB', () {
-      final file = File('assets/audio/calligraphy_write.wav');
+    test('bundled CC0 calligraphy writing MP3 is valid MPEG-1 L3 under 200 KB',
+        () {
+      final file = File('assets/audio/calligraphy_write.mp3');
       expect(file.existsSync(), isTrue);
       final bytes = file.readAsBytesSync();
-      expect(bytes.length, lessThan(350 * 1024));
-      expect(String.fromCharCodes(bytes.sublist(0, 4)), 'RIFF');
-      expect(String.fromCharCodes(bytes.sublist(8, 12)), 'WAVE');
-      // Bytes 28..32 = byteRate (little-endian uint32), 40..44 = data size
-      final byteRate = bytes[28] |
-          (bytes[29] << 8) |
-          (bytes[30] << 16) |
-          (bytes[31] << 24);
-      final dataSize = bytes[40] |
-          (bytes[41] << 8) |
-          (bytes[42] << 16) |
-          (bytes[43] << 24);
-      expect(byteRate, greaterThan(0));
-      final durationSec = dataSize / byteRate;
-      expect(durationSec, inInclusiveRange(5.0, 6.2));
+      expect(bytes.length, lessThan(200 * 1024));
+      const bitrates = [
+        0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 0,
+      ];
+      const srates = [44100, 48000, 32000, 0];
+      var pos = 0;
+      var frames = 0;
+      var durationSec = 0.0;
+      while (pos + 4 <= bytes.length) {
+        if (bytes[pos] == 0xFF && (bytes[pos + 1] & 0xE0) == 0xE0) {
+          final b1 = bytes[pos + 1];
+          final b2 = bytes[pos + 2];
+          final ver = (b1 >> 3) & 3;
+          final layer = (b1 >> 1) & 3;
+          final brI = (b2 >> 4) & 0xF;
+          final srI = (b2 >> 2) & 3;
+          final pad = (b2 >> 1) & 1;
+          if (ver == 3 && layer == 1 && brI >= 1 && brI <= 14 && srI < 3) {
+            final br = bitrates[brI] * 1000;
+            final sr = srates[srI];
+            final flen = (144 * br) ~/ sr + pad;
+            if (pos + flen <= bytes.length) {
+              frames++;
+              durationSec += 1152.0 / sr;
+              pos += flen;
+              continue;
+            }
+          }
+        }
+        pos++;
+      }
+      expect(frames, greaterThan(150));
+      expect(durationSec, inInclusiveRange(5.0, 6.0));
     });
   });
 }
