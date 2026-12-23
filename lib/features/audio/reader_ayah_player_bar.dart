@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/theme/noor_theme.dart';
 import '../../core/utils/arabic_normalizer.dart';
 import '../../l10n/app_localizations.dart';
+import '../quran/surah_ayah_picker_sheet.dart';
 import '../settings/settings_controller.dart';
 import 'audio_catalog_defaults.dart';
 import 'audio_controller.dart';
@@ -434,6 +435,23 @@ class ReaderAyahPlayerBar extends ConsumerWidget {
                     color: c.textPrimary,
                   ),
                 ),
+                if (audio.surahNumber != null)
+                  IconButton(
+                    key: const ValueKey('reader_bar_pick_ayah_btn'),
+                    tooltip: l10n.pickAyahToPlay,
+                    constraints:
+                        const BoxConstraints(minWidth: 38, minHeight: 36),
+                    padding: EdgeInsets.zero,
+                    onPressed: () => showSurahAyahPickerSheet(
+                      context: context,
+                      ref: ref,
+                      surahNumber: audio.surahNumber!,
+                    ),
+                    icon: Icon(
+                      Icons.playlist_play_rounded,
+                      color: c.accent,
+                    ),
+                  ),
               ],
             ),
           ],
