@@ -49,6 +49,7 @@ class NoorAudioController extends Notifier<NoorAudioState> {
 
   Timer? _sleepTimer;
   int _requestSeq = 0;
+  String? _loadedUrl;
   final List<StreamSubscription<dynamic>> _subs = [];
 
   @override
@@ -155,13 +156,36 @@ class NoorAudioController extends Notifier<NoorAudioState> {
     );
   }
 
-  void selectReciter(ReciterItem reciter, {MoshafItem? moshaf}) {
+  Future<void> selectReciter(ReciterItem reciter, {MoshafItem? moshaf}) async {
     final chosenMoshaf = moshaf ?? reciter.moshafs.first;
-    state = state.copyWith(reciter: reciter, moshaf: chosenMoshaf);
+    final isArabic = ref.read(settingsProvider).isArabic;
     unawaited(
       ref.read(sharedPreferencesProvider)?.setInt(_kLastReciterId, reciter.id),
     );
     ref.read(settingsProvider.notifier).setListeningReciterId(reciter.id);
+
+    if (state.mode == AudioPlaybackMode.surah && state.surahNumber != null) {
+      final activeSurah = state.surahNumber!;
+      if (chosenMoshaf.surahs.contains(activeSurah)) {
+        await playSurah(
+          reciter: reciter,
+          moshaf: chosenMoshaf,
+          surahNumber: activeSurah,
+        );
+      } else {
+        await stop();
+        state = state.copyWith(
+          reciter: reciter,
+          moshaf: chosenMoshaf,
+          errorMessage: isArabic
+              ? 'هذه السورة غير متوفرة بصوت القارئ المختار.'
+              : 'This Surah is not available for the selected reciter.',
+        );
+      }
+      return;
+    }
+
+    state = state.copyWith(reciter: reciter, moshaf: chosenMoshaf);
   }
 
   /// Plays a single Ayah verse-by-verse using the selected or default Reading
@@ -221,18 +245,24 @@ class NoorAudioController extends Notifier<NoorAudioState> {
       subtitle: '${reciter.nameFor(isArabic)} (${reciter.styleFor(isArabic)})',
       position: Duration.zero,
       duration: Duration.zero,
+      isPlaying: false,
       isBuffering: true,
       clearError: true,
     );
 
     try {
       final engine = ref.read(audioEngineProvider);
-      await engine.setSpeed(state.speed);
-      await engine.setUrlAndPlay(url, loop: state.loopOne);
+      _loadedUrl = null;
+      await engine.stop();
       if (seq != _requestSeq) return;
+      await engine.setSpeed(state.speed);
+      await engine.setUrlAndPlay(url, loop: state.loopOne, isLive: false);
+      if (seq != _requestSeq) return;
+      _loadedUrl = url;
       state = state.copyWith(isPlaying: true, isBuffering: false);
     } catch (_) {
       if (seq != _requestSeq) return;
+      _loadedUrl = null;
       state = state.copyWith(
         isPlaying: false,
         isBuffering: false,
@@ -340,18 +370,24 @@ class NoorAudioController extends Notifier<NoorAudioState> {
       subtitle: reciter.nameFor(isArabic),
       position: Duration.zero,
       duration: Duration.zero,
+      isPlaying: false,
       isBuffering: true,
       clearError: true,
     );
 
     try {
       final engine = ref.read(audioEngineProvider);
-      await engine.setSpeed(state.speed);
-      await engine.setUrlAndPlay(url, loop: state.loopOne);
+      _loadedUrl = null;
+      await engine.stop();
       if (seq != _requestSeq) return;
+      await engine.setSpeed(state.speed);
+      await engine.setUrlAndPlay(url, loop: state.loopOne, isLive: false);
+      if (seq != _requestSeq) return;
+      _loadedUrl = url;
       state = state.copyWith(isPlaying: true, isBuffering: false);
     } catch (_) {
       if (seq != _requestSeq) return;
+      _loadedUrl = null;
       state = state.copyWith(
         isPlaying: false,
         isBuffering: false,
@@ -385,20 +421,26 @@ class NoorAudioController extends Notifier<NoorAudioState> {
       subtitle: isArabic ? 'بث مباشر • إذاعة القرآن' : 'LIVE • Quran Radio',
       position: Duration.zero,
       duration: Duration.zero,
+      isPlaying: false,
       isBuffering: true,
       clearError: true,
     );
 
     try {
+      final engine = ref.read(audioEngineProvider);
+      _loadedUrl = null;
+      await engine.stop();
+      if (seq != _requestSeq) return;
       final playableUrl = await ref.read(audioUriResolverProvider)(url);
       if (seq != _requestSeq) return;
-      final engine = ref.read(audioEngineProvider);
       await engine.setSpeed(1.0);
-      await engine.setUrlAndPlay(playableUrl, loop: false);
+      await engine.setUrlAndPlay(playableUrl, loop: false, isLive: true);
       if (seq != _requestSeq) return;
+      _loadedUrl = playableUrl;
       state = state.copyWith(isPlaying: true, isBuffering: false);
     } catch (_) {
       if (seq != _requestSeq) return;
+      _loadedUrl = null;
       state = state.copyWith(
         isPlaying: false,
         isBuffering: false,
@@ -414,14 +456,55 @@ class NoorAudioController extends Notifier<NoorAudioState> {
     if (state.isPlaying) {
       await engine.pause();
       state = state.copyWith(isPlaying: false);
-    } else if (state.mode != AudioPlaybackMode.idle) {
-      await engine.play();
-      state = state.copyWith(isPlaying: true, clearError: true);
+      return;
     }
+    if (state.mode == AudioPlaybackMode.idle) return;
+
+    final needsReload = _loadedUrl == null || state.errorMessage != null;
+    if (state.mode == AudioPlaybackMode.radio && state.radioStation != null) {
+      if (needsReload) {
+        await playRadio(state.radioStation!);
+        return;
+      }
+    } else if (state.mode == AudioPlaybackMode.surah &&
+        state.reciter != null &&
+        state.moshaf != null &&
+        state.surahNumber != null) {
+      final expected = state.moshaf!.surahAudioUrl(state.surahNumber!);
+      if (needsReload || _loadedUrl != expected) {
+        await playSurah(
+          reciter: state.reciter!,
+          moshaf: state.moshaf!,
+          surahNumber: state.surahNumber!,
+        );
+        return;
+      }
+    } else if (state.mode == AudioPlaybackMode.ayah &&
+        state.surahNumber != null &&
+        state.ayahNumber != null) {
+      final reciter = state.ayahReciter ??
+          ayahReciterById(ref.read(settingsProvider).readingReciterId);
+      final expected =
+          reciter.ayahAudioUrl(state.surahNumber!, state.ayahNumber!);
+      if (needsReload || _loadedUrl != expected) {
+        await playAyah(
+          surahNumber: state.surahNumber!,
+          ayahNumber: state.ayahNumber!,
+          ayahId: state.ayahId,
+          page: state.ayahPage,
+          reciterOverride: reciter,
+        );
+        return;
+      }
+    }
+
+    await engine.play();
+    state = state.copyWith(isPlaying: true, clearError: true);
   }
 
   Future<void> stop() async {
     ++_requestSeq;
+    _loadedUrl = null;
     _sleepTimer?.cancel();
     await ref.read(audioEngineProvider).stop();
     state = state.copyWith(
