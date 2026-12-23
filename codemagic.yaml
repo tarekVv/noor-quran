@@ -14,7 +14,7 @@ workflows:
       - name: Analyze & test
         script: |
           flutter analyze --no-fatal-infos
-          flutter test test/unit_tests.dart test/widget_responsive_test.dart test/mobile_platform_test.dart
+          flutter test test/unit_tests.dart test/widget_responsive_test.dart test/mobile_platform_test.dart test/security_and_features_test.dart
       - name: Build iOS release (no codesign)
         script: |
           flutter build ios --release --no-codesign
