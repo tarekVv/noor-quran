@@ -10,20 +10,51 @@ import '../audio/audio_models.dart';
 import '../audio/quran_audio_screen.dart';
 import '../audio/reader_ayah_player_bar.dart';
 import '../settings/settings_controller.dart';
+import 'interactive_mushaf_page.dart';
 import 'mushaf_reader_screen.dart';
 import 'quran_controller.dart';
 import 'surah_ayah_picker_sheet.dart';
 import 'tafsir_sheet.dart';
+import 'word_tafsir_repository.dart';
 
-/// Scrollable Surah/Ayah reader supporting adjustable font scaling (`0.85x–1.50x`)
-/// while keeping Quran verses strictly RTL in authentic Uthmanic Hafs script.
-class SurahReaderScreen extends ConsumerWidget {
+/// Scrollable Surah/Ayah reader supporting adjustable font scaling (`0.75x–1.70x`)
+/// and direct long-press word meaning lookup while keeping Quran verses strictly RTL.
+class SurahReaderScreen extends ConsumerStatefulWidget {
   const SurahReaderScreen({super.key, required this.surahNumber});
 
   final int surahNumber;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<SurahReaderScreen> createState() => _SurahReaderScreenState();
+}
+
+class _SurahReaderScreenState extends ConsumerState<SurahReaderScreen> {
+  int? _selectedWordAyahId;
+  int? _selectedWordIndex;
+
+  Future<void> _openWordSheet(Ayah ayah, String word, int idx) async {
+    setState(() {
+      _selectedWordAyahId = ayah.id;
+      _selectedWordIndex = idx;
+    });
+    if (!mounted) return;
+    await showWordAndAyahSheet(
+      context: context,
+      ref: ref,
+      ayah: ayah,
+      word: word,
+    );
+    if (mounted) {
+      setState(() {
+        _selectedWordAyahId = null;
+        _selectedWordIndex = null;
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final surahNumber = widget.surahNumber;
     final l10n = AppLocalizations.of(context);
     final c = context.noor;
     final settings = ref.watch(settingsProvider);
@@ -287,18 +318,83 @@ class SurahReaderScreen extends ConsumerWidget {
                               ],
                             ),
                             const SizedBox(height: 10),
-                            Text(
-                              '${ayah.text} ﴿${toArabicNumerals(ayah.number)}﴾',
-                              textAlign: TextAlign.right,
-                              style: TextStyle(
-                                fontFamily: mushafFontFamily,
-                                package: 'mushaf_text',
-                                fontSize: 24 * settings.quranFontScale,
-                                height: 1.95,
-                                color: isHighlighted
-                                    ? c.onHighlightChip
-                                    : c.textPrimary,
-                              ),
+                            Builder(
+                              builder: (ctx) {
+                                final tokens = WordTafsirRepository
+                                    .tokenizeAyahWords(ayah.text);
+                                return Wrap(
+                                  alignment: WrapAlignment.start,
+                                  crossAxisAlignment: WrapCrossAlignment.center,
+                                  textDirection: TextDirection.rtl,
+                                  spacing: 3,
+                                  runSpacing: 4,
+                                  children: [
+                                    for (var wi = 0; wi < tokens.length; wi++)
+                                      InkWell(
+                                        borderRadius: BorderRadius.circular(8),
+                                        onTap: () => showAyahActionSheet(
+                                          context: context,
+                                          ref: ref,
+                                          ayah: ayah,
+                                        ),
+                                        onLongPress: () => _openWordSheet(
+                                          ayah,
+                                          tokens[wi],
+                                          wi,
+                                        ),
+                                        onSecondaryTap: () => _openWordSheet(
+                                          ayah,
+                                          tokens[wi],
+                                          wi,
+                                        ),
+                                        child: Container(
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 3,
+                                            vertical: 1,
+                                          ),
+                                          decoration: BoxDecoration(
+                                            color: (_selectedWordAyahId ==
+                                                        ayah.id &&
+                                                    _selectedWordIndex == wi)
+                                                ? c.accent
+                                                    .withValues(alpha: 0.25)
+                                                : Colors.transparent,
+                                            borderRadius:
+                                                BorderRadius.circular(8),
+                                            border: (_selectedWordAyahId ==
+                                                        ayah.id &&
+                                                    _selectedWordIndex == wi)
+                                                ? Border.all(color: c.accent)
+                                                : null,
+                                          ),
+                                          child: Text(
+                                            tokens[wi],
+                                            style: TextStyle(
+                                              fontFamily: mushafFontFamily,
+                                              package: 'mushaf_text',
+                                              fontSize: 24 *
+                                                  settings.quranFontScale,
+                                              height: 1.9,
+                                              color: isHighlighted
+                                                  ? c.onHighlightChip
+                                                  : c.textPrimary,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    Text(
+                                      '﴿${toArabicNumerals(ayah.number)}﴾',
+                                      style: TextStyle(
+                                        fontFamily: mushafFontFamily,
+                                        package: 'mushaf_text',
+                                        fontSize: 21 * settings.quranFontScale,
+                                        height: 1.9,
+                                        color: c.accent,
+                                      ),
+                                    ),
+                                  ],
+                                );
+                              },
                             ),
                           ],
                         ),
