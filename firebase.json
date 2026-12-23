@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "noor-quran-eg",
     "public": "build/web",
     "ignore": [
       "firebase.json",
