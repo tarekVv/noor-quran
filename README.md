@@ -38,6 +38,7 @@ iOS unsigned `.ipa` builds are automated via `.github/workflows/build-ios.yml` (
 
 ## Sources & Attributions / المصادر والتراخيص
 - King Fahd Glorious Quran Printing Complex — https://qurancomplex.gov.sa
+- Al-Muyassar fi Gharib al-Quran (meibassam/Quran-Data-JSON, MIT) — https://github.com/meibassam/Quran-Data-JSON
 - Quran.com — https://quran.com
 - Sunnah.com — https://sunnah.com
 - Hadith API (fawazahmed0) — https://github.com/fawazahmed0/hadith-api
