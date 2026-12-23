@@ -48,4 +48,5 @@ iOS unsigned `.ipa` builds are automated via `.github/workflows/build-ios.yml` (
 - Curated 24/7 Quran Radio Streams — https://backup.qurango.net
 - Daily Accountability Sheet (Amgad Samir) — https://www.amgadsamir.com/accountability
 - Hisn al-Muslim — Saeed bin Ali bin Wahf Al-Qahtani
+- Calligraphy Pen Writing SFX (Freesound CC0 by black_trillium) — https://freesound.org/people/black_trillium/sounds/397282/
 - Flutter & Open-Source Packages — https://flutter.dev
