@@ -11,14 +11,14 @@ Android APK binaries (`Noor-v1.0.0.apk`, `65.22 MB`) are excluded from Firebase 
 
 ## One-Time Setup & Deploy
 1. Open [https://console.firebase.google.com/](https://console.firebase.google.com/).
-2. Click **Add project**, select **`noor-d045d`** (already created in Firebase Console), and disable Google Analytics if desired (recommended for zero tracking).
+2. Click **Add project**, select **`<YOUR_FIREBASE_PROJECT_ID>`** in Firebase Console, and disable Google Analytics if desired (recommended for zero tracking). `firebase.json` targets `"site": "noor-quran-eg"` (`https://noor-quran-eg.web.app/`).
 3. Authenticate once from your terminal:
    ```powershell
    npx -y firebase-tools@latest login
    ```
 4. Deploy with one command:
    ```powershell
-   powershell -ExecutionPolicy Bypass -File .\scripts\deploy_firebase.ps1 -ProjectId noor-d045d
+   powershell -ExecutionPolicy Bypass -File .\scripts\deploy_firebase.ps1 -ProjectId <YOUR_FIREBASE_PROJECT_ID>
    ```
 
 ## Live URLs
