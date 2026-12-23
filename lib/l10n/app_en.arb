@@ -295,5 +295,9 @@
   "tapWordForMeaning": "Tap any word to view its meaning (Al-Muyassar Gharib)",
   "wordMeaningTitle": "Word Meaning — Al-Muyassar Gharib",
   "wordMeaningRelatedTitle": "Related Meaning in Other Verses",
-  "wordCommonFallback": "Common clear Arabic word — see the full simplified tafsir below."
+  "wordCommonFallback": "Common clear Arabic word — see the full simplified tafsir below.",
+  "flexPagesBadge": "Flex Pages",
+  "ayahOptions": "Ayah Options",
+  "fullTafsir": "Full Tafsir",
+  "holdWordHint": "Long-press any word for its meaning, or tap an ayah number for ayah options"
 }
