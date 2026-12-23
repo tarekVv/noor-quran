@@ -187,35 +187,6 @@ class MoreScreen extends ConsumerWidget {
               ),
             ),
           ),
-          const SizedBox(height: 24),
-          Text(
-            l10n.shortcuts,
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  color: c.textSecondary,
-                ),
-          ),
-          const SizedBox(height: 10),
-          _MoreTile(
-            icon: Icons.notifications_none_rounded,
-            title: l10n.secReminders,
-            colors: c,
-            onTap: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => const SettingsScreen(initialSection: 4),
-              ),
-            ),
-          ),
-          const SizedBox(height: 10),
-          _MoreTile(
-            icon: Icons.verified_user_outlined,
-            title: l10n.secDataAbout,
-            colors: c,
-            onTap: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => const SettingsScreen(initialSection: 5),
-              ),
-            ),
-          ),
           const SizedBox(height: 28),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
