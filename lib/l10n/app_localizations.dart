@@ -1744,6 +1744,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next Ayah'**
   String get nextAyah;
+
+  /// No description provided for @pickAyahToPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick Ayah to Play'**
+  String get pickAyahToPlay;
+
+  /// No description provided for @searchAyahHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by Ayah # or word...'**
+  String get searchAyahHint;
+
+  /// No description provided for @tapWordForMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap any word to view its meaning (Al-Muyassar Gharib)'**
+  String get tapWordForMeaning;
+
+  /// No description provided for @wordMeaningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Word Meaning — Al-Muyassar Gharib'**
+  String get wordMeaningTitle;
+
+  /// No description provided for @wordMeaningRelatedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Related Meaning in Other Verses'**
+  String get wordMeaningRelatedTitle;
+
+  /// No description provided for @wordCommonFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Common clear Arabic word — see the full simplified tafsir below.'**
+  String get wordCommonFallback;
 }
 
 class _AppLocalizationsDelegate
