@@ -986,7 +986,7 @@ abstract class AppLocalizations {
   /// No description provided for @offlineBadge.
   ///
   /// In en, this message translates to:
-  /// **'100% Offline • Zero Ads • Zero Tracking'**
+  /// **'100% Offline • Zero Ads'**
   String get offlineBadge;
 
   /// No description provided for @secLanguage.
@@ -1394,7 +1394,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyNoticeBody.
   ///
   /// In en, this message translates to:
-  /// **'Core Quran, Tafsir, Azkar, Accountability & bundled Hadiths work 100% offline. Internet is used strictly on-demand over HTTPS to allowlisted hosts for mp3quran.net audio, live Quran Radio, and additional cached Hadith chapters. Zero ads, zero tracking, zero personal data collected.'**
+  /// **'Core Quran, Tafsir, Azkar, Accountability & bundled Hadiths work 100% offline. Internet is used strictly on-demand over HTTPS to allowlisted hosts for mp3quran.net audio, live Quran Radio, and additional cached Hadith chapters. Zero ads, zero personal data collected.'**
   String get privacyNoticeBody;
 
   /// No description provided for @appVersion.
