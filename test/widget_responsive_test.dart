@@ -7,6 +7,7 @@ import 'package:mushaf_text/mushaf_text.dart';
 import 'package:noor_quran/core/theme/noor_theme.dart';
 import 'package:noor_quran/features/azkar/azkar_controller.dart';
 import 'package:noor_quran/features/azkar/azkar_repository.dart';
+import 'package:noor_quran/features/more/more_screen.dart';
 import 'package:noor_quran/features/quran/mushaf_reader_screen.dart';
 import 'package:noor_quran/features/settings/settings_controller.dart';
 import 'package:noor_quran/features/settings/settings_screen.dart';
@@ -825,6 +826,58 @@ void main() {
         expect(
           tester.getSemantics(duaFinder).label,
           contains(kMemorialDuas[duaIdx].vocalized),
+        );
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
+  for (final locale in ['ar', 'en']) {
+    testWidgets(
+      'MoreScreen hides Shortcuts section while keeping Settings & Daily Tools ($locale)',
+      (tester) async {
+        SharedPreferences.setMockInitialValues({
+          'noor.locale': locale,
+          'noor.theme': 'dark',
+        });
+        final prefs = await SharedPreferences.getInstance();
+
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              sharedPreferencesProvider.overrideWithValue(prefs),
+            ],
+            child: MaterialApp(
+              locale: Locale(locale),
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              theme: NoorTheme.build(
+                NoorColors.dark,
+                isArabic: locale == 'ar',
+              ),
+              home: const MoreScreen(),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(
+          find.text(locale == 'ar' ? 'الإعدادات' : 'Settings'),
+          findsOneWidget,
+        );
+        expect(
+          find.text(locale == 'ar' ? 'أدوات يومية' : 'Daily Tools'),
+          findsOneWidget,
+        );
+        expect(find.text('اختصارات'), findsNothing);
+        expect(find.text('Shortcuts'), findsNothing);
+        expect(
+          find.text(locale == 'ar' ? 'التنبيهات المحلية' : 'Offline Reminders'),
+          findsNothing,
+        );
+        expect(
+          find.text(locale == 'ar' ? 'عن التطبيق والخصوصية' : 'About & Privacy'),
+          findsNothing,
         );
         expect(tester.takeException(), isNull);
       },
