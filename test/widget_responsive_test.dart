@@ -10,6 +10,9 @@ import 'package:noor_quran/features/azkar/azkar_repository.dart';
 import 'package:noor_quran/features/quran/mushaf_reader_screen.dart';
 import 'package:noor_quran/features/settings/settings_controller.dart';
 import 'package:noor_quran/features/settings/settings_screen.dart';
+import 'package:noor_quran/features/splash/calligraphic_phrase_painter.dart';
+import 'package:noor_quran/features/splash/calligraphic_splash_screen.dart';
+import 'package:noor_quran/features/splash/noor_calligraphy_painter.dart';
 import 'package:noor_quran/features/sunnah/sunnah_controller.dart';
 import 'package:noor_quran/features/sunnah/sunnah_repository.dart';
 import 'package:noor_quran/l10n/app_localizations.dart';
@@ -702,6 +705,74 @@ void main() {
         await tester.tap(find.byKey(const ValueKey('sources_sheet_close_btn')));
         await tester.pumpAndSettle();
         expect(find.text('https://qurancomplex.gov.sa'), findsNothing);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
+  for (final vp in <({String name, Size size, double scale})>[
+    (name: 'compact_360x640_1.3x', size: const Size(360, 640), scale: 1.3),
+    (name: 'desktop_1280x800_1.0x', size: const Size(1280, 800), scale: 1.0),
+  ]) {
+    testWidgets(
+      'CalligraphicSplashScreen reveals vocalized Asim prayer and holds >1s (${vp.name})',
+      (tester) async {
+        tester.view.physicalSize = vp.size;
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
+
+        var finished = false;
+        await tester.pumpWidget(
+          MaterialApp(
+            locale: const Locale('ar'),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            theme: NoorTheme.build(NoorColors.dark, isArabic: true),
+            builder: (context, child) => MediaQuery(
+              data: MediaQuery.of(context).copyWith(
+                textScaler: TextScaler.linear(vp.scale),
+              ),
+              child: Directionality(
+                textDirection: TextDirection.rtl,
+                child: child!,
+              ),
+            ),
+            home: CalligraphicSplashScreen(
+              onFinished: () => finished = true,
+              enableSound: false,
+            ),
+          ),
+        );
+
+        await tester.runAsync(() async {
+          await NoorCalligraphyAssets.load();
+          await Future<void>.delayed(const Duration(milliseconds: 50));
+        });
+        await tester.pump();
+
+        // Dedication phrase semantics widget is mounted with full vocalized Arabic.
+        final phraseFinder =
+            find.byKey(const ValueKey('splash_dedication_phrase'));
+        expect(phraseFinder, findsOneWidget);
+        expect(
+          tester.getSemantics(phraseFinder).label,
+          contains(kAsimPrayerVocalized),
+        );
+
+        // At t = 5550ms (writing complete), must NOT finish yet.
+        await tester.pump(const Duration(milliseconds: 5550));
+        expect(finished, isFalse);
+
+        // At t = 6200ms (mid-hold, 650ms after writing), must still NOT finish.
+        await tester.pump(const Duration(milliseconds: 650));
+        expect(finished, isFalse);
+
+        // Finish full 1100ms hold (>= 6650ms).
+        await tester.pump(const Duration(milliseconds: 600));
+        expect(finished, isTrue);
         expect(tester.takeException(), isNull);
       },
     );
