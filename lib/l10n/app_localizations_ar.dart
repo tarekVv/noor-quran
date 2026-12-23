@@ -899,4 +899,17 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get wordCommonFallback =>
       'لفظ واضح شائع الاستخدام — راجع المعنى الكامل في التفسير الميسر أدناه.';
+
+  @override
+  String get flexPagesBadge => 'صفحات مرنة';
+
+  @override
+  String get ayahOptions => 'خيارات الآية';
+
+  @override
+  String get fullTafsir => 'التفسير الكامل';
+
+  @override
+  String get holdWordHint =>
+      'اضغط مطولاً على أي كلمة لمعرفة معناها، أو اضغط رقم الآية لخياراتها';
 }
