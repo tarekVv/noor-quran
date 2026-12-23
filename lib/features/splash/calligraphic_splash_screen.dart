@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../l10n/app_localizations.dart';
@@ -15,8 +16,8 @@ import 'splash_sound_player.dart';
 ///      writing bare letters first then adding Tashkeel marks right-to-left.
 ///   4. `5550..6650 ms`: Full `1.1 s` serene hold after all writing completes.
 ///
-/// Plays the bundled offline Qalam-on-parchment writing sound effect
-/// (`assets/audio/calligraphy_write.wav`) synced to the handwriting strokes.
+/// Plays the bundled offline CC0 fountain-pen writing recording
+/// (`assets/audio/calligraphy_write.mp3`) synced to the handwriting strokes.
 class CalligraphicSplashScreen extends StatefulWidget {
   const CalligraphicSplashScreen({
     super.key,
@@ -44,6 +45,8 @@ class _CalligraphicSplashScreenState extends State<CalligraphicSplashScreen>
   NoorCalligraphyAssets? _assets;
   bool _completed = false;
   bool _reduceMotionHandled = false;
+  bool _autoplayBlocked = false;
+  bool _audioStoppedAtHold = false;
 
   @override
   void initState() {
@@ -54,12 +57,28 @@ class _CalligraphicSplashScreenState extends State<CalligraphicSplashScreen>
       duration:
           const Duration(milliseconds: CalligraphicSplashScreen.totalDurationMs),
     );
+    _controller.addListener(_onTick);
     _controller.addStatusListener((status) {
       if (status == AnimationStatus.completed) {
         _finish();
       }
     });
     _loadAndStart();
+  }
+
+  void _onTick() {
+    final ms = _controller.value * CalligraphicSplashScreen.totalDurationMs;
+    if (ms >= 5550 && !_audioStoppedAtHold) {
+      _audioStoppedAtHold = true;
+      unawaited(_soundPlayer.stop());
+    }
+  }
+
+  Future<void> _startSound({Duration? seekTo}) async {
+    final ok = await _soundPlayer.play(seekTo: seekTo);
+    if (!ok && kIsWeb && mounted && !_completed) {
+      setState(() => _autoplayBlocked = true);
+    }
   }
 
   Future<void> _loadAndStart() async {
@@ -71,7 +90,7 @@ class _CalligraphicSplashScreenState extends State<CalligraphicSplashScreen>
         _handleReduceMotion();
       } else {
         if (widget.enableSound) {
-          unawaited(_soundPlayer.play());
+          unawaited(_startSound());
         }
         unawaited(_controller.forward());
       }
@@ -106,6 +125,7 @@ class _CalligraphicSplashScreenState extends State<CalligraphicSplashScreen>
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
     final disableAnimations = MediaQuery.disableAnimationsOf(context);
     final size = MediaQuery.sizeOf(context);
     final emblemBox = math.min(
@@ -247,6 +267,57 @@ class _CalligraphicSplashScreenState extends State<CalligraphicSplashScreen>
                             glowOpacity: phraseGlow,
                             disableAnimations: disableAnimations,
                           ),
+                          if (kIsWeb && _autoplayBlocked && ms < 5400) ...[
+                            const SizedBox(height: 16),
+                            GestureDetector(
+                              behavior: HitTestBehavior.opaque,
+                              onTap: () {
+                                setState(() => _autoplayBlocked = false);
+                                unawaited(
+                                  _startSound(
+                                    seekTo: Duration(milliseconds: ms.round()),
+                                  ),
+                                );
+                              },
+                              child: Container(
+                                key: const ValueKey('splash_sound_unlock_btn'),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 14,
+                                  vertical: 8,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: const Color(0xFF071A29)
+                                      .withValues(alpha: 0.85),
+                                  borderRadius: BorderRadius.circular(999),
+                                  border: Border.all(
+                                    color: const Color(0xFFFFE9A6)
+                                        .withValues(alpha: 0.45),
+                                  ),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    const Icon(
+                                      Icons.volume_up_rounded,
+                                      size: 16,
+                                      color: Color(0xFFFFE9A6),
+                                    ),
+                                    const SizedBox(width: 6),
+                                    Text(
+                                      isArabic
+                                          ? 'تشغيل صوت الكتابة'
+                                          : 'Enable Writing Sound',
+                                      style: const TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w600,
+                                        color: Color(0xFFFFE9A6),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ],
                           if (widget.isReplay) ...[
                             const SizedBox(height: 20),
                             Opacity(
