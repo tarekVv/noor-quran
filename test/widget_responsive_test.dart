@@ -12,6 +12,7 @@ import 'package:noor_quran/features/settings/settings_controller.dart';
 import 'package:noor_quran/features/settings/settings_screen.dart';
 import 'package:noor_quran/features/splash/calligraphic_phrase_painter.dart';
 import 'package:noor_quran/features/splash/calligraphic_splash_screen.dart';
+import 'package:noor_quran/features/splash/daily_memorial_duas.dart';
 import 'package:noor_quran/features/splash/noor_calligraphy_painter.dart';
 import 'package:noor_quran/features/sunnah/sunnah_controller.dart';
 import 'package:noor_quran/features/sunnah/sunnah_repository.dart';
@@ -753,7 +754,7 @@ void main() {
         });
         await tester.pump();
 
-        // Dedication phrase semantics widget is mounted with full vocalized Arabic.
+        // Both fixed dedication phrase & today's rotated vocalized Dua mount cleanly.
         final phraseFinder =
             find.byKey(const ValueKey('splash_dedication_phrase'));
         expect(phraseFinder, findsOneWidget);
@@ -761,18 +762,70 @@ void main() {
           tester.getSemantics(phraseFinder).label,
           contains(kAsimPrayerVocalized),
         );
+        final duaFinder = find.byKey(const ValueKey('splash_daily_dua'));
+        expect(duaFinder, findsOneWidget);
+        expect(
+          tester.getSemantics(duaFinder).label,
+          contains(dailyMemorialDuaForDate(DateTime.now()).vocalized),
+        );
 
-        // At t = 5550ms (writing complete), must NOT finish yet.
-        await tester.pump(const Duration(milliseconds: 5550));
+        // At t = 6500ms (writing complete), must NOT finish yet.
+        await tester.pump(const Duration(milliseconds: 6500));
         expect(finished, isFalse);
 
-        // At t = 6200ms (mid-hold, 650ms after writing), must still NOT finish.
-        await tester.pump(const Duration(milliseconds: 650));
+        // At t = 7200ms (mid-hold, 700ms after writing), must still NOT finish.
+        await tester.pump(const Duration(milliseconds: 700));
         expect(finished, isFalse);
 
-        // Finish full 1100ms hold (>= 6650ms).
+        // Finish full 1200ms hold (>= 7700ms).
         await tester.pump(const Duration(milliseconds: 600));
         expect(finished, isTrue);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
+  for (var duaIdx = 0; duaIdx < kMemorialDuas.length; duaIdx++) {
+    testWidgets(
+      'CalligraphicSplashScreen renders memorial Dua #${duaIdx + 1} cleanly on 360x640 @ 1.3x',
+      (tester) async {
+        tester.view.physicalSize = const Size(360, 640);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
+
+        await tester.pumpWidget(
+          MaterialApp(
+            locale: const Locale('ar'),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            theme: NoorTheme.build(NoorColors.dark, isArabic: true),
+            builder: (context, child) => MediaQuery(
+              data: MediaQuery.of(context).copyWith(
+                textScaler: const TextScaler.linear(1.3),
+              ),
+              child: Directionality(
+                textDirection: TextDirection.rtl,
+                child: child!,
+              ),
+            ),
+            home: CalligraphicSplashScreen(
+              onFinished: () {},
+              enableSound: false,
+              debugDuaIndexOverride: duaIdx,
+            ),
+          ),
+        );
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 5200));
+        final duaFinder = find.byKey(const ValueKey('splash_daily_dua'));
+        expect(duaFinder, findsOneWidget);
+        expect(
+          tester.getSemantics(duaFinder).label,
+          contains(kMemorialDuas[duaIdx].vocalized),
+        );
         expect(tester.takeException(), isNull);
       },
     );
