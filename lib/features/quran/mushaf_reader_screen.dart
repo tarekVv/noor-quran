@@ -1910,6 +1910,16 @@ Future<void> showAyahActionSheet({
                                       color: c.textSecondary,
                                     ),
                                   ),
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    l10n.tapWordForMeaning,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      fontSize: 10.5,
+                                      color: c.accent.withValues(alpha: 0.9),
+                                    ),
+                                  ),
                                 ],
                               ),
                             ),
