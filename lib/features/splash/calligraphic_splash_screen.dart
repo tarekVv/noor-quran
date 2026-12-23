@@ -6,15 +6,17 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/app_localizations.dart';
 import 'calligraphic_phrase_painter.dart';
+import 'daily_memorial_duas.dart';
 import 'noor_calligraphy_painter.dart';
 import 'splash_sound_player.dart';
 
 /// Signature launch screen playing the smooth calligraphic handwriting animation:
-///   1. `0..2900 ms`: Noor (ن → ق → ص → Tashkeel) emblem.
-///   2. `2650..3150 ms`: Bilingual wordmark (`نور • Noor`) & subtle tagline.
-///   3. `3050..5550 ms`: Vocalized dedication phrase (`نَرْجُو الدُّعَاءَ لِعَاصِمٍ بِالرَّحْمَةِ`),
-///      writing bare letters first then adding Tashkeel marks right-to-left.
-///   4. `5550..6650 ms`: Full `1.1 s` serene hold after all writing completes.
+///   1. `0..2700 ms`: Noor (ن → ق → ص → Tashkeel) emblem.
+///   2. `2500..2950 ms`: Bilingual wordmark (`نور • Noor`) & subtle tagline.
+///   3. `2900..4450 ms`: Fixed vocalized dedication (`نَرْجُو الدُّعَاءَ لِعَاصِمٍ بِالرَّحْمَةِ`).
+///   4. `4500..6500 ms`: Today's rotated memorial Dua (fair 6-day cycle,
+///      written bare first then Tashkeel right-to-left in the same Amiri style).
+///   5. `6500..7700 ms`: Full `1.20 s` serene silent hold after all writing completes.
 ///
 /// Plays the bundled offline CC0 fountain-pen writing recording
 /// (`assets/audio/calligraphy_write.mp3`) synced to the handwriting strokes.
@@ -24,14 +26,19 @@ class CalligraphicSplashScreen extends StatefulWidget {
     required this.onFinished,
     this.isReplay = false,
     this.enableSound = true,
+    this.debugDuaIndexOverride,
   });
 
   final VoidCallback onFinished;
   final bool isReplay;
   final bool enableSound;
 
-  /// Total animation timeline duration (5550 ms writing + 1100 ms serene hold).
-  static const int totalDurationMs = 6650;
+  /// Optional deterministic override (`0..5`) used by automated tests to inspect
+  /// every rotated memorial Dua independently of the system clock.
+  final int? debugDuaIndexOverride;
+
+  /// Total animation timeline duration (6500 ms writing + 1200 ms serene hold).
+  static const int totalDurationMs = 7700;
 
   @override
   State<CalligraphicSplashScreen> createState() =>
@@ -42,6 +49,7 @@ class _CalligraphicSplashScreenState extends State<CalligraphicSplashScreen>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
   late final SplashSoundPlayer _soundPlayer;
+  late final MemorialDua _todayDua;
   NoorCalligraphyAssets? _assets;
   bool _completed = false;
   bool _reduceMotionHandled = false;
@@ -51,11 +59,18 @@ class _CalligraphicSplashScreenState extends State<CalligraphicSplashScreen>
   @override
   void initState() {
     super.initState();
+    final overrideIdx = widget.debugDuaIndexOverride;
+    _todayDua = overrideIdx != null
+        ? kMemorialDuas[((overrideIdx % kMemorialDuas.length) +
+                kMemorialDuas.length) %
+            kMemorialDuas.length]
+        : dailyMemorialDuaForDate(DateTime.now());
     _soundPlayer = SplashSoundPlayer();
     _controller = AnimationController(
       vsync: this,
-      duration:
-          const Duration(milliseconds: CalligraphicSplashScreen.totalDurationMs),
+      duration: const Duration(
+        milliseconds: CalligraphicSplashScreen.totalDurationMs,
+      ),
     );
     _controller.addListener(_onTick);
     _controller.addStatusListener((status) {
@@ -68,7 +83,7 @@ class _CalligraphicSplashScreenState extends State<CalligraphicSplashScreen>
 
   void _onTick() {
     final ms = _controller.value * CalligraphicSplashScreen.totalDurationMs;
-    if (ms >= 5550 && !_audioStoppedAtHold) {
+    if (ms >= 6500 && !_audioStoppedAtHold) {
       _audioStoppedAtHold = true;
       unawaited(_soundPlayer.stop());
     }
@@ -105,7 +120,7 @@ class _CalligraphicSplashScreenState extends State<CalligraphicSplashScreen>
     if (_reduceMotionHandled) return;
     _reduceMotionHandled = true;
     _controller.value = 1.0;
-    Future<void>.delayed(const Duration(milliseconds: 1100), _finish);
+    Future<void>.delayed(const Duration(milliseconds: 1200), _finish);
   }
 
   void _finish() {
@@ -128,10 +143,13 @@ class _CalligraphicSplashScreenState extends State<CalligraphicSplashScreen>
     final isArabic = Localizations.localeOf(context).languageCode == 'ar';
     final disableAnimations = MediaQuery.disableAnimationsOf(context);
     final size = MediaQuery.sizeOf(context);
+    final isShort = size.height < 700;
     final emblemBox = math.min(
-      math.min(size.width * 0.54, size.height * 0.36),
-      280.0,
+      math.min(size.width * 0.46, size.height * (isShort ? 0.25 : 0.30)),
+      240.0,
     );
+    final phraseWidth = math.min(size.width - 36.0, 420.0);
+    final duaFontSize = size.width < 400 ? 15.5 : 18.0;
 
     return Semantics(
       label: l10n.skipSplash,
@@ -151,34 +169,46 @@ class _CalligraphicSplashScreenState extends State<CalligraphicSplashScreen>
             ),
             child: SafeArea(
               child: Center(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: SingleChildScrollView(
+                  physics: const ClampingScrollPhysics(),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 18,
+                    vertical: 12,
+                  ),
                   child: AnimatedBuilder(
                     animation: _controller,
                     builder: (context, _) {
                       final ms = _controller.value *
                           CalligraphicSplashScreen.totalDurationMs;
 
-                      // 0..2900ms: Logo handwriting (ن → ق → ص → Tashkeel).
-                      final logoWriteT = (ms / 2900.0).clamp(0.0, 1.0);
+                      // 0..2700ms: Logo handwriting (ن → ق → ص → Tashkeel).
+                      final logoWriteT = (ms / 2700.0).clamp(0.0, 1.0);
                       final logoGlowRaw =
-                          ((ms - 2550.0) / 800.0).clamp(0.0, 1.0);
+                          ((ms - 2350.0) / 800.0).clamp(0.0, 1.0);
                       final logoGlow = math.sin(logoGlowRaw * math.pi);
 
-                      // 2650..3150ms: Bilingual wordmark & tagline fade in.
+                      // 2500..2950ms: Bilingual wordmark & tagline fade in.
                       final wordT = disableAnimations
                           ? 1.0
                           : Curves.easeOutCubic.transform(
-                              ((ms - 2650.0) / 500.0).clamp(0.0, 1.0),
+                              ((ms - 2500.0) / 450.0).clamp(0.0, 1.0),
                             );
 
-                      // 3050..5550ms: Vocalized dedication phrase reveal.
+                      // 2900..4450ms: Fixed dedication phrase reveal.
                       final phraseT = disableAnimations
                           ? 1.0
-                          : ((ms - 3050.0) / 2500.0).clamp(0.0, 1.0);
+                          : ((ms - 2900.0) / 1550.0).clamp(0.0, 1.0);
                       final phraseGlowRaw =
-                          ((ms - 5200.0) / 900.0).clamp(0.0, 1.0);
+                          ((ms - 4200.0) / 700.0).clamp(0.0, 1.0);
                       final phraseGlow = math.sin(phraseGlowRaw * math.pi);
+
+                      // 4500..6500ms: Daily rotated vocalized memorial Dua.
+                      final duaT = disableAnimations
+                          ? 1.0
+                          : ((ms - 4500.0) / 2000.0).clamp(0.0, 1.0);
+                      final duaGlowRaw =
+                          ((ms - 6200.0) / 800.0).clamp(0.0, 1.0);
+                      final duaGlow = math.sin(duaGlowRaw * math.pi);
 
                       return Column(
                         mainAxisSize: MainAxisSize.min,
@@ -201,7 +231,7 @@ class _CalligraphicSplashScreenState extends State<CalligraphicSplashScreen>
                                     ),
                                   ),
                           ),
-                          const SizedBox(height: 14),
+                          SizedBox(height: isShort ? 8 : 12),
                           Opacity(
                             opacity: wordT,
                             child: Transform.translate(
@@ -218,7 +248,7 @@ class _CalligraphicSplashScreenState extends State<CalligraphicSplashScreen>
                                             text: 'نور',
                                             style: TextStyle(
                                               fontFamily: 'Amiri',
-                                              fontSize: 28,
+                                              fontSize: 26,
                                               fontWeight: FontWeight.w700,
                                               color: Color(0xEBFFE9A6),
                                             ),
@@ -227,7 +257,7 @@ class _CalligraphicSplashScreenState extends State<CalligraphicSplashScreen>
                                             text: '  •  ',
                                             style: TextStyle(
                                               fontFamily: 'Inter',
-                                              fontSize: 16,
+                                              fontSize: 15,
                                               color: const Color(0xFFFFE9A6)
                                                   .withValues(alpha: 0.5),
                                             ),
@@ -236,7 +266,7 @@ class _CalligraphicSplashScreenState extends State<CalligraphicSplashScreen>
                                             text: 'Noor',
                                             style: TextStyle(
                                               fontFamily: 'Inter',
-                                              fontSize: 18,
+                                              fontSize: 17,
                                               fontWeight: FontWeight.w500,
                                               letterSpacing: 1.4,
                                               color: Color(0xEBFFE9A6),
@@ -246,14 +276,14 @@ class _CalligraphicSplashScreenState extends State<CalligraphicSplashScreen>
                                       ),
                                     ),
                                   ),
-                                  const SizedBox(height: 4),
+                                  const SizedBox(height: 2),
                                   Text(
                                     l10n.appTagline,
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     textAlign: TextAlign.center,
                                     style: const TextStyle(
-                                      fontSize: 13,
+                                      fontSize: 12.5,
                                       color: Color(0xFFB8C2CC),
                                     ),
                                   ),
@@ -261,14 +291,37 @@ class _CalligraphicSplashScreenState extends State<CalligraphicSplashScreen>
                               ),
                             ),
                           ),
-                          const SizedBox(height: 14),
+                          SizedBox(height: isShort ? 8 : 12),
                           CalligraphicPhraseReveal(
                             progress: phraseT,
                             glowOpacity: phraseGlow,
+                            bareText: kAsimPrayerBare,
+                            vocalizedText: kAsimPrayerVocalized,
+                            fontSize: size.width < 400 ? 22 : 25,
+                            lineHeight: 1.7,
+                            maxWidth: math.min(phraseWidth, 340.0),
+                            maxLines: 1,
+                            semanticKey:
+                                const ValueKey('splash_dedication_phrase'),
+                            showUnderline: true,
                             disableAnimations: disableAnimations,
                           ),
-                          if (kIsWeb && _autoplayBlocked && ms < 5400) ...[
-                            const SizedBox(height: 16),
+                          SizedBox(height: isShort ? 6 : 10),
+                          CalligraphicPhraseReveal(
+                            progress: duaT,
+                            glowOpacity: duaGlow,
+                            bareText: _todayDua.bare,
+                            vocalizedText: _todayDua.vocalized,
+                            fontSize: duaFontSize,
+                            lineHeight: 1.85,
+                            maxWidth: phraseWidth,
+                            semanticKey: const ValueKey('splash_daily_dua'),
+                            showUnderline: false,
+                            disableAnimations: disableAnimations,
+                            inkColor: const Color(0xE0FFE9A6),
+                          ),
+                          if (kIsWeb && _autoplayBlocked && ms < 6400) ...[
+                            const SizedBox(height: 12),
                             GestureDetector(
                               behavior: HitTestBehavior.opaque,
                               onTap: () {
@@ -319,7 +372,7 @@ class _CalligraphicSplashScreenState extends State<CalligraphicSplashScreen>
                             ),
                           ],
                           if (widget.isReplay) ...[
-                            const SizedBox(height: 20),
+                            const SizedBox(height: 14),
                             Opacity(
                               opacity: wordT,
                               child: Text(
