@@ -16,7 +16,9 @@ import 'package:noor_quran/features/home/home_screen.dart';
 import 'package:noor_quran/features/khatmah/khatmah_controller.dart';
 import 'package:noor_quran/features/quran/quran_controller.dart';
 import 'package:noor_quran/features/quran/tafsir_repository.dart';
+import 'package:noor_quran/features/quran/word_tafsir_repository.dart';
 import 'package:noor_quran/features/settings/settings_controller.dart';
+import 'package:noor_quran/features/splash/daily_memorial_duas.dart';
 import 'package:noor_quran/features/splash/noor_calligraphy_painter.dart';
 import 'package:noor_quran/features/tasbih/tasbih_controller.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -470,7 +472,74 @@ void main() {
         pos++;
       }
       expect(frames, greaterThan(150));
-      expect(durationSec, inInclusiveRange(5.0, 6.0));
+      expect(durationSec, inInclusiveRange(6.0, 7.0));
+    });
+  });
+
+  group('WordTafsirRepository (الميسر في غريب القرآن)', () {
+    test('parses full 114-surah TSV asset and supports normalized lookup',
+        () async {
+      final raw =
+          await File('assets/data/gharib_ar_muyassar.tsv').readAsString();
+      final lines = raw.split('\n').where((l) => l.trim().isNotEmpty).toList();
+      expect(lines.length, greaterThan(10000));
+
+      WordTafsirRepository.seedForTests(raw);
+      TafsirRepository.seedForTests(
+        ar: {'1:1': 'أبتدئ القراءة باسم الله الرحمن الرحيم'},
+        en: {'1:1': 'In the name of Allah'},
+      );
+
+      final tokens =
+          WordTafsirRepository.tokenizeAyahWords('بِسۡمِ ٱللَّهِ ٱلرَّحۡمَـٰنِ ٱلرَّحِيمِ ۖ');
+      expect(tokens.length, 4);
+
+      final exact = await WordTafsirRepository.lookupWord(
+        surah: 1,
+        ayah: 1,
+        word: 'ٱلرَّحۡمَـٰنِ',
+      );
+      expect(exact.hasDirectMeaning, isTrue);
+      expect(
+        ArabicNormalizer.normalize(exact.exactMatches.first.meaning),
+        contains('الرحمه'),
+      );
+
+      // Stripped/non-Uthmani spelling also resolves to exact same-ayah meaning
+      final stripped = await WordTafsirRepository.lookupWord(
+        surah: 1,
+        ayah: 1,
+        word: 'الرحيم',
+      );
+      expect(stripped.hasDirectMeaning, isTrue);
+    });
+  });
+
+  group('Daily memorial Dua 6-day rotation', () {
+    test('cycles fairly across all 6 corrected vocalized Duas with zero gaps',
+        () {
+      expect(kMemorialDuas.length, 6);
+      final tashkeelRe = RegExp(r'[\u064B-\u0652]');
+      for (final d in kMemorialDuas) {
+        expect(d.bare.trim(), isNotEmpty);
+        expect(d.vocalized.trim(), isNotEmpty);
+        expect(tashkeelRe.hasMatch(d.vocalized), isTrue);
+        expect(d.bare, isNot(contains('عنم')));
+        expect(d.bare, isNot(contains('سيائهم')));
+        expect(d.bare, isNot(contains('آلف')));
+        expect(d.bare, isNot(contains('أجعل')));
+      }
+
+      final start = DateTime(2026, 12, 23);
+      final seen = <int>{};
+      for (var i = 0; i < 6; i++) {
+        seen.add(dailyMemorialDuaIndex(start.add(Duration(days: i))));
+      }
+      expect(seen, {0, 1, 2, 3, 4, 5});
+      expect(
+        dailyMemorialDuaIndex(start.add(const Duration(days: 6))),
+        dailyMemorialDuaIndex(start),
+      );
     });
   });
 }
