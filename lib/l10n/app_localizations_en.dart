@@ -477,7 +477,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shortcuts => 'Shortcuts';
 
   @override
-  String get offlineBadge => '100% Offline • Zero Ads • Zero Tracking';
+  String get offlineBadge => '100% Offline • Zero Ads';
 
   @override
   String get secLanguage => 'Language';
@@ -691,7 +691,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyNoticeBody =>
-      'Core Quran, Tafsir, Azkar, Accountability & bundled Hadiths work 100% offline. Internet is used strictly on-demand over HTTPS to allowlisted hosts for mp3quran.net audio, live Quran Radio, and additional cached Hadith chapters. Zero ads, zero tracking, zero personal data collected.';
+      'Core Quran, Tafsir, Azkar, Accountability & bundled Hadiths work 100% offline. Internet is used strictly on-demand over HTTPS to allowlisted hosts for mp3quran.net audio, live Quran Radio, and additional cached Hadith chapters. Zero ads, zero personal data collected.';
 
   @override
   String get appVersion => 'Version 1.0.0';
