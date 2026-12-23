@@ -432,5 +432,26 @@ void main() {
       expect(assets.tashkeelPath.computeMetrics().length, 7);
       expect(assets.wordEnd, lessThanOrEqualTo(assets.firstTashkeelStart));
     });
+
+    test('bundled calligraphy writing WAV is valid PCM under 350 KB', () {
+      final file = File('assets/audio/calligraphy_write.wav');
+      expect(file.existsSync(), isTrue);
+      final bytes = file.readAsBytesSync();
+      expect(bytes.length, lessThan(350 * 1024));
+      expect(String.fromCharCodes(bytes.sublist(0, 4)), 'RIFF');
+      expect(String.fromCharCodes(bytes.sublist(8, 12)), 'WAVE');
+      // Bytes 28..32 = byteRate (little-endian uint32), 40..44 = data size
+      final byteRate = bytes[28] |
+          (bytes[29] << 8) |
+          (bytes[30] << 16) |
+          (bytes[31] << 24);
+      final dataSize = bytes[40] |
+          (bytes[41] << 8) |
+          (bytes[42] << 16) |
+          (bytes[43] << 24);
+      expect(byteRate, greaterThan(0));
+      final durationSec = dataSize / byteRate;
+      expect(durationSec, inInclusiveRange(5.0, 6.2));
+    });
   });
 }
