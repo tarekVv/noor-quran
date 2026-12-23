@@ -5,8 +5,8 @@
 A bilingual (**Arabic RTL / English LTR**) Flutter application for **Quran, Tafsir, Sunnah & Hadith, Azkar & Duas, Daily Accountability, Tasbih, Ayah-by-Ayah & Surah Audio, and 24/7 Live Quran Radio**.
 
 ## Links / الروابط
-- **Web App (iPhone Safari PWA / Desktop):** https://noor-d045d.web.app/
-- **Download Page & Full Sources/Credits:** https://noor-d045d.web.app/download.html
+- **Web App (iPhone Safari PWA / Desktop):** https://noor-quran-eg.web.app/
+- **Download Page & Full Sources/Credits:** https://noor-quran-eg.web.app/download.html
 - **Android APK (GitHub Releases):** https://github.com/tarekVv/noor-quran/releases/latest/download/Noor-v1.0.0.apk
 
 ## Key Features
