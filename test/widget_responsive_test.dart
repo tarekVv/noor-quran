@@ -454,20 +454,40 @@ void main() {
       expect(find.byIcon(Icons.fullscreen_exit_rounded), findsNothing);
 
       // Bars visible initially
+      final initialTopRect =
+          tester.getRect(find.byKey(MushafReaderScreen.topBarKey));
+      final initialBottomRect =
+          tester.getRect(find.byKey(MushafReaderScreen.bottomBarKey));
       final initialContentRect =
           tester.getRect(find.byKey(MushafReaderScreen.contentAreaKey));
       expect(initialContentRect.top, greaterThan(0));
       expect(initialContentRect.bottom, lessThan(size.height));
 
-      // Tap center of Mushaf content area -> enters fullscreen
+      // Tap center of Mushaf content area -> smoothly slides bars off-screen
       final contentCenter = initialContentRect.center;
       await tester.tapAt(contentCenter);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 120));
+
+      // Mid-animation: both bars are smoothly gliding off-screen while text stays rock-solid
+      final midTopRect =
+          tester.getRect(find.byKey(MushafReaderScreen.topBarKey));
+      final midBottomRect =
+          tester.getRect(find.byKey(MushafReaderScreen.bottomBarKey));
+      expect(midTopRect.bottom, lessThan(initialTopRect.bottom));
+      expect(midTopRect.bottom, greaterThan(0));
+      expect(midBottomRect.top, greaterThan(initialBottomRect.top));
+      expect(midBottomRect.top, lessThan(size.height));
+      expect(
+        tester.getRect(find.byKey(MushafReaderScreen.contentAreaKey)),
+        equals(initialContentRect),
+      );
+
       await tester.pumpAndSettle();
 
       final fullscreenContentRect =
           tester.getRect(find.byKey(MushafReaderScreen.contentAreaKey));
-      expect(fullscreenContentRect.top, equals(0));
-      expect(fullscreenContentRect.bottom, equals(size.height));
+      expect(fullscreenContentRect, equals(initialContentRect));
       expect(
         tester.getRect(find.byKey(MushafReaderScreen.topBarKey)).bottom,
         lessThanOrEqualTo(0),
@@ -480,14 +500,22 @@ void main() {
       expect(find.byIcon(Icons.fullscreen_rounded), findsNothing);
       expect(find.byIcon(Icons.fullscreen_exit_rounded), findsNothing);
 
-      // Tap center again -> restores top & bottom bars
+      // Tap center again -> smoothly restores top & bottom bars
       await tester.tapAt(contentCenter);
       await tester.pumpAndSettle();
 
-      final restoredContentRect =
-          tester.getRect(find.byKey(MushafReaderScreen.contentAreaKey));
-      expect(restoredContentRect.top, greaterThan(0));
-      expect(restoredContentRect.bottom, lessThan(size.height));
+      expect(
+        tester.getRect(find.byKey(MushafReaderScreen.topBarKey)).bottom,
+        greaterThan(0),
+      );
+      expect(
+        tester.getRect(find.byKey(MushafReaderScreen.bottomBarKey)).top,
+        lessThan(size.height),
+      );
+      expect(
+        tester.getRect(find.byKey(MushafReaderScreen.contentAreaKey)),
+        equals(initialContentRect),
+      );
       expect(tester.takeException(), isNull);
     }
 
@@ -564,15 +592,28 @@ void main() {
       );
       expect(tester.takeException(), isNull);
 
-      // Tap center still enters & exits fullscreen cleanly at resized scale
+      // Tap center still hides & restores bars smoothly without re-paginating
+      final footerBefore = tester
+          .widgetList<Text>(find.textContaining('مصحف ص'))
+          .first
+          .data;
       final initialRect =
           tester.getRect(find.byKey(MushafReaderScreen.contentAreaKey));
       await tester.tapAt(initialRect.center);
       await tester.pumpAndSettle();
       expect(
-        tester.getRect(find.byKey(MushafReaderScreen.contentAreaKey)).top,
-        equals(0),
+        tester.getRect(find.byKey(MushafReaderScreen.topBarKey)).bottom,
+        lessThanOrEqualTo(0),
       );
+      expect(
+        tester.getRect(find.byKey(MushafReaderScreen.bottomBarKey)).top,
+        greaterThanOrEqualTo(cfg.size.height),
+      );
+      final footerAfter = tester
+          .widgetList<Text>(find.textContaining('مصحف ص'))
+          .first
+          .data;
+      expect(footerAfter, equals(footerBefore));
       await tester.tapAt(initialRect.center);
       await tester.pumpAndSettle();
 

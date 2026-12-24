@@ -700,13 +700,19 @@ class _MushafReaderScreenState extends ConsumerState<MushafReaderScreen> {
     final juzText =
         '${l10n.juzLabel} ${NoorNumberFormatter.format(activeJuz, useArabicIndic: settings.isArabic)}';
 
-    return ClipRect(
-      child: AnimatedAlign(
-        duration: Duration.zero,
-        alignment: Alignment.bottomCenter,
-        heightFactor: _showChrome ? 1.0 : 0.0,
-        child: Material(
-          key: MushafReaderScreen.topBarKey,
+    return IgnorePointer(
+      ignoring: !_showChrome,
+      child: RepaintBoundary(
+        child: AnimatedSlide(
+          offset: _showChrome ? Offset.zero : const Offset(0, -1.05),
+          duration: const Duration(milliseconds: 260),
+          curve: Curves.easeOutCubic,
+          child: AnimatedOpacity(
+            opacity: _showChrome ? 1.0 : 0.0,
+            duration: const Duration(milliseconds: 200),
+            curve: Curves.easeOut,
+            child: Material(
+              key: MushafReaderScreen.topBarKey,
           color: c.surface,
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
@@ -1146,6 +1152,8 @@ class _MushafReaderScreenState extends ConsumerState<MushafReaderScreen> {
           ),
         ),
       ),
+        ),
+      ),
     );
   }
 
@@ -1162,13 +1170,19 @@ class _MushafReaderScreenState extends ConsumerState<MushafReaderScreen> {
     final canPrev = displayPage > 1;
     final canNext = displayPage < totalPages;
 
-    return ClipRect(
-      child: AnimatedAlign(
-        duration: Duration.zero,
-        alignment: Alignment.topCenter,
-        heightFactor: _showChrome ? 1.0 : 0.0,
-        child: Material(
-          key: MushafReaderScreen.bottomBarKey,
+    return IgnorePointer(
+      ignoring: !_showChrome,
+      child: RepaintBoundary(
+        child: AnimatedSlide(
+          offset: _showChrome ? Offset.zero : const Offset(0, 1.05),
+          duration: const Duration(milliseconds: 260),
+          curve: Curves.easeOutCubic,
+          child: AnimatedOpacity(
+            opacity: _showChrome ? 1.0 : 0.0,
+            duration: const Duration(milliseconds: 200),
+            curve: Curves.easeOut,
+            child: Material(
+              key: MushafReaderScreen.bottomBarKey,
           color: c.surface,
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -1245,6 +1259,8 @@ class _MushafReaderScreenState extends ConsumerState<MushafReaderScreen> {
               ),
             ),
           ),
+        ),
+      ),
         ),
       ),
     );
@@ -1337,23 +1353,28 @@ class _MushafReaderScreenState extends ConsumerState<MushafReaderScreen> {
     return Scaffold(
       backgroundColor: mushafColors.paper,
       body: SafeArea(
-        child: Column(
-          children: [
-            _buildTopBar(
-              context: context,
-              l10n: l10n,
-              c: c,
-              settings: settings,
-              activeSurah: activeSurah,
-              activeJuz: activeJuz,
-              isTablet: isTablet,
-              useTwoPage: useTwoPage,
-            ),
-            Expanded(
-              key: MushafReaderScreen.contentAreaKey,
-              child: Stack(
+        child: ClipRect(
+          child: Stack(
+            children: [
+              // Full-screen paper tap-catcher so tapping revealed top/bottom
+              // margins in fullscreen smoothly restores the upper and lower bars.
+              Positioned.fill(
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: _toggleChrome,
+                  child: ColoredBox(color: mushafColors.paper),
+                ),
+              ),
+              CustomMultiChildLayout(
+                delegate: _MushafChromeLayoutDelegate(),
                 children: [
-                  ScrollConfiguration(
+                  LayoutId(
+                    id: _MushafLayoutSlot.content,
+                    child: KeyedSubtree(
+                      key: MushafReaderScreen.contentAreaKey,
+                      child: Stack(
+                        children: [
+                          ScrollConfiguration(
                 behavior: const _MushafScrollBehavior(),
                 child: Directionality(
                   textDirection: TextDirection.rtl,
@@ -1795,20 +1816,99 @@ class _MushafReaderScreenState extends ConsumerState<MushafReaderScreen> {
                   ),
                 ],
               ),
-            ),
-            const ReaderAyahPlayerBar(),
-            _buildBottomBar(
-              l10n: l10n,
-              c: c,
-              settings: settings,
-              useTwoPage: useTwoPage,
-              isVertical: isVertical,
-            ),
-          ],
+                    ),
+                  ),
+                  LayoutId(
+                    id: _MushafLayoutSlot.playerBar,
+                    child: const ReaderAyahPlayerBar(),
+                  ),
+                  LayoutId(
+                    id: _MushafLayoutSlot.topBar,
+                    child: _buildTopBar(
+                      context: context,
+                      l10n: l10n,
+                      c: c,
+                      settings: settings,
+                      activeSurah: activeSurah,
+                      activeJuz: activeJuz,
+                      isTablet: isTablet,
+                      useTwoPage: useTwoPage,
+                    ),
+                  ),
+                  LayoutId(
+                    id: _MushafLayoutSlot.bottomBar,
+                    child: _buildBottomBar(
+                      l10n: l10n,
+                      c: c,
+                      settings: settings,
+                      useTwoPage: useTwoPage,
+                      isVertical: isVertical,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
+}
+
+enum _MushafLayoutSlot { topBar, bottomBar, playerBar, content }
+
+/// Positions the Mushaf top bar, bottom bar, optional player bar, and content
+/// area without resizing the Quran text when the bars slide smoothly off-screen.
+class _MushafChromeLayoutDelegate extends MultiChildLayoutDelegate {
+  _MushafChromeLayoutDelegate();
+
+  @override
+  void performLayout(Size size) {
+    final barConstraints = BoxConstraints(
+      minWidth: size.width,
+      maxWidth: size.width,
+    );
+
+    Size topSize = Size.zero;
+    if (hasChild(_MushafLayoutSlot.topBar)) {
+      topSize = layoutChild(_MushafLayoutSlot.topBar, barConstraints);
+      positionChild(_MushafLayoutSlot.topBar, Offset.zero);
+    }
+
+    Size bottomSize = Size.zero;
+    if (hasChild(_MushafLayoutSlot.bottomBar)) {
+      bottomSize = layoutChild(_MushafLayoutSlot.bottomBar, barConstraints);
+      positionChild(
+        _MushafLayoutSlot.bottomBar,
+        Offset(0, size.height - bottomSize.height),
+      );
+    }
+
+    Size playerSize = Size.zero;
+    if (hasChild(_MushafLayoutSlot.playerBar)) {
+      playerSize = layoutChild(_MushafLayoutSlot.playerBar, barConstraints);
+      positionChild(
+        _MushafLayoutSlot.playerBar,
+        Offset(0, size.height - bottomSize.height - playerSize.height),
+      );
+    }
+
+    if (hasChild(_MushafLayoutSlot.content)) {
+      final contentHeight = math.max(
+        0.0,
+        size.height - topSize.height - bottomSize.height - playerSize.height,
+      );
+      layoutChild(
+        _MushafLayoutSlot.content,
+        BoxConstraints.tight(Size(size.width, contentHeight)),
+      );
+      positionChild(_MushafLayoutSlot.content, Offset(0, topSize.height));
+    }
+  }
+
+  @override
+  bool shouldRelayout(covariant _MushafChromeLayoutDelegate oldDelegate) =>
+      false;
 }
 
 /// Modal bottom sheet allowing smooth debounced live resizing of Quran
