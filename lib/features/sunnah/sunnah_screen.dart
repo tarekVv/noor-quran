@@ -144,8 +144,12 @@ class _SunnahScreenState extends ConsumerState<SunnahScreen> {
           // Fallback if a legacy mock library omits group fields.
           final hasGrouped = groups.any((g) => g.$4.isNotEmpty);
 
-          return CustomScrollView(
-            slivers: [
+          return Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 1040),
+              child: CustomScrollView(
+                cacheExtent: 500,
+                slivers: [
               SliverToBoxAdapter(
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
@@ -347,6 +351,8 @@ class _SunnahScreenState extends ConsumerState<SunnahScreen> {
                 const SliverToBoxAdapter(child: SizedBox(height: 16)),
               ],
             ],
+              ),
+            ),
           );
         },
       ),
@@ -1059,8 +1065,12 @@ class _SunnahSectionReaderScreenState
                 h.narratorEn.toLowerCase().contains(lowerQ);
           }).toList(growable: false);
 
-          return CustomScrollView(
-            slivers: [
+          return Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 1040),
+              child: CustomScrollView(
+                cacheExtent: 500,
+                slivers: [
               SliverToBoxAdapter(
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(16, 12, 16, 6),
@@ -1183,6 +1193,8 @@ class _SunnahSectionReaderScreenState
                   ),
                 ),
             ],
+              ),
+            ),
           );
         },
       ),

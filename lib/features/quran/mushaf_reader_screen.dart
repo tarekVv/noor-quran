@@ -811,11 +811,14 @@ class _MushafReaderScreenState extends ConsumerState<MushafReaderScreen> {
                 if (isCompact) ...[
                   Builder(
                     builder: (_) {
-                      final audio = ref.watch(audioControllerProvider);
-                      final isPagePlaying =
-                          audio.mode == AudioPlaybackMode.ayah &&
-                              audio.ayahPage == _currentPage &&
-                              audio.isPlaying;
+                      final isPagePlaying = ref.watch(
+                        audioControllerProvider.select(
+                          (a) =>
+                              a.mode == AudioPlaybackMode.ayah &&
+                              a.ayahPage == _currentPage &&
+                              a.isPlaying,
+                        ),
+                      );
                       return IconButton(
                         key: MushafReaderScreen.playAyahButtonKey,
                         tooltip: l10n.listenToPageAyahs,
@@ -1014,11 +1017,14 @@ class _MushafReaderScreenState extends ConsumerState<MushafReaderScreen> {
                     ),
                   Builder(
                     builder: (_) {
-                      final audio = ref.watch(audioControllerProvider);
-                      final isPagePlaying =
-                          audio.mode == AudioPlaybackMode.ayah &&
-                              audio.ayahPage == _currentPage &&
-                              audio.isPlaying;
+                      final isPagePlaying = ref.watch(
+                        audioControllerProvider.select(
+                          (a) =>
+                              a.mode == AudioPlaybackMode.ayah &&
+                              a.ayahPage == _currentPage &&
+                              a.isPlaying,
+                        ),
+                      );
                       return IconButton(
                         key: MushafReaderScreen.playAyahButtonKey,
                         tooltip: l10n.listenToPageAyahs,
@@ -1250,7 +1256,16 @@ class _MushafReaderScreenState extends ConsumerState<MushafReaderScreen> {
     final c = context.noor;
     final settings = ref.watch(settingsProvider);
     final userState = ref.watch(quranUserStateProvider);
-    final audio = ref.watch(audioControllerProvider);
+    final audio = ref.watch(
+      audioControllerProvider.select(
+        (a) => (
+          mode: a.mode,
+          ayahId: a.ayahId,
+          ayahPage: a.ayahPage,
+          isPlaying: a.isPlaying,
+        ),
+      ),
+    );
     final isTablet = MediaQuery.sizeOf(context).width >= 750;
     final useTwoPage = isTablet && settings.twoPageSpread;
     final isVertical =
@@ -1336,7 +1351,9 @@ class _MushafReaderScreenState extends ConsumerState<MushafReaderScreen> {
             ),
             Expanded(
               key: MushafReaderScreen.contentAreaKey,
-              child: ScrollConfiguration(
+              child: Stack(
+                children: [
+                  ScrollConfiguration(
                 behavior: const _MushafScrollBehavior(),
                 child: Directionality(
                   textDirection: TextDirection.rtl,
@@ -1409,6 +1426,12 @@ class _MushafReaderScreenState extends ConsumerState<MushafReaderScreen> {
                               'mushaf_flex_spread_${settings.mushafScrollDirection.name}',
                             ),
                             controller: _flexSpreadCtrl,
+                            allowImplicitScrolling: true,
+                            physics: isVertical
+                                ? const BouncingScrollPhysics()
+                                : const PageScrollPhysics(
+                                    parent: BouncingScrollPhysics(),
+                                  ),
                             scrollDirection: isVertical
                                 ? Axis.vertical
                                 : Axis.horizontal,
@@ -1504,6 +1527,12 @@ class _MushafReaderScreenState extends ConsumerState<MushafReaderScreen> {
                             'mushaf_flex_single_${settings.mushafScrollDirection.name}',
                           ),
                           controller: _flexSingleCtrl,
+                          allowImplicitScrolling: true,
+                          physics: isVertical
+                              ? const BouncingScrollPhysics()
+                              : const PageScrollPhysics(
+                                  parent: BouncingScrollPhysics(),
+                                ),
                           scrollDirection: isVertical
                               ? Axis.vertical
                               : Axis.horizontal,
@@ -1558,6 +1587,12 @@ class _MushafReaderScreenState extends ConsumerState<MushafReaderScreen> {
                                 'mushaf_spread_${settings.mushafScrollDirection.name}',
                               ),
                               controller: _spreadPageCtrl,
+                              allowImplicitScrolling: true,
+                              physics: isVertical
+                                  ? const BouncingScrollPhysics()
+                                  : const PageScrollPhysics(
+                                      parent: BouncingScrollPhysics(),
+                                    ),
                               scrollDirection: isVertical
                                   ? Axis.vertical
                                   : Axis.horizontal,
@@ -1661,6 +1696,12 @@ class _MushafReaderScreenState extends ConsumerState<MushafReaderScreen> {
                                 'mushaf_single_${settings.mushafScrollDirection.name}',
                               ),
                               controller: _singlePageCtrl,
+                              allowImplicitScrolling: true,
+                              physics: isVertical
+                                  ? const BouncingScrollPhysics()
+                                  : const PageScrollPhysics(
+                                      parent: BouncingScrollPhysics(),
+                                    ),
                               scrollDirection: isVertical
                                   ? Axis.vertical
                                   : Axis.horizontal,
@@ -1718,15 +1759,44 @@ class _MushafReaderScreenState extends ConsumerState<MushafReaderScreen> {
                   ),
                 ),
               ),
+                  Positioned(
+                    left: 10,
+                    right: 10,
+                    bottom: 10,
+                    child: IgnorePointer(
+                      ignoring: _selectedAyah == null,
+                      child: AnimatedSlide(
+                        offset: _selectedAyah == null
+                            ? const Offset(0, 0.25)
+                            : Offset.zero,
+                        duration: const Duration(milliseconds: 180),
+                        curve: Curves.easeOutCubic,
+                        child: AnimatedOpacity(
+                          opacity: _selectedAyah == null ? 0.0 : 1.0,
+                          duration: const Duration(milliseconds: 150),
+                          child: _selectedAyah == null
+                              ? const SizedBox.shrink()
+                              : Center(
+                                  child: ConstrainedBox(
+                                    constraints: const BoxConstraints(
+                                      maxWidth: 640,
+                                    ),
+                                    child: _AyahSelectionBar(
+                                      ayah: _selectedAyah!,
+                                      word: _selectedWord,
+                                      onDismiss: _clearSelection,
+                                      parentContext: context,
+                                    ),
+                                  ),
+                                ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
             const ReaderAyahPlayerBar(),
-            if (_selectedAyah != null)
-              _AyahSelectionBar(
-                ayah: _selectedAyah!,
-                word: _selectedWord,
-                onDismiss: _clearSelection,
-                parentContext: context,
-              ),
             _buildBottomBar(
               l10n: l10n,
               c: c,
@@ -1956,14 +2026,23 @@ class _AyahSelectionBar extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final settings = ref.watch(settingsProvider);
     final surahMeta = ref.watch(surahMetaProvider(ayah.surah));
-    final audio = ref.watch(audioControllerProvider);
+    final audio = ref.watch(
+      audioControllerProvider.select(
+        (a) => (
+          mode: a.mode,
+          surah: a.surahNumber,
+          ayah: a.ayahNumber,
+          isPlaying: a.isPlaying,
+        ),
+      ),
+    );
     final isBookmarked = ref
         .watch(quranUserStateProvider)
         .bookmarks
         .any((b) => b.ayahId == ayah.id);
     final isThisPlaying = audio.mode == AudioPlaybackMode.ayah &&
-        audio.surahNumber == ayah.surah &&
-        audio.ayahNumber == ayah.number &&
+        audio.surah == ayah.surah &&
+        audio.ayah == ayah.number &&
         audio.isPlaying;
     final titleText = settings.isArabic
         ? 'سورة ${surahMeta?.nameAr ?? ''} : آية ${toArabicNumerals(ayah.number)}'
@@ -1972,16 +2051,18 @@ class _AyahSelectionBar extends ConsumerWidget {
     return Material(
       key: const ValueKey('ayah_selection_bar'),
       color: c.surface,
-      elevation: 6,
+      elevation: 10,
+      shadowColor: Colors.black.withValues(alpha: 0.45),
+      borderRadius: BorderRadius.circular(20),
+      clipBehavior: Clip.antiAlias,
       child: Container(
         padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
         decoration: BoxDecoration(
           color: c.surface,
-          border: Border(
-            top: BorderSide(
-              color: c.accent.withValues(alpha: 0.45),
-              width: 1.2,
-            ),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(
+            color: c.accent.withValues(alpha: 0.45),
+            width: 1.2,
           ),
         ),
         child: Column(

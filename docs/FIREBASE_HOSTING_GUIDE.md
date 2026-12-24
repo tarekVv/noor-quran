@@ -2,7 +2,7 @@
 
 Your project is configured for **Google Firebase Hosting (Spark Plan — 100% Free, no credit card required)** serving **ONLY the lightweight web app (`/`) and download/sources page (`/download.html`)**.
 
-Android APK binaries (`Noor-v1.0.0.apk`, `66.08 MB`) are excluded from Firebase Hosting (`firebase.json` ignores `**/*.apk` and `**/*.aab`) and hosted on **GitHub Releases** so Firebase stays well inside its free daily bandwidth quota.
+Android APK binaries (`Noor-v1.0.0.apk`, `66.17 MB`) are excluded from Firebase Hosting (`firebase.json` ignores `**/*.apk` and `**/*.aab`) and hosted on **GitHub Releases** so Firebase stays well inside its free daily bandwidth quota.
 
 ## Free Tier Limits (Spark Plan)
 - **Storage:** 10 GB

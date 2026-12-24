@@ -1,4 +1,6 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/noor_theme.dart';
@@ -9,6 +11,7 @@ import '../azkar/azkar_screen.dart';
 import '../home/home_screen.dart';
 import '../more/more_screen.dart';
 import '../quran/quran_index_screen.dart';
+import '../settings/settings_controller.dart';
 import '../sunnah/sunnah_screen.dart';
 
 final activeTabProvider = StateProvider<int>((ref) => 0);
@@ -18,25 +21,63 @@ final activeTabProvider = StateProvider<int>((ref) => 0);
 final homeScrollToTopTriggerProvider = StateProvider<int>((ref) => 0);
 
 /// Adaptive 5-destination shell (`NavigationBar` on phones < 750dp,
-/// `NavigationRail` on tablets/foldables >= 750dp) preserving tab state via
-/// `IndexedStack` with a persistent [MiniAudioPlayerBar] docked when active.
-class NoorAppShell extends ConsumerWidget {
+/// `NavigationRail` on tablets/foldables >= 750dp).
+///
+/// Lazily mounts each tab on first visit and keeps visited tabs alive inside
+/// `IndexedStack` with a subtle cross-fade for instant, silky transitions.
+class NoorAppShell extends ConsumerStatefulWidget {
   const NoorAppShell({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<NoorAppShell> createState() => _NoorAppShellState();
+}
+
+class _NoorAppShellState extends ConsumerState<NoorAppShell> {
+  final Set<int> _mountedTabs = {0};
+
+  void _selectTab(int index) {
+    if (!kIsWeb && ref.read(settingsProvider).hapticsEnabled) {
+      HapticFeedback.selectionClick();
+    }
+    ref.read(azkarProgressProvider.notifier).checkMidnightReset();
+    ref.read(activeTabProvider.notifier).state = index;
+  }
+
+  void _jumpHomeTop() {
+    _selectTab(0);
+    ref.read(homeScrollToTopTriggerProvider.notifier).state++;
+  }
+
+  Widget _buildTabContent(int tabIndex) {
+    _mountedTabs.add(tabIndex);
+    final pages = <Widget>[
+      _mountedTabs.contains(0) ? const HomeScreen() : const SizedBox.shrink(),
+      _mountedTabs.contains(1)
+          ? const QuranIndexScreen()
+          : const SizedBox.shrink(),
+      _mountedTabs.contains(2)
+          ? const SunnahScreen()
+          : const SizedBox.shrink(),
+      _mountedTabs.contains(3) ? const AzkarScreen() : const SizedBox.shrink(),
+      _mountedTabs.contains(4) ? const MoreScreen() : const SizedBox.shrink(),
+    ];
+
+    return TweenAnimationBuilder<double>(
+      key: ValueKey(tabIndex),
+      tween: Tween(begin: 0.88, end: 1.0),
+      duration: const Duration(milliseconds: 140),
+      curve: Curves.easeOutCubic,
+      builder: (context, value, child) => Opacity(opacity: value, child: child),
+      child: IndexedStack(index: tabIndex, children: pages),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final c = context.noor;
     final tabIndex = ref.watch(activeTabProvider).clamp(0, 4);
     final isTablet = MediaQuery.sizeOf(context).width >= 750;
-
-    final pages = const [
-      HomeScreen(),
-      QuranIndexScreen(),
-      SunnahScreen(),
-      AzkarScreen(),
-      MoreScreen(),
-    ];
 
     if (isTablet) {
       return Scaffold(
@@ -44,10 +85,7 @@ class NoorAppShell extends ConsumerWidget {
           children: [
             NavigationRail(
               selectedIndex: tabIndex,
-              onDestinationSelected: (i) {
-                ref.read(azkarProgressProvider.notifier).checkMidnightReset();
-                ref.read(activeTabProvider.notifier).state = i;
-              },
+              onDestinationSelected: _selectTab,
               labelType: NavigationRailLabelType.all,
               leading: Padding(
                 padding: const EdgeInsets.only(top: 12, bottom: 16),
@@ -59,15 +97,7 @@ class NoorAppShell extends ConsumerWidget {
                     child: InkWell(
                       key: const ValueKey('shell_logo_home_btn'),
                       borderRadius: BorderRadius.circular(12),
-                      onTap: () {
-                        ref
-                            .read(azkarProgressProvider.notifier)
-                            .checkMidnightReset();
-                        ref.read(activeTabProvider.notifier).state = 0;
-                        ref
-                            .read(homeScrollToTopTriggerProvider.notifier)
-                            .state++;
-                      },
+                      onTap: _jumpHomeTop,
                       child: Padding(
                         padding: const EdgeInsets.all(4),
                         child: Image.asset(
@@ -115,9 +145,7 @@ class NoorAppShell extends ConsumerWidget {
             Expanded(
               child: Column(
                 children: [
-                  Expanded(
-                    child: IndexedStack(index: tabIndex, children: pages),
-                  ),
+                  Expanded(child: _buildTabContent(tabIndex)),
                   const MiniAudioPlayerBar(),
                 ],
               ),
@@ -130,9 +158,7 @@ class NoorAppShell extends ConsumerWidget {
     return Scaffold(
       body: Column(
         children: [
-          Expanded(
-            child: IndexedStack(index: tabIndex, children: pages),
-          ),
+          Expanded(child: _buildTabContent(tabIndex)),
           const MiniAudioPlayerBar(),
         ],
       ),
@@ -143,10 +169,7 @@ class NoorAppShell extends ConsumerWidget {
         child: NavigationBar(
           height: 68,
           selectedIndex: tabIndex,
-          onDestinationSelected: (i) {
-            ref.read(azkarProgressProvider.notifier).checkMidnightReset();
-            ref.read(activeTabProvider.notifier).state = i;
-          },
+          onDestinationSelected: _selectTab,
           destinations: [
             NavigationDestination(
               icon: const Icon(Icons.home_outlined),

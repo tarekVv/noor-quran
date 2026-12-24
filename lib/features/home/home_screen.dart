@@ -148,9 +148,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
     return Scaffold(
       body: SafeArea(
-        child: CustomScrollView(
-          controller: _scrollCtrl,
-          slivers: [
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 880),
+            child: CustomScrollView(
+              cacheExtent: 600,
+              controller: _scrollCtrl,
+              slivers: [
             SliverToBoxAdapter(
               child: Padding(
                 padding: EdgeInsetsDirectional.fromSTEB(hPad, 16, hPad, 12),
@@ -667,7 +671,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             SliverToBoxAdapter(
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: hPad),
-                child: const DailyAyahCard(),
+                child: const RepaintBoundary(child: DailyAyahCard()),
               ),
             ),
             const SliverToBoxAdapter(child: SizedBox(height: 24)),
@@ -675,7 +679,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             SliverToBoxAdapter(
               child: Padding(
                 padding: EdgeInsetsDirectional.fromSTEB(hPad, 0, hPad, 28),
-                child: const AyahOfTheWeekCard(),
+                child: const RepaintBoundary(child: AyahOfTheWeekCard()),
               ),
             ),
             if (isWebDownloadSupported)
@@ -690,6 +694,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 ),
               ),
           ],
+            ),
+          ),
         ),
       ),
     );

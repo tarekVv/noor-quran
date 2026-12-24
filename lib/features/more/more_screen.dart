@@ -53,9 +53,12 @@ class MoreScreen extends ConsumerWidget {
           child: Divider(color: c.divider),
         ),
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 760),
+          child: ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
           // ★ Settings entry prominently placed at the VERY TOP per spec
           Material(
             color: c.isDark ? c.card : Colors.white,
@@ -224,6 +227,8 @@ class MoreScreen extends ConsumerWidget {
             ),
           ),
         ],
+          ),
+        ),
       ),
     );
   }

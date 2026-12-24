@@ -162,9 +162,12 @@ class _QuranIndexScreenState extends ConsumerState<QuranIndexScreen>
           ),
         ),
       ),
-      body: TabBarView(
-        controller: _tabCtrl,
-        children: [
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 1080),
+          child: TabBarView(
+            controller: _tabCtrl,
+            children: [
           // 1. Surahs (114) — Quran.com calligraphic grid on tablets/desktop,
           // sleek list on phones.
           LayoutBuilder(
@@ -264,9 +267,10 @@ class _QuranIndexScreenState extends ConsumerState<QuranIndexScreen>
               }
 
               if (constraints.maxWidth >= 750) {
-                final cols = constraints.maxWidth >= 1100 ? 3 : 2;
+                final cols = constraints.maxWidth >= 1000 ? 3 : 2;
                 final textScale = MediaQuery.textScalerOf(context).scale(1.0);
                 return GridView.builder(
+                  cacheExtent: 500,
                   padding: const EdgeInsets.all(14),
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: cols,
@@ -275,20 +279,24 @@ class _QuranIndexScreenState extends ConsumerState<QuranIndexScreen>
                     mainAxisExtent: textScale >= 1.2 ? 112 : 90,
                   ),
                   itemCount: surahs.length,
-                  itemBuilder: (context, index) => buildSurahCard(surahs[index]),
+                  itemBuilder: (context, index) =>
+                      RepaintBoundary(child: buildSurahCard(surahs[index])),
                 );
               }
 
               return ListView.separated(
+                cacheExtent: 500,
                 padding: const EdgeInsets.all(14),
                 itemCount: surahs.length,
                 separatorBuilder: (_, _) => const SizedBox(height: 8),
-                itemBuilder: (context, index) => buildSurahCard(surahs[index]),
+                itemBuilder: (context, index) =>
+                    RepaintBoundary(child: buildSurahCard(surahs[index])),
               );
             },
           ),
           // 2. Juz (30)
           ListView.separated(
+            cacheExtent: 500,
             padding: const EdgeInsets.all(14),
             itemCount: juzStartPages.length,
             separatorBuilder: (_, _) => const SizedBox(height: 8),
@@ -337,6 +345,7 @@ class _QuranIndexScreenState extends ConsumerState<QuranIndexScreen>
           ),
           // 3. Hizb (60)
           ListView.separated(
+            cacheExtent: 500,
             padding: const EdgeInsets.all(14),
             itemCount: hizbStartPages.length,
             separatorBuilder: (_, _) => const SizedBox(height: 8),
@@ -515,6 +524,8 @@ class _QuranIndexScreenState extends ConsumerState<QuranIndexScreen>
             ],
           ),
         ],
+          ),
+        ),
       ),
     );
   }

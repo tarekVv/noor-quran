@@ -873,6 +873,10 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.byType(InteractiveFlexPage), findsOneWidget);
+        final footerBefore = tester
+            .widgetList<Text>(find.textContaining('مصحف ص'))
+            .first
+            .data;
         final flexRect = tester.getRect(find.byType(InteractiveFlexPage));
         await tester.longPressAt(
           Offset(flexRect.center.dx, flexRect.top + flexRect.height * 0.35),
@@ -880,6 +884,12 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.byKey(const ValueKey('ayah_selection_bar')), findsOneWidget);
         expect(find.byKey(const ValueKey('word_and_ayah_sheet')), findsOneWidget);
+        // Zero layout jump / zero re-pagination when floating bar opens!
+        final footerAfter = tester
+            .widgetList<Text>(find.textContaining('مصحف ص'))
+            .first
+            .data;
+        expect(footerAfter, equals(footerBefore));
         expect(tester.takeException(), isNull);
       },
     );

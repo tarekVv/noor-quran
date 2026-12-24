@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -14,6 +15,24 @@ import 'features/settings/settings_controller.dart';
 import 'features/shell/noor_app_shell.dart';
 import 'features/splash/calligraphic_splash_screen.dart';
 import 'l10n/app_localizations.dart';
+
+/// Elastic, fluid scroll behavior across touch, mouse, trackpad, and stylus.
+class NoorScrollBehavior extends MaterialScrollBehavior {
+  const NoorScrollBehavior();
+
+  @override
+  Set<PointerDeviceKind> get dragDevices => const {
+        PointerDeviceKind.touch,
+        PointerDeviceKind.mouse,
+        PointerDeviceKind.trackpad,
+        PointerDeviceKind.stylus,
+      };
+
+  @override
+  ScrollPhysics getScrollPhysics(BuildContext context) {
+    return const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics());
+  }
+}
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -43,6 +62,9 @@ class _NoorAppState extends ConsumerState<NoorApp>
     with WidgetsBindingObserver {
   late bool _showSplash;
   Timer? _midnightTimer;
+  ThemeData? _cachedTheme;
+  String? _cachedThemeKey;
+  bool? _lastSystemOverlayIsDark;
 
   @override
   void initState() {
@@ -85,8 +107,18 @@ class _NoorAppState extends ConsumerState<NoorApp>
     });
   }
 
-  ThemeData _resolveTheme(NoorSettings settings, Brightness platformBrightness) {
-    final colors = switch (settings.themeMode) {
+  ThemeData _resolveTheme({
+    required NoorThemeMode themeMode,
+    required bool isArabic,
+    required NoorArabicFont arabicFont,
+    required Brightness platformBrightness,
+  }) {
+    final key =
+        '${themeMode.name}:$isArabic:${arabicFont.name}:${platformBrightness.name}';
+    final cached = _cachedTheme;
+    if (cached != null && _cachedThemeKey == key) return cached;
+
+    final colors = switch (themeMode) {
       NoorThemeMode.dark => NoorColors.dark,
       NoorThemeMode.light => NoorColors.light,
       NoorThemeMode.sepia => NoorColors.sepia,
@@ -94,35 +126,56 @@ class _NoorAppState extends ConsumerState<NoorApp>
           ? NoorColors.dark
           : NoorColors.light,
     };
-    return NoorTheme.build(
+    final built = NoorTheme.build(
       colors,
-      isArabic: settings.isArabic,
-      arabicFont: settings.arabicFont,
+      isArabic: isArabic,
+      arabicFont: arabicFont,
     );
+    _cachedTheme = built;
+    _cachedThemeKey = key;
+    return built;
   }
 
   @override
   Widget build(BuildContext context) {
-    final settings = ref.watch(settingsProvider);
-    final platformBrightness = MediaQuery.platformBrightnessOf(context);
-    final activeTheme = _resolveTheme(settings, platformBrightness);
-    final isDark = activeTheme.brightness == Brightness.dark;
-
-    SystemChrome.setSystemUIOverlayStyle(
-      SystemUiOverlayStyle(
-        statusBarColor: Colors.transparent,
-        systemNavigationBarColor: Colors.transparent,
-        statusBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
-        statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
-        systemNavigationBarIconBrightness:
-            isDark ? Brightness.light : Brightness.dark,
+    final appPrefs = ref.watch(
+      settingsProvider.select(
+        (s) => (
+          locale: s.locale,
+          isArabic: s.isArabic,
+          themeMode: s.themeMode,
+          arabicFont: s.arabicFont,
+        ),
       ),
     );
+    final platformBrightness = MediaQuery.platformBrightnessOf(context);
+    final activeTheme = _resolveTheme(
+      themeMode: appPrefs.themeMode,
+      isArabic: appPrefs.isArabic,
+      arabicFont: appPrefs.arabicFont,
+      platformBrightness: platformBrightness,
+    );
+    final isDark = activeTheme.brightness == Brightness.dark;
+
+    if (_lastSystemOverlayIsDark != isDark) {
+      _lastSystemOverlayIsDark = isDark;
+      SystemChrome.setSystemUIOverlayStyle(
+        SystemUiOverlayStyle(
+          statusBarColor: Colors.transparent,
+          systemNavigationBarColor: Colors.transparent,
+          statusBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
+          statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
+          systemNavigationBarIconBrightness:
+              isDark ? Brightness.light : Brightness.dark,
+        ),
+      );
+    }
 
     return MaterialApp(
-      title: settings.isArabic ? 'نور' : 'Noor',
+      title: appPrefs.isArabic ? 'نور' : 'Noor',
       debugShowCheckedModeBanner: false,
-      locale: settings.locale,
+      scrollBehavior: const NoorScrollBehavior(),
+      locale: appPrefs.locale,
       supportedLocales: const [Locale('ar'), Locale('en')],
       localizationsDelegates: const [
         AppLocalizations.delegate,
@@ -132,7 +185,7 @@ class _NoorAppState extends ConsumerState<NoorApp>
       ],
       theme: activeTheme,
       darkTheme: activeTheme,
-      themeMode: settings.themeMode == NoorThemeMode.system
+      themeMode: appPrefs.themeMode == NoorThemeMode.system
           ? ThemeMode.system
           : (isDark ? ThemeMode.dark : ThemeMode.light),
       home: AnimatedSwitcher(
