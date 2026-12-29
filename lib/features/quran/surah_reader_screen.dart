@@ -19,7 +19,7 @@ import 'surah_ayah_picker_sheet.dart';
 import 'tafsir_sheet.dart';
 import 'word_tafsir_repository.dart';
 
-/// Scrollable Surah/Ayah reader supporting adjustable font scaling (`0.75x–1.70x`)
+/// Scrollable Surah/Ayah reader supporting adjustable font scaling (`0.75x–2.50x`)
 /// and direct long-press word meaning lookup while keeping Quran verses strictly RTL.
 ///
 /// Uses one cached native RTL [TextPainter] per Ayah instead of hundreds of
@@ -192,7 +192,7 @@ class _SurahReaderScreenState extends ConsumerState<SurahReaderScreen> {
                                 style: TextStyle(
                                   fontFamily: mushafFontFamily,
                                   package: 'mushaf_text',
-                                  fontSize: 24 * settings.quranFontScale,
+                                  fontSize: 26 * settings.quranFontScale,
                                   height: 1.9,
                                   color: c.textPrimary,
                                 ),
@@ -334,7 +334,7 @@ class _SurahReaderScreenState extends ConsumerState<SurahReaderScreen> {
                                 const SizedBox(height: 10),
                                 _SelectableAyahParagraph(
                                   ayah: ayah,
-                                  fontSize: 24 * settings.quranFontScale,
+                                  fontSize: 26 * settings.quranFontScale,
                                   inkColor: isHighlighted
                                       ? c.onHighlightChip
                                       : c.textPrimary,

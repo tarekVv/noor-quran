@@ -14,8 +14,9 @@
 -keep class * implements com.google.gson.JsonSerializer
 -keep class * implements com.google.gson.JsonDeserializer
 
-# just_audio / Media3 / ExoPlayer
+# just_audio / audio_service / Media3 / ExoPlayer
 -keep class com.ryanheise.** { *; }
+-keep class androidx.media.** { *; }
 -keep class androidx.media3.** { *; }
 -dontwarn androidx.media3.**
 -dontwarn com.google.errorprone.annotations.**

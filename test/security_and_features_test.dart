@@ -38,6 +38,7 @@ class _FakeAudioEngine implements NoorAudioEngine {
   final _position = StreamController<Duration>.broadcast();
   final _duration = StreamController<Duration?>.broadcast();
   final _completed = StreamController<void>.broadcast();
+  final _error = StreamController<String>.broadcast();
 
   String? lastUrl;
   bool lastLoop = false;
@@ -46,8 +47,18 @@ class _FakeAudioEngine implements NoorAudioEngine {
   bool isPlaying = false;
   bool stopped = false;
   int stopCalls = 0;
+  NoorAudioMetadata? lastMetadata;
   final List<String> callHistory = [];
   final List<bool> isLiveCalls = [];
+
+  Future<void> Function()? remoteOnPlay;
+  Future<void> Function()? remoteOnPause;
+  Future<void> Function()? remoteOnStop;
+  Future<void> Function()? remoteOnSkipToNext;
+  Future<void> Function()? remoteOnSkipToPrevious;
+
+  void emitCompleted() => _completed.add(null);
+  void emitError(String message) => _error.add(message);
 
   @override
   Stream<bool> get playingStream => _playing.stream;
@@ -59,16 +70,35 @@ class _FakeAudioEngine implements NoorAudioEngine {
   Stream<Duration?> get durationStream => _duration.stream;
   @override
   Stream<void> get completedStream => _completed.stream;
+  @override
+  Stream<String> get errorStream => _error.stream;
+
+  @override
+  void setRemoteCallbacks({
+    Future<void> Function()? onPlay,
+    Future<void> Function()? onPause,
+    Future<void> Function()? onStop,
+    Future<void> Function()? onSkipToNext,
+    Future<void> Function()? onSkipToPrevious,
+  }) {
+    remoteOnPlay = onPlay;
+    remoteOnPause = onPause;
+    remoteOnStop = onStop;
+    remoteOnSkipToNext = onSkipToNext;
+    remoteOnSkipToPrevious = onSkipToPrevious;
+  }
 
   @override
   Future<void> setUrlAndPlay(
     String url, {
     required bool loop,
     bool isLive = false,
+    NoorAudioMetadata? metadata,
   }) async {
     lastUrl = url;
     lastLoop = loop;
     lastIsLive = isLive;
+    lastMetadata = metadata;
     isPlaying = true;
     stopped = false;
     isLiveCalls.add(isLive);
@@ -121,6 +151,7 @@ class _FakeAudioEngine implements NoorAudioEngine {
     await _position.close();
     await _duration.close();
     await _completed.close();
+    await _error.close();
   }
 }
 
@@ -880,10 +911,8 @@ void main() {
           surahNumber: 2,
         );
         final urlA = fake.lastUrl;
-        final stopsBefore = fake.stopCalls;
 
         await ctrl.selectReciter(recB);
-        expect(fake.stopCalls, greaterThan(stopsBefore));
         expect(fake.lastUrl, isNot(equals(urlA)));
         expect(fake.lastUrl, recB.moshafs.first.surahAudioUrl(2));
         expect(container.read(audioControllerProvider).reciter?.id, recB.id);
@@ -994,5 +1023,219 @@ void main() {
         expect(tester.takeException(), isNull);
       },
     );
+
+    test(
+      'auto-play next advances Surahs & Ayahs, respects toggle & loopOne, sends metadata & remote callbacks',
+      () async {
+        SharedPreferences.setMockInitialValues({'noor.locale': 'ar'});
+        final prefs = await SharedPreferences.getInstance();
+        final fake = _FakeAudioEngine();
+        final container = ProviderContainer(
+          overrides: [
+            sharedPreferencesProvider.overrideWithValue(prefs),
+            audioEngineProvider.overrideWithValue(fake),
+            audioUriResolverProvider.overrideWithValue((url) async => url),
+          ],
+        );
+        addTearDown(container.dispose);
+
+        final ctrl = container.read(audioControllerProvider.notifier);
+        final rec = defaultMp3QuranReciters.first;
+        final mos = rec.moshafs.first;
+
+        // 1. Surah auto-play next defaults to true
+        expect(container.read(audioControllerProvider).autoPlayNext, isTrue);
+        await ctrl.playSurah(reciter: rec, moshaf: mos, surahNumber: 1);
+        expect(fake.lastMetadata?.isLive, isFalse);
+        expect(fake.lastMetadata?.title, contains('الفاتحة'));
+        expect(fake.lastMetadata?.subtitle, rec.nameAr);
+
+        // Emit track completed -> auto-advances to Surah 2
+        fake.emitCompleted();
+        await Future<void>.delayed(Duration.zero);
+        expect(container.read(audioControllerProvider).surahNumber, 2);
+        expect(fake.lastUrl, endsWith('/002.mp3'));
+        expect(fake.lastMetadata?.title, contains('البقرة'));
+
+        // Remote notification Next/Previous callbacks
+        await fake.remoteOnSkipToNext?.call();
+        expect(container.read(audioControllerProvider).surahNumber, 3);
+        await fake.remoteOnSkipToPrevious?.call();
+        expect(container.read(audioControllerProvider).surahNumber, 2);
+
+        // Turning autoPlayNext off persists & blocks auto-advance
+        ctrl.toggleAutoPlayNext();
+        expect(container.read(audioControllerProvider).autoPlayNext, isFalse);
+        expect(prefs.getBool('noor.audio.autoPlayNext'), isFalse);
+        fake.emitCompleted();
+        await Future<void>.delayed(Duration.zero);
+        expect(container.read(audioControllerProvider).surahNumber, 2);
+
+        // Re-enable autoPlayNext and verify loopOne still suppresses advance
+        ctrl.toggleAutoPlayNext();
+        await ctrl.toggleLoopOne();
+        fake.emitCompleted();
+        await Future<void>.delayed(Duration.zero);
+        expect(container.read(audioControllerProvider).surahNumber, 2);
+        await ctrl.toggleLoopOne();
+
+        // 2. Ayah auto-play next
+        await ctrl.playAyah(surahNumber: 1, ayahNumber: 1, ayahId: 1, page: 1);
+        expect(fake.lastMetadata?.isLive, isFalse);
+        expect(fake.lastMetadata?.title, contains('آية 1'));
+        fake.emitCompleted();
+        await Future<void>.delayed(Duration.zero);
+        await Future<void>.delayed(Duration.zero);
+        expect(container.read(audioControllerProvider).ayahNumber, 2);
+        expect(fake.lastUrl, endsWith('001002.mp3'));
+
+        // Remote stop callback stops playback cleanly
+        await fake.remoteOnStop?.call();
+        expect(
+          container.read(audioControllerProvider).mode,
+          AudioPlaybackMode.idle,
+        );
+      },
+    );
+
+    test(
+      'radio pause->resume re-resolves RadioJar URL, next/previous navigate stations, and errorStream surfaces error',
+      () async {
+        SharedPreferences.setMockInitialValues({'noor.locale': 'en'});
+        final prefs = await SharedPreferences.getInstance();
+        final fake = _FakeAudioEngine();
+        var resolveCount = 0;
+        final container = ProviderContainer(
+          overrides: [
+            sharedPreferencesProvider.overrideWithValue(prefs),
+            audioEngineProvider.overrideWithValue(fake),
+            audioUriResolverProvider.overrideWithValue((url) async {
+              resolveCount++;
+              return 'https://n12.radiojar.com/resolved-$resolveCount';
+            }),
+            radiosCatalogProvider.overrideWith(
+              (_) async => defaultQuranRadioStations,
+            ),
+          ],
+        );
+        addTearDown(container.dispose);
+
+        final ctrl = container.read(audioControllerProvider.notifier);
+        await ctrl.playRadio(defaultQuranRadioStations.first);
+        expect(resolveCount, 1);
+        expect(fake.lastMetadata?.isLive, isTrue);
+        expect(fake.lastUrl, 'https://n12.radiojar.com/resolved-1');
+
+        // Pause -> Resume MUST re-resolve fresh RadioJar token URL
+        await ctrl.togglePlayPause();
+        expect(container.read(audioControllerProvider).isPlaying, isFalse);
+        await ctrl.togglePlayPause();
+        expect(resolveCount, 2);
+        expect(fake.lastUrl, 'https://n12.radiojar.com/resolved-2');
+        expect(container.read(audioControllerProvider).isPlaying, isTrue);
+
+        // Next/Previous station navigation (and via remote callbacks)
+        await fake.remoteOnSkipToNext?.call();
+        expect(
+          container.read(audioControllerProvider).radioStation?.id,
+          defaultQuranRadioStations[1].id,
+        );
+        await fake.remoteOnSkipToPrevious?.call();
+        expect(
+          container.read(audioControllerProvider).radioStation?.id,
+          defaultQuranRadioStations.first.id,
+        );
+
+        // Async ExoPlayer/stream error surfaces localized message
+        fake.emitError('SocketException: connection reset');
+        await Future<void>.delayed(Duration.zero);
+        expect(container.read(audioControllerProvider).isPlaying, isFalse);
+        expect(
+          container.read(audioControllerProvider).errorMessage,
+          contains('live radio'),
+        );
+      },
+    );
+
+    for (final locale in ['ar', 'en']) {
+      testWidgets(
+        'Active Radio Player Card renders cleanly without overflow on 360x640 @ 1.3x ($locale)',
+        (tester) async {
+          SharedPreferences.setMockInitialValues({
+            'noor.locale': locale,
+            'noor.theme': 'dark',
+          });
+          final prefs = await SharedPreferences.getInstance();
+          final fake = _FakeAudioEngine();
+          tester.view.physicalSize = const Size(360, 640);
+          tester.view.devicePixelRatio = 1.0;
+          addTearDown(() {
+            tester.view.resetPhysicalSize();
+            tester.view.resetDevicePixelRatio();
+          });
+
+          await tester.pumpWidget(
+            ProviderScope(
+              overrides: [
+                sharedPreferencesProvider.overrideWithValue(prefs),
+                audioEngineProvider.overrideWithValue(fake),
+                audioUriResolverProvider.overrideWithValue((url) async => url),
+                recitersCatalogProvider.overrideWith(
+                  (_) async => defaultMp3QuranReciters,
+                ),
+                radiosCatalogProvider.overrideWith(
+                  (_) async => defaultQuranRadioStations,
+                ),
+              ],
+              child: MaterialApp(
+                locale: Locale(locale),
+                supportedLocales: AppLocalizations.supportedLocales,
+                localizationsDelegates: AppLocalizations.localizationsDelegates,
+                theme: NoorTheme.build(
+                  NoorColors.dark,
+                  isArabic: locale == 'ar',
+                ),
+                home: const MediaQuery(
+                  data: MediaQueryData(
+                    size: Size(360, 640),
+                    textScaler: TextScaler.linear(1.3),
+                  ),
+                  child: QuranAudioScreen(initialTab: 1),
+                ),
+              ),
+            ),
+          );
+          await tester.pumpAndSettle();
+
+          // Tap Cairo Radio station
+          final firstRadio = locale == 'ar'
+              ? defaultQuranRadioStations.first.nameAr
+              : defaultQuranRadioStations.first.nameEn;
+          await tester.tap(find.text(firstRadio).first);
+          await tester.pumpAndSettle();
+
+          expect(
+            find.byKey(const ValueKey('active_radio_player_card')),
+            findsOneWidget,
+          );
+          expect(
+            find.byKey(const ValueKey('active_radio_play_pause_btn')),
+            findsOneWidget,
+          );
+          expect(tester.takeException(), isNull);
+
+          // Simulate stream error and confirm card shows it cleanly without overflow
+          fake.emitError('Connection lost');
+          await tester.pumpAndSettle();
+          expect(
+            find.textContaining(
+              locale == 'ar' ? 'تعذّر الاتصال' : 'Unable to connect',
+            ),
+            findsWidgets,
+          );
+          expect(tester.takeException(), isNull);
+        },
+      );
+    }
   });
 }

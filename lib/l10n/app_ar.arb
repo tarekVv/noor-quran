@@ -289,5 +289,10 @@
   "downloadAndroidApkSub": "ثبّت تطبيق نور على هاتفك الأندرويد — المصحف والأذكار بدون إنترنت",
   "downloadApkBtn": "تحميل APK",
   "downloadGuideBtn": "دليل التثبيت",
-  "apkDownloadStarted": "جاري تحميل تطبيق نور (Noor-v1.0.0.apk)..."
+  "apkDownloadStarted": "جاري تحميل تطبيق نور (Noor-v1.0.0.apk)...",
+  "autoPlayNext": "تشغيل تلقائي للتالي",
+  "stopPlayback": "إيقاف",
+  "previousStation": "الإذاعة السابقة",
+  "nextStation": "الإذاعة التالية",
+  "nowPlaying": "قيد التشغيل الآن"
 }

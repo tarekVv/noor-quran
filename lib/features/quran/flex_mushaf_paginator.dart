@@ -266,7 +266,7 @@ abstract final class FlexMushafPaginator {
   }) {
     final w = usableWidth.clamp(220.0, 900.0);
     final h = usableHeight.clamp(260.0, 1400.0);
-    final s = fontScale.clamp(0.75, 1.70);
+    final s = fontScale.clamp(0.75, 2.50);
     final qW = (w / 8.0).round() * 8;
     final qH = (h / 8.0).round() * 8;
     final qS = (s * 100.0).round();
@@ -276,13 +276,13 @@ abstract final class FlexMushafPaginator {
 
     final pretokenized = _getPretokenized(ayahs);
 
-    // Base font scales smoothly with viewport width and matches Madinah density at 1.0x.
-    final baseFont = (w / 15.8).clamp(18.0, 25.0);
-    final fontSize = (baseFont * s).clamp(14.0, 42.0);
-    final linePitch = fontSize * 1.90;
+    // Base font scales smoothly with viewport width and yields large, readable Uthmani text.
+    final baseFont = (w / 13.8).clamp(21.0, 30.0);
+    final fontSize = (baseFont * s).clamp(14.0, 64.0);
+    final linePitch = fontSize * 1.95;
     final spaceW = fontSize * 0.30;
-    final maxLineW = w * 0.94;
-    final maxLinesPerPage = math.max(4, ((h - 6.0) / linePitch).floor());
+    final maxLineW = w * 0.90;
+    final maxLinesPerPage = math.max(2, ((h - 6.0) / linePitch).floor());
 
     final pages = <FlexPageSlice>[];
     final ayahToPageIdx = <int, int>{};
@@ -346,7 +346,10 @@ abstract final class FlexMushafPaginator {
       if (ayah.number == 1) {
         flushVerseLine(centered: true);
         // Reserve room so a Surah header is never stranded alone on the bottom line.
-        final needed = (ayah.surah != 1 && ayah.surah != 9) ? 3 : 2;
+        final needed = math.min(
+          (ayah.surah != 1 && ayah.surah != 9) ? 3 : 2,
+          maxLinesPerPage,
+        );
         if (curPageLines.isNotEmpty &&
             curPageLines.length + needed > maxLinesPerPage) {
           flushPage();

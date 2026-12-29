@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mushaf_text/mushaf_text.dart';
 import 'package:noor_quran/core/theme/noor_theme.dart';
@@ -345,27 +346,44 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        final topBarRect =
-            tester.getRect(find.byKey(MushafReaderScreen.topBarKey));
         final contentRect =
             tester.getRect(find.byKey(MushafReaderScreen.contentAreaKey));
+        expect(
+          contentRect.top,
+          greaterThanOrEqualTo(profile.padding.top - 0.5),
+          reason: 'Content area must clear status bar / Dynamic Island',
+        );
+        expect(
+          contentRect.bottom,
+          lessThanOrEqualTo(profile.size.height - profile.padding.bottom + 0.5),
+          reason: 'Content area must clear nav bar / Home Indicator',
+        );
+        // Starts in clean full-screen mode (bars hidden outside contentRect).
+        expect(
+          tester.getRect(find.byKey(MushafReaderScreen.topBarKey)).bottom,
+          lessThanOrEqualTo(contentRect.top + 0.5),
+        );
+        expect(
+          tester.getRect(find.byKey(MushafReaderScreen.bottomBarKey)).top,
+          greaterThanOrEqualTo(contentRect.bottom - 0.5),
+        );
+
+        // Tap center to reveal overlay bars cleanly within SafeArea without shifting content.
+        await tester.tapAt(contentRect.center);
+        await tester.pumpAndSettle();
+
+        final topBarRect =
+            tester.getRect(find.byKey(MushafReaderScreen.topBarKey));
         final bottomBarRect =
             tester.getRect(find.byKey(MushafReaderScreen.bottomBarKey));
-
+        expect(
+          tester.getRect(find.byKey(MushafReaderScreen.contentAreaKey)),
+          equals(contentRect),
+        );
         expect(
           topBarRect.top,
           greaterThanOrEqualTo(profile.padding.top - 0.5),
           reason: 'Top bar must clear status bar / Dynamic Island',
-        );
-        expect(
-          topBarRect.bottom,
-          lessThanOrEqualTo(contentRect.top + 0.5),
-          reason: 'Top bar must not overlap Quran content',
-        );
-        expect(
-          bottomBarRect.top,
-          greaterThanOrEqualTo(contentRect.bottom - 0.5),
-          reason: 'Bottom bar must not overlap Quran content',
         );
         expect(
           bottomBarRect.bottom,

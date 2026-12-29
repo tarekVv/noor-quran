@@ -44,7 +44,11 @@ class _MushafScrollBehavior extends MaterialScrollBehavior {
 }
 
 class MushafReaderScreen extends ConsumerStatefulWidget {
-  const MushafReaderScreen({super.key, this.initialPage = 1});
+  const MushafReaderScreen({
+    super.key,
+    this.initialPage = 1,
+    this.initialShowChrome = false,
+  });
 
   static const topBarKey = ValueKey('mushaf_top_bar');
   static const bottomBarKey = ValueKey('mushaf_bottom_bar');
@@ -55,6 +59,7 @@ class MushafReaderScreen extends ConsumerStatefulWidget {
   static const playAyahButtonKey = ValueKey('mushaf_play_ayah_btn');
 
   final int initialPage;
+  final bool initialShowChrome;
 
   @override
   ConsumerState<MushafReaderScreen> createState() => _MushafReaderScreenState();
@@ -68,7 +73,7 @@ class _MushafReaderScreenState extends ConsumerState<MushafReaderScreen> {
   late int _currentPage;
   int _currentFlexIndex = 0;
   int? _anchorAyahId;
-  bool _showChrome = true;
+  late bool _showChrome;
   Ayah? _selectedAyah;
   String? _selectedWord;
   int? _selectedWordCharStart;
@@ -80,6 +85,7 @@ class _MushafReaderScreenState extends ConsumerState<MushafReaderScreen> {
   @override
   void initState() {
     super.initState();
+    _showChrome = widget.initialShowChrome;
     _currentPage = widget.initialPage.clamp(1, Quran.pageCount);
     _singlePageCtrl = PageController(initialPage: _currentPage - 1);
     _spreadPageCtrl = PageController(initialPage: (_currentPage - 1) ~/ 2);
@@ -713,11 +719,13 @@ class _MushafReaderScreenState extends ConsumerState<MushafReaderScreen> {
             curve: Curves.easeOut,
             child: Material(
               key: MushafReaderScreen.topBarKey,
-          color: c.surface,
+          color: c.surface.withValues(alpha: 0.96),
+          elevation: 6,
+          shadowColor: Colors.black.withValues(alpha: 0.35),
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
             decoration: BoxDecoration(
-              color: c.surface,
+              color: Colors.transparent,
               border: Border(
                 bottom: BorderSide(color: c.divider, width: 1),
               ),
@@ -1183,11 +1191,13 @@ class _MushafReaderScreenState extends ConsumerState<MushafReaderScreen> {
             curve: Curves.easeOut,
             child: Material(
               key: MushafReaderScreen.bottomBarKey,
-          color: c.surface,
+          color: c.surface.withValues(alpha: 0.96),
+          elevation: 6,
+          shadowColor: Colors.black.withValues(alpha: 0.35),
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             decoration: BoxDecoration(
-              color: c.surface,
+              color: Colors.transparent,
               border: Border(
                 top: BorderSide(color: c.divider, width: 1),
               ),
@@ -1381,20 +1391,23 @@ class _MushafReaderScreenState extends ConsumerState<MushafReaderScreen> {
                   child: LayoutBuilder(
                     builder: (context, outerBox) {
                       final hairlineColor = c.divider.withValues(alpha: 0.45);
-                      final double singleMaxW = math.min(
-                        outerBox.maxWidth,
-                        math
-                            .max(360.0, outerBox.maxHeight * 0.72)
-                            .clamp(360.0, 620.0),
-                      );
+                      final double singleMaxW = outerBox.maxWidth < 750
+                          ? outerBox.maxWidth
+                          : math.min(
+                              outerBox.maxWidth,
+                              math
+                                  .max(420.0, outerBox.maxHeight * 0.72)
+                                  .clamp(420.0, 680.0),
+                            );
                       final double spreadMaxW = math.min(
                         outerBox.maxWidth,
                         (outerBox.maxHeight * 1.44).clamp(720.0, 1200.0),
                       );
                       final double colW = useTwoPage
-                          ? ((spreadMaxW - 45.0) / 2.0) - 28.0
-                          : (singleMaxW - 16.0) - 28.0;
-                      final double colH = math.max(260.0, outerBox.maxHeight - 78.0);
+                          ? ((spreadMaxW - 25.0) / 2.0) - 20.0
+                          : singleMaxW - 20.0;
+                      final double colH =
+                          math.max(260.0, outerBox.maxHeight - 58.0);
 
                       if (!isStandardScale) {
                         final syncKey =
@@ -1574,11 +1587,11 @@ class _MushafReaderScreenState extends ConsumerState<MushafReaderScreen> {
                                   width: singleMaxW,
                                   height: outerBox.maxHeight,
                                   child: Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 8,
-                                      vertical: 6,
-                                    ),
-                                    child: _FlexPageFrame(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 0,
+                                    vertical: 2,
+                                  ),
+                                  child: _FlexPageFrame(
                                       slice: slice,
                                       flexRes: flexRes,
                                       colors: mushafColors,
@@ -1745,8 +1758,8 @@ class _MushafReaderScreenState extends ConsumerState<MushafReaderScreen> {
                                       height: outerBox.maxHeight,
                                       child: Padding(
                                         padding: const EdgeInsets.symmetric(
-                                          horizontal: 8,
-                                          vertical: 6,
+                                          horizontal: 0,
+                                          vertical: 2,
                                         ),
                                         child: _MushafPageCanvas(
                                           key: ValueKey(
@@ -1869,19 +1882,9 @@ class _MushafChromeLayoutDelegate extends MultiChildLayoutDelegate {
       maxWidth: size.width,
     );
 
-    Size topSize = Size.zero;
     if (hasChild(_MushafLayoutSlot.topBar)) {
-      topSize = layoutChild(_MushafLayoutSlot.topBar, barConstraints);
+      layoutChild(_MushafLayoutSlot.topBar, barConstraints);
       positionChild(_MushafLayoutSlot.topBar, Offset.zero);
-    }
-
-    Size bottomSize = Size.zero;
-    if (hasChild(_MushafLayoutSlot.bottomBar)) {
-      bottomSize = layoutChild(_MushafLayoutSlot.bottomBar, barConstraints);
-      positionChild(
-        _MushafLayoutSlot.bottomBar,
-        Offset(0, size.height - bottomSize.height),
-      );
     }
 
     Size playerSize = Size.zero;
@@ -1889,20 +1892,26 @@ class _MushafChromeLayoutDelegate extends MultiChildLayoutDelegate {
       playerSize = layoutChild(_MushafLayoutSlot.playerBar, barConstraints);
       positionChild(
         _MushafLayoutSlot.playerBar,
-        Offset(0, size.height - bottomSize.height - playerSize.height),
+        Offset(0, size.height - playerSize.height),
+      );
+    }
+
+    Size bottomSize = Size.zero;
+    if (hasChild(_MushafLayoutSlot.bottomBar)) {
+      bottomSize = layoutChild(_MushafLayoutSlot.bottomBar, barConstraints);
+      positionChild(
+        _MushafLayoutSlot.bottomBar,
+        Offset(0, size.height - playerSize.height - bottomSize.height),
       );
     }
 
     if (hasChild(_MushafLayoutSlot.content)) {
-      final contentHeight = math.max(
-        0.0,
-        size.height - topSize.height - bottomSize.height - playerSize.height,
-      );
+      final contentHeight = math.max(0.0, size.height - playerSize.height);
       layoutChild(
         _MushafLayoutSlot.content,
         BoxConstraints.tight(Size(size.width, contentHeight)),
       );
-      positionChild(_MushafLayoutSlot.content, Offset(0, topSize.height));
+      positionChild(_MushafLayoutSlot.content, Offset.zero);
     }
   }
 
@@ -1912,7 +1921,7 @@ class _MushafChromeLayoutDelegate extends MultiChildLayoutDelegate {
 }
 
 /// Modal bottom sheet allowing smooth debounced live resizing of Quran
-/// verses (`0.75x–1.70x`) shared across Mushaf and Surah list readers.
+/// verses (`0.75x–2.50x`) shared across Mushaf and Surah list readers.
 Future<void> showQuranFontSizeSheet(BuildContext context, WidgetRef ref) {
   return showModalBottomSheet<void>(
     context: context,
@@ -1955,7 +1964,10 @@ class _QuranFontSizeSheetBodyState
   }
 
   void _scheduleCommit(double value) {
-    final clamped = value.clamp(0.75, 1.70);
+    final clamped = value.clamp(
+      NoorSettings.minQuranFontScale,
+      NoorSettings.maxQuranFontScale,
+    );
     setState(() {
       _draftScale = clamped;
       _dirty = true;
@@ -1969,7 +1981,10 @@ class _QuranFontSizeSheetBodyState
   }
 
   void _commitNow(double value) {
-    final clamped = value.clamp(0.75, 1.70);
+    final clamped = value.clamp(
+      NoorSettings.minQuranFontScale,
+      NoorSettings.maxQuranFontScale,
+    );
     _commitTimer?.cancel();
     _dirty = false;
     setState(() => _draftScale = clamped);
@@ -2043,7 +2058,7 @@ class _QuranFontSizeSheetBodyState
                   style: TextStyle(
                     fontFamily: mushafFontFamily,
                     package: 'mushaf_text',
-                    fontSize: 22 * scale,
+                    fontSize: (22 * scale).clamp(16.0, 52.0),
                     height: 1.85,
                     color: c.textPrimary,
                   ),
@@ -2064,16 +2079,16 @@ class _QuranFontSizeSheetBodyState
                   child: Slider(
                     key: MushafReaderScreen.fontSizeSliderKey,
                     value: scale,
-                    min: 0.75,
-                    max: 1.70,
-                    divisions: 19,
+                    min: NoorSettings.minQuranFontScale,
+                    max: NoorSettings.maxQuranFontScale,
+                    divisions: 35,
                     onChanged: _scheduleCommit,
                     onChangeEnd: _commitNow,
                   ),
                 ),
                 IconButton.filledTonal(
                   tooltip: '+',
-                  onPressed: scale < 1.699
+                  onPressed: scale < NoorSettings.maxQuranFontScale - 0.001
                       ? () => _commitNow(scale + 0.05)
                       : null,
                   icon: const Icon(Icons.add_rounded),
@@ -2537,43 +2552,36 @@ class _MushafPageHeader extends StatelessWidget {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  surahName,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.start,
-                  style: TextStyle(
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w600,
-                    color: mutedColor,
-                  ),
-                ),
-              ),
-              const SizedBox(width: 8),
-              Text(
-                juzLabel,
+      child: Padding(
+        padding: const EdgeInsets.only(top: 4, bottom: 2),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                surahName,
                 maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.start,
                 style: TextStyle(
-                  fontSize: 11.5,
+                  fontSize: 12.5,
                   fontWeight: FontWeight.w500,
                   color: mutedColor,
-                  fontFeatures: const [FontFeature.tabularFigures()],
                 ),
               ),
-            ],
-          ),
-          Container(
-            height: 0.5,
-            margin: const EdgeInsets.only(top: 4, bottom: 2),
-            color: dividerColor,
-          ),
-        ],
+            ),
+            const SizedBox(width: 8),
+            Text(
+              juzLabel,
+              maxLines: 1,
+              style: TextStyle(
+                fontSize: 12.5,
+                fontWeight: FontWeight.w500,
+                color: mutedColor,
+                fontFeatures: const [FontFeature.tabularFigures()],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -2619,7 +2627,7 @@ class _MushafPageCanvas extends StatelessWidget {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
         child: Column(
           children: [
             _MushafPageHeader(
@@ -2631,7 +2639,7 @@ class _MushafPageCanvas extends StatelessWidget {
             ),
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 4),
+                padding: const EdgeInsets.symmetric(vertical: 2),
                 child: InteractiveMushafPage(
                   page: page,
                   colors: colors,
@@ -2648,25 +2656,44 @@ class _MushafPageCanvas extends StatelessWidget {
             GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: onToggleChrome,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const SizedBox(height: 4),
-                  Text(
-                    toArabicNumerals(page),
-                    style: TextStyle(
-                      fontSize: 12.5,
-                      fontWeight: FontWeight.w500,
-                      color: mutedColor,
-                      fontFeatures: const [FontFeature.tabularFigures()],
+              child: Padding(
+                padding: const EdgeInsets.only(top: 2, bottom: 2),
+                child: Align(
+                  alignment:
+                      page.isEven ? Alignment.centerLeft : Alignment.centerRight,
+                  child: Container(
+                    padding: const EdgeInsets.all(1.5),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(999),
+                      border: Border.all(
+                        color: mutedColor.withValues(alpha: 0.45),
+                        width: 0.9,
+                      ),
+                    ),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 13,
+                        vertical: 1.5,
+                      ),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(999),
+                        border: Border.all(
+                          color: mutedColor.withValues(alpha: 0.35),
+                          width: 0.7,
+                        ),
+                      ),
+                      child: Text(
+                        toArabicNumerals(page),
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
+                          color: mutedColor,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
+                      ),
                     ),
                   ),
-                  Container(
-                    height: 1,
-                    margin: const EdgeInsets.only(top: 6),
-                    color: dividerColor,
-                  ),
-                ],
+                ),
               ),
             ),
           ],
@@ -2722,7 +2749,7 @@ class _FlexPageFrame extends StatelessWidget {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
         child: Column(
           children: [
             _MushafPageHeader(
@@ -2734,7 +2761,7 @@ class _FlexPageFrame extends StatelessWidget {
             ),
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 4),
+                padding: const EdgeInsets.symmetric(vertical: 2),
                 child: InteractiveFlexPage(
                   slice: slice,
                   fontSize: flexRes.fontSize,
@@ -2753,27 +2780,19 @@ class _FlexPageFrame extends StatelessWidget {
             GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: onToggleChrome,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const SizedBox(height: 4),
-                  Text(
-                    pageNumText,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 11.5,
-                      fontWeight: FontWeight.w500,
-                      color: mutedColor,
-                      fontFeatures: const [FontFeature.tabularFigures()],
-                    ),
+              child: Padding(
+                padding: const EdgeInsets.only(top: 2, bottom: 2),
+                child: Text(
+                  pageNumText,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w500,
+                    color: mutedColor,
+                    fontFeatures: const [FontFeature.tabularFigures()],
                   ),
-                  Container(
-                    height: 1,
-                    margin: const EdgeInsets.only(top: 6),
-                    color: dividerColor,
-                  ),
-                ],
+                ),
               ),
             ),
           ],
@@ -2848,11 +2867,11 @@ Future<void> showAyahActionSheet({
                       (surah: ayah.surah, ayah: ayah.number),
                     ),
                   );
-                  final preview = tAsync.valueOrNull == null
+                  final preview = tAsync.value == null
                       ? l10n.viewTafsirSub
                       : (settings.isArabic
-                          ? tAsync.valueOrNull!.ar
-                          : tAsync.valueOrNull!.en);
+                          ? tAsync.value!.ar
+                          : tAsync.value!.en);
                   return Material(
                     color: c.surface,
                     shape: RoundedRectangleBorder(
@@ -3047,8 +3066,11 @@ Future<void> showAyahActionSheet({
                 title: Text(l10n.share),
                 onTap: () {
                   Navigator.pop(ctx);
-                  Share.share(
-                    '${ayah.text}\n— ${surahMeta?.nameAr ?? ''} : ${ayah.number}',
+                  SharePlus.instance.share(
+                    ShareParams(
+                      text:
+                          '${ayah.text}\n— ${surahMeta?.nameAr ?? ''} : ${ayah.number}',
+                    ),
                   );
                 },
               ),

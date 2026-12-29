@@ -304,5 +304,10 @@
   "downloadAndroidApkSub": "Install Noor on Android — Quran & Azkar 100% offline",
   "downloadApkBtn": "Download APK",
   "downloadGuideBtn": "Install Guide",
-  "apkDownloadStarted": "Downloading Noor Android App (Noor-v1.0.0.apk)..."
+  "apkDownloadStarted": "Downloading Noor Android App (Noor-v1.0.0.apk)...",
+  "autoPlayNext": "Auto-play next",
+  "stopPlayback": "Stop",
+  "previousStation": "Previous Station",
+  "nextStation": "Next Station",
+  "nowPlaying": "Now Playing"
 }

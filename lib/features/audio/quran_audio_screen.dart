@@ -50,7 +50,7 @@ class _QuranAudioScreenState extends ConsumerState<QuranAudioScreen>
       if (!mounted) return;
       final audio = ref.read(audioControllerProvider);
       final preferredId = ref.read(settingsProvider).listeningReciterId;
-      final catalog = ref.read(recitersCatalogProvider).valueOrNull ??
+      final catalog = ref.read(recitersCatalogProvider).value ??
           defaultMp3QuranReciters;
       final preferredReciter = catalog.firstWhere(
         (r) => r.id == preferredId,
@@ -342,7 +342,7 @@ class _RecitersTabState extends ConsumerState<_RecitersTab> {
     final audio = ref.watch(audioControllerProvider);
     final ctrl = ref.read(audioControllerProvider.notifier);
     final reciters =
-        ref.watch(recitersCatalogProvider).valueOrNull ?? defaultMp3QuranReciters;
+        ref.watch(recitersCatalogProvider).value ?? defaultMp3QuranReciters;
     final activeReciter = audio.reciter ?? reciters.first;
     final activeMoshaf = audio.moshaf ?? activeReciter.moshafs.first;
     final surahs = ref.watch(surahsProvider);
@@ -596,6 +596,18 @@ class _RecitersTabState extends ConsumerState<_RecitersTab> {
                           ),
                         ),
                         IconButton(
+                          tooltip: l10n.autoPlayNext,
+                          key: const ValueKey('active_surah_autoplay_btn'),
+                          onPressed: ctrl.toggleAutoPlayNext,
+                          icon: Icon(
+                            Icons.playlist_play_rounded,
+                            color: audio.autoPlayNext && !audio.loopOne
+                                ? NoorColors.warmPaleGold
+                                : const Color(0xFFB8C2CC),
+                          ),
+                        ),
+                        IconButton(
+                          tooltip: l10n.repeatAyah,
                           onPressed: ctrl.toggleLoopOne,
                           icon: Icon(
                             audio.loopOne
@@ -607,6 +619,49 @@ class _RecitersTabState extends ConsumerState<_RecitersTab> {
                           ),
                         ),
                       ],
+                    ),
+                    const SizedBox(height: 4),
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(999),
+                        onTap: ctrl.toggleAutoPlayNext,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 6,
+                            vertical: 2,
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                audio.autoPlayNext && !audio.loopOne
+                                    ? Icons.check_circle_rounded
+                                    : Icons.radio_button_unchecked_rounded,
+                                size: 14,
+                                color: audio.autoPlayNext && !audio.loopOne
+                                    ? NoorColors.warmPaleGold
+                                    : const Color(0xFFB8C2CC),
+                              ),
+                              const SizedBox(width: 5),
+                              Flexible(
+                                child: Text(
+                                  l10n.autoPlayNext,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w600,
+                                    color: audio.autoPlayNext && !audio.loopOne
+                                        ? NoorColors.warmPaleGold
+                                        : const Color(0xFFB8C2CC),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
                     ),
                   ],
                 ),
@@ -768,7 +823,7 @@ class _RadioTabState extends ConsumerState<_RadioTab> {
     final audio = ref.watch(audioControllerProvider);
     final ctrl = ref.read(audioControllerProvider.notifier);
     final stations =
-        ref.watch(radiosCatalogProvider).valueOrNull ?? defaultQuranRadioStations;
+        ref.watch(radiosCatalogProvider).value ?? defaultQuranRadioStations;
 
     final normQ = ArabicNormalizer.normalize(_query);
     final lowerQ = _query.trim().toLowerCase();
@@ -783,6 +838,147 @@ class _RadioTabState extends ConsumerState<_RadioTab> {
 
     return CustomScrollView(
       slivers: [
+        if (audio.mode == AudioPlaybackMode.radio)
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
+              child: Container(
+                key: const ValueKey('active_radio_player_card'),
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    colors: [Color(0xFF071A29), Color(0xFF0E2D45)],
+                  ),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(
+                    color: (audio.errorMessage != null
+                            ? const Color(0xFFFFB4AB)
+                            : NoorColors.warmPaleGold)
+                        .withValues(alpha: 0.4),
+                  ),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(
+                      children: [
+                        Container(
+                          width: 40,
+                          height: 40,
+                          decoration: BoxDecoration(
+                            color: NoorColors.warmPaleGold
+                                .withValues(alpha: 0.16),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: const Icon(
+                            Icons.radio_rounded,
+                            color: NoorColors.warmPaleGold,
+                            size: 22,
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                l10n.nowPlaying,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  fontSize: 10.5,
+                                  fontWeight: FontWeight.w600,
+                                  color: Color(0xFFB8C2CC),
+                                ),
+                              ),
+                              Text(
+                                audio.title,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w700,
+                                  color: NoorColors.warmPaleGold,
+                                ),
+                              ),
+                              const SizedBox(height: 2),
+                              Text(
+                                audio.errorMessage ?? audio.subtitle,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 11.5,
+                                  color: audio.errorMessage != null
+                                      ? const Color(0xFFFFB4AB)
+                                      : const Color(0xFFB8C2CC),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        IconButton(
+                          tooltip: l10n.previousStation,
+                          onPressed: ctrl.previousRadio,
+                          icon: const Icon(
+                            Icons.skip_previous_rounded,
+                            color: Colors.white,
+                          ),
+                        ),
+                        IconButton.filled(
+                          key: const ValueKey('active_radio_play_pause_btn'),
+                          style: IconButton.styleFrom(
+                            backgroundColor: NoorColors.warmPaleGold,
+                            foregroundColor: NoorColors.midnightNavy,
+                            minimumSize: const Size(52, 52),
+                          ),
+                          onPressed: ctrl.togglePlayPause,
+                          icon: audio.isBuffering
+                              ? const SizedBox(
+                                  width: 22,
+                                  height: 22,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2.5,
+                                    color: NoorColors.midnightNavy,
+                                  ),
+                                )
+                              : Icon(
+                                  audio.isPlaying
+                                      ? Icons.pause_rounded
+                                      : (audio.errorMessage != null
+                                          ? Icons.refresh_rounded
+                                          : Icons.play_arrow_rounded),
+                                  size: 28,
+                                ),
+                        ),
+                        IconButton(
+                          tooltip: l10n.nextStation,
+                          onPressed: ctrl.nextRadio,
+                          icon: const Icon(
+                            Icons.skip_next_rounded,
+                            color: Colors.white,
+                          ),
+                        ),
+                        IconButton(
+                          tooltip: l10n.stopPlayback,
+                          onPressed: ctrl.stop,
+                          icon: const Icon(
+                            Icons.stop_rounded,
+                            color: Color(0xFFB8C2CC),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
         SliverToBoxAdapter(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
@@ -840,6 +1036,10 @@ class _RadioTabState extends ConsumerState<_RadioTab> {
                     audio.radioStation?.id == curated[i].id,
                 isPlaying: audio.isPlaying,
                 isBuffering: audio.isBuffering,
+                errorMessage: audio.mode == AudioPlaybackMode.radio &&
+                        audio.radioStation?.id == curated[i].id
+                    ? audio.errorMessage
+                    : null,
                 onTap: () {
                   final isCur = audio.mode == AudioPlaybackMode.radio &&
                       audio.radioStation?.id == curated[i].id;
@@ -885,6 +1085,10 @@ class _RadioTabState extends ConsumerState<_RadioTab> {
                     audio.radioStation?.id == others[i].id,
                 isPlaying: audio.isPlaying,
                 isBuffering: audio.isBuffering,
+                errorMessage: audio.mode == AudioPlaybackMode.radio &&
+                        audio.radioStation?.id == others[i].id
+                    ? audio.errorMessage
+                    : null,
                 onTap: () {
                   final isCur = audio.mode == AudioPlaybackMode.radio &&
                       audio.radioStation?.id == others[i].id;
@@ -910,6 +1114,7 @@ class _RadioTile extends StatelessWidget {
     required this.isCurrent,
     required this.isPlaying,
     required this.isBuffering,
+    this.errorMessage,
     required this.onTap,
   });
 
@@ -918,6 +1123,7 @@ class _RadioTile extends StatelessWidget {
   final bool isCurrent;
   final bool isPlaying;
   final bool isBuffering;
+  final String? errorMessage;
   final VoidCallback onTap;
 
   @override
@@ -967,20 +1173,24 @@ class _RadioTile extends StatelessWidget {
               width: 7,
               height: 7,
               decoration: BoxDecoration(
-                color: isCurrent ? c.onHighlightChip : c.success,
+                color: errorMessage != null
+                    ? c.error
+                    : (isCurrent ? c.onHighlightChip : c.success),
                 shape: BoxShape.circle,
               ),
             ),
             const SizedBox(width: 6),
             Flexible(
               child: Text(
-                l10n.liveBadge,
+                errorMessage ?? l10n.liveBadge,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
-                  color: isCurrent ? c.onHighlightChip : c.success,
+                  color: errorMessage != null
+                      ? c.error
+                      : (isCurrent ? c.onHighlightChip : c.success),
                 ),
               ),
             ),
@@ -996,11 +1206,15 @@ class _RadioTile extends StatelessWidget {
                 ),
               )
             : Icon(
-                isCurrent && isPlaying
-                    ? Icons.pause_circle_filled_rounded
-                    : Icons.play_circle_fill_rounded,
+                errorMessage != null
+                    ? Icons.error_outline_rounded
+                    : (isCurrent && isPlaying
+                        ? Icons.pause_circle_filled_rounded
+                        : Icons.play_circle_fill_rounded),
                 size: 32,
-                color: isCurrent ? c.onHighlightChip : c.accent,
+                color: errorMessage != null
+                    ? c.error
+                    : (isCurrent ? c.onHighlightChip : c.accent),
               ),
         onTap: onTap,
       ),

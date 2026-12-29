@@ -14,11 +14,29 @@ import '../quran/quran_index_screen.dart';
 import '../settings/settings_controller.dart';
 import '../sunnah/sunnah_screen.dart';
 
-final activeTabProvider = StateProvider<int>((ref) => 0);
+class ActiveTabNotifier extends Notifier<int> {
+  @override
+  int build() => 0;
+
+  void setTab(int index) => state = index;
+}
+
+class HomeScrollTriggerNotifier extends Notifier<int> {
+  @override
+  int build() => 0;
+
+  void trigger() => state++;
+}
+
+final activeTabProvider =
+    NotifierProvider<ActiveTabNotifier, int>(ActiveTabNotifier.new);
 
 /// Incremented whenever the user taps the Noor logo to jump back to the top
 /// of the Home tab (`activeTabProvider == 0`).
-final homeScrollToTopTriggerProvider = StateProvider<int>((ref) => 0);
+final homeScrollToTopTriggerProvider =
+    NotifierProvider<HomeScrollTriggerNotifier, int>(
+  HomeScrollTriggerNotifier.new,
+);
 
 /// Adaptive 5-destination shell (`NavigationBar` on phones < 750dp,
 /// `NavigationRail` on tablets/foldables >= 750dp).
@@ -40,12 +58,12 @@ class _NoorAppShellState extends ConsumerState<NoorAppShell> {
       HapticFeedback.selectionClick();
     }
     ref.read(azkarProgressProvider.notifier).checkMidnightReset();
-    ref.read(activeTabProvider.notifier).state = index;
+    ref.read(activeTabProvider.notifier).setTab(index);
   }
 
   void _jumpHomeTop() {
     _selectTab(0);
-    ref.read(homeScrollToTopTriggerProvider.notifier).state++;
+    ref.read(homeScrollToTopTriggerProvider.notifier).trigger();
   }
 
   Widget _buildTabContent(int tabIndex) {

@@ -133,7 +133,7 @@ Future<void> showListeningReciterPickerSheet(
   final isArabic = ref.read(settingsProvider).isArabic;
   final activeId = ref.read(settingsProvider).listeningReciterId;
   final reciters =
-      ref.read(recitersCatalogProvider).valueOrNull ?? defaultMp3QuranReciters;
+      ref.read(recitersCatalogProvider).value ?? defaultMp3QuranReciters;
 
   return showModalBottomSheet<void>(
     context: context,

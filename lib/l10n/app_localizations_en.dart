@@ -929,4 +929,19 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get apkDownloadStarted =>
       'Downloading Noor Android App (Noor-v1.0.0.apk)...';
+
+  @override
+  String get autoPlayNext => 'Auto-play next';
+
+  @override
+  String get stopPlayback => 'Stop';
+
+  @override
+  String get previousStation => 'Previous Station';
+
+  @override
+  String get nextStation => 'Next Station';
+
+  @override
+  String get nowPlaying => 'Now Playing';
 }

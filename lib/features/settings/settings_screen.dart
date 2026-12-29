@@ -392,9 +392,9 @@ class _ReadingComfortSection extends ConsumerWidget {
                 ),
                 Slider(
                   value: settings.quranFontScale,
-                  min: 0.75,
-                  max: 1.70,
-                  divisions: 19,
+                  min: NoorSettings.minQuranFontScale,
+                  max: NoorSettings.maxQuranFontScale,
+                  divisions: 35,
                   onChanged: ctrl.setQuranFontScale,
                 ),
                 if ((settings.quranFontScale - 1.0).abs() >= 0.01)
@@ -430,7 +430,8 @@ class _ReadingComfortSection extends ConsumerWidget {
                           style: TextStyle(
                             fontFamily: mushafFontFamily,
                             package: 'mushaf_text',
-                            fontSize: 22 * settings.quranFontScale,
+                            fontSize:
+                                (22 * settings.quranFontScale).clamp(16.0, 52.0),
                             height: 1.9,
                             color: c.textPrimary,
                           ),
@@ -740,7 +741,7 @@ class _ReadingComfortSection extends ConsumerWidget {
             builder: (ctx) {
               final readingRec = ayahReciterById(settings.readingReciterId);
               final listeningCatalog =
-                  ref.watch(recitersCatalogProvider).valueOrNull ??
+                  ref.watch(recitersCatalogProvider).value ??
                       defaultMp3QuranReciters;
               final listeningRec = listeningCatalog.firstWhere(
                 (r) => r.id == settings.listeningReciterId,

@@ -169,7 +169,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           key: HomeScreen.homeLogoButtonKey,
                           borderRadius: BorderRadius.circular(12),
                           onTap: () {
-                            ref.read(activeTabProvider.notifier).state = 0;
+                            ref.read(activeTabProvider.notifier).setTab(0);
                             _scrollToTop();
                           },
                           child: Padding(
@@ -493,7 +493,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             label: l10n.surahsTab,
                             colors: c,
                             onTap: () =>
-                                ref.read(activeTabProvider.notifier).state = 1,
+                                ref.read(activeTabProvider.notifier).setTab(1),
                           ),
                         ),
                         const SizedBox(width: 10),
@@ -503,7 +503,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             label: l10n.morningShort,
                             colors: c,
                             onTap: () =>
-                                ref.read(activeTabProvider.notifier).state = 3,
+                                ref.read(activeTabProvider.notifier).setTab(3),
                           ),
                         ),
                         const SizedBox(width: 10),

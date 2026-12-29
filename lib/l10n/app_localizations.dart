@@ -1834,6 +1834,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Downloading Noor Android App (Noor-v1.0.0.apk)...'**
   String get apkDownloadStarted;
+
+  /// No description provided for @autoPlayNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-play next'**
+  String get autoPlayNext;
+
+  /// No description provided for @stopPlayback.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get stopPlayback;
+
+  /// No description provided for @previousStation.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous Station'**
+  String get previousStation;
+
+  /// No description provided for @nextStation.
+  ///
+  /// In en, this message translates to:
+  /// **'Next Station'**
+  String get nextStation;
+
+  /// No description provided for @nowPlaying.
+  ///
+  /// In en, this message translates to:
+  /// **'Now Playing'**
+  String get nowPlaying;
 }
 
 class _AppLocalizationsDelegate

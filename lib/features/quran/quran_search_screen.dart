@@ -227,7 +227,7 @@ class _QuranSearchScreenState extends ConsumerState<QuranSearchScreen> {
         : const <SurahMetaLite>[];
 
     final ayahHits = (_scope == _SearchScope.all || _scope == _SearchScope.quran)
-        ? (ayahIndexAsync.valueOrNull ?? const <NormalizedAyahEntry>[])
+        ? (ayahIndexAsync.value ?? const <NormalizedAyahEntry>[])
             .where((e) => e.normalizedText.contains(normQuery))
             .take(60)
             .toList()
@@ -235,7 +235,7 @@ class _QuranSearchScreenState extends ConsumerState<QuranSearchScreen> {
 
     final zikrHits = <({AzkarCategory cat, ZikrItem item})>[];
     if (_scope == _SearchScope.all || _scope == _SearchScope.azkar) {
-      for (final cat in azkarCatsAsync.valueOrNull ?? const <AzkarCategory>[]) {
+      for (final cat in azkarCatsAsync.value ?? const <AzkarCategory>[]) {
         for (final item in cat.items) {
           if (ArabicNormalizer.normalize(item.text).contains(normQuery) ||
               item.translationEn.toLowerCase().contains(normQuery)) {

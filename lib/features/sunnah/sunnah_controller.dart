@@ -12,7 +12,7 @@ final sunnahLibraryProvider = FutureProvider<SunnahLibrary>((ref) {
 });
 
 final sunnahHadithOfDayProvider = Provider<SunnahHadith?>((ref) {
-  final lib = ref.watch(sunnahLibraryProvider).valueOrNull;
+  final lib = ref.watch(sunnahLibraryProvider).value;
   if (lib == null) return null;
   final pool = lib.allBundledHadiths;
   if (pool.isEmpty) return null;

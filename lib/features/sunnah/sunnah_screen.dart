@@ -42,7 +42,7 @@ class _SunnahScreenState extends ConsumerState<SunnahScreen> {
     SunnahCollectionMeta col,
   ) {
     if (col.source == 'local_azkar') {
-      ref.read(activeTabProvider.notifier).state = 3;
+      ref.read(activeTabProvider.notifier).setTab(3);
       return;
     }
     if (col.fullyBundled && col.sections.length == 1) {
@@ -85,7 +85,7 @@ class _SunnahScreenState extends ConsumerState<SunnahScreen> {
             tooltip: l10n.sunnahSavedHadiths,
             constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
             onPressed: () {
-              final lib = libAsync.valueOrNull;
+              final lib = libAsync.value;
               Navigator.of(context).push(
                 MaterialPageRoute<void>(
                   builder: (_) => _SavedHadithsScreen(library: lib),
@@ -1523,7 +1523,7 @@ class _HadithCard extends ConsumerWidget {
                     final fullText = enFull.isNotEmpty
                         ? '${hadith.textAr}\n\n$enFull\n— $collectionName #${hadith.hadithNumber}'
                         : '${hadith.textAr}\n— $collectionName #${hadith.hadithNumber}';
-                    Share.share(fullText);
+                    SharePlus.instance.share(ShareParams(text: fullText));
                   },
                   icon: Icon(Icons.share_rounded, size: 16, color: c.accent),
                   label: Text(l10n.share),

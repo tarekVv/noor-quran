@@ -928,4 +928,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get apkDownloadStarted => 'جاري تحميل تطبيق نور (Noor-v1.0.0.apk)...';
+
+  @override
+  String get autoPlayNext => 'تشغيل تلقائي للتالي';
+
+  @override
+  String get stopPlayback => 'إيقاف';
+
+  @override
+  String get previousStation => 'الإذاعة السابقة';
+
+  @override
+  String get nextStation => 'الإذاعة التالية';
+
+  @override
+  String get nowPlaying => 'قيد التشغيل الآن';
 }

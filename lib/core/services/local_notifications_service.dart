@@ -37,7 +37,7 @@ class LocalNotificationsService {
         android: androidSettings,
         iOS: darwinSettings,
       );
-      await _plugin.initialize(settings);
+      await _plugin.initialize(settings: settings);
       _initialized = true;
     } catch (_) {
       // Safe no-op in headless widget tests or unsupported desktops.
@@ -68,7 +68,7 @@ class LocalNotificationsService {
     if (kIsWeb || !_initialized) return;
     try {
       if (!enabled) {
-        await _plugin.cancel(id);
+        await _plugin.cancel(id: id);
         return;
       }
       final now = tz.TZDateTime.now(tz.local);
@@ -84,11 +84,11 @@ class LocalNotificationsService {
         scheduled = scheduled.add(const Duration(days: 1));
       }
       await _plugin.zonedSchedule(
-        id,
-        title,
-        body,
-        scheduled,
-        const NotificationDetails(
+        id: id,
+        title: title,
+        body: body,
+        scheduledDate: scheduled,
+        notificationDetails: const NotificationDetails(
           android: AndroidNotificationDetails(
             'noor_offline_reminders',
             'Noor Offline Reminders',
@@ -99,8 +99,6 @@ class LocalNotificationsService {
           iOS: DarwinNotificationDetails(),
         ),
         androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-        uiLocalNotificationDateInterpretation:
-            UILocalNotificationDateInterpretation.absoluteTime,
         matchDateTimeComponents: DateTimeComponents.time,
       );
     } catch (_) {}
@@ -116,7 +114,7 @@ class LocalNotificationsService {
     if (kIsWeb || !_initialized) return;
     try {
       if (!enabled) {
-        await _plugin.cancel(id);
+        await _plugin.cancel(id: id);
         return;
       }
       final now = tz.TZDateTime.now(tz.local);
@@ -132,11 +130,11 @@ class LocalNotificationsService {
         scheduled = scheduled.add(const Duration(days: 1));
       }
       await _plugin.zonedSchedule(
-        id,
-        title,
-        body,
-        scheduled,
-        const NotificationDetails(
+        id: id,
+        title: title,
+        body: body,
+        scheduledDate: scheduled,
+        notificationDetails: const NotificationDetails(
           android: AndroidNotificationDetails(
             'noor_offline_reminders',
             'Noor Offline Reminders',
@@ -147,8 +145,6 @@ class LocalNotificationsService {
           iOS: DarwinNotificationDetails(),
         ),
         androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-        uiLocalNotificationDateInterpretation:
-            UILocalNotificationDateInterpretation.absoluteTime,
         matchDateTimeComponents: DateTimeComponents.dayOfWeekAndTime,
       );
     } catch (_) {}

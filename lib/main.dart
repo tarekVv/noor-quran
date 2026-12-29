@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/services/local_notifications_service.dart';
 import 'core/theme/noor_theme.dart';
+import 'features/audio/noor_audio_handler.dart';
 import 'features/azkar/accountability_controller.dart';
 import 'features/azkar/azkar_controller.dart';
 import 'features/settings/settings_controller.dart';
@@ -39,6 +40,7 @@ Future<void> main() async {
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   final prefs = await SharedPreferences.getInstance();
   await LocalNotificationsService.instance.init();
+  await NoorAudioHandler.init();
   runApp(
     ProviderScope(
       overrides: [

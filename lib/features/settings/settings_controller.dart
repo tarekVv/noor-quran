@@ -64,6 +64,9 @@ class ReminderConfig {
 
 @immutable
 class NoorSettings {
+  static const double minQuranFontScale = 0.75;
+  static const double maxQuranFontScale = 2.50;
+
   const NoorSettings({
     this.localeCode = 'ar',
     this.themeMode = NoorThemeMode.dark,
@@ -219,7 +222,7 @@ class NoorSettings {
       fontScale: ((json['fontScale'] as num?)?.toDouble() ?? 1.0)
           .clamp(0.85, 1.50),
       quranFontScale: ((json['quranFontScale'] as num?)?.toDouble() ?? 1.0)
-          .clamp(0.75, 1.70),
+          .clamp(NoorSettings.minQuranFontScale, NoorSettings.maxQuranFontScale),
       defaultQuranView: QuranViewMode.values.firstWhere(
         (v) => v.name == viewStr,
         orElse: () => QuranViewMode.mushaf,
@@ -314,7 +317,10 @@ class SettingsController extends Notifier<NoorSettings> {
         orElse: () => NoorArabicFont.ibmPlex,
       ),
       fontScale: (p.getDouble(_kFontScale) ?? 1.0).clamp(0.85, 1.50),
-      quranFontScale: (p.getDouble(_kQuranFontScale) ?? 1.0).clamp(0.75, 1.70),
+      quranFontScale: (p.getDouble(_kQuranFontScale) ?? 1.0).clamp(
+        NoorSettings.minQuranFontScale,
+        NoorSettings.maxQuranFontScale,
+      ),
       defaultQuranView: QuranViewMode.values.firstWhere(
         (v) => v.name == viewStr,
         orElse: () => QuranViewMode.mushaf,
@@ -383,7 +389,10 @@ class SettingsController extends Notifier<NoorSettings> {
   }
 
   void setQuranFontScale(double value) {
-    final clamped = value.clamp(0.75, 1.70);
+    final clamped = value.clamp(
+      NoorSettings.minQuranFontScale,
+      NoorSettings.maxQuranFontScale,
+    );
     state = state.copyWith(quranFontScale: clamped);
     unawaited(_prefs?.setDouble(_kQuranFontScale, clamped));
   }

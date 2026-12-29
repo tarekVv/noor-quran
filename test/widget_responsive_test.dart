@@ -269,22 +269,25 @@ void main() {
 
         expect(tester.takeException(), isNull);
 
-        final topBarRect =
-            tester.getRect(find.byKey(MushafReaderScreen.topBarKey));
         final contentRect =
             tester.getRect(find.byKey(MushafReaderScreen.contentAreaKey));
+        // Full-screen reading canvas fills SafeArea cleanly.
+        expect(contentRect.top, greaterThanOrEqualTo(-0.5));
+        expect(contentRect.bottom, lessThanOrEqualTo(tc.size.height + 0.5));
+
+        // Tap center to reveal overlay bars cleanly within SafeArea.
+        await tester.tapAt(contentRect.center);
+        await tester.pumpAndSettle();
+
+        final topBarRect =
+            tester.getRect(find.byKey(MushafReaderScreen.topBarKey));
         final bottomBarRect =
             tester.getRect(find.byKey(MushafReaderScreen.bottomBarKey));
-
+        expect(topBarRect.top, greaterThanOrEqualTo(-0.5));
+        expect(bottomBarRect.bottom, lessThanOrEqualTo(tc.size.height + 0.5));
         expect(
-          topBarRect.bottom,
-          lessThanOrEqualTo(contentRect.top + 0.5),
-          reason: 'Top bar must not overlap Mushaf content area',
-        );
-        expect(
-          bottomBarRect.top,
-          greaterThanOrEqualTo(contentRect.bottom - 0.5),
-          reason: 'Bottom bar must not overlap Mushaf content area',
+          tester.getRect(find.byKey(MushafReaderScreen.contentAreaKey)),
+          equals(contentRect),
         );
 
         final mushafFinder = find.byType(InteractiveMushafPage);
@@ -394,6 +397,12 @@ void main() {
     expect(pageView.scrollDirection, Axis.horizontal);
     expect(pageView.pageSnapping, isTrue);
 
+    // Reveal overlay toolbar first (starts in clean full-screen mode).
+    await tester.tapAt(
+      tester.getRect(find.byKey(MushafReaderScreen.contentAreaKey)).center,
+    );
+    await tester.pumpAndSettle();
+
     // Toggle to vertical continuous scroll
     await tester.tap(find.byKey(MushafReaderScreen.scrollDirectionButtonKey));
     await tester.pumpAndSettle();
@@ -453,41 +462,11 @@ void main() {
       expect(find.byIcon(Icons.fullscreen_rounded), findsNothing);
       expect(find.byIcon(Icons.fullscreen_exit_rounded), findsNothing);
 
-      // Bars visible initially
-      final initialTopRect =
-          tester.getRect(find.byKey(MushafReaderScreen.topBarKey));
-      final initialBottomRect =
-          tester.getRect(find.byKey(MushafReaderScreen.bottomBarKey));
+      // Starts in clean full-screen reading mode with overlay bars hidden
       final initialContentRect =
           tester.getRect(find.byKey(MushafReaderScreen.contentAreaKey));
-      expect(initialContentRect.top, greaterThan(0));
-      expect(initialContentRect.bottom, lessThan(size.height));
-
-      // Tap center of Mushaf content area -> smoothly slides bars off-screen
-      final contentCenter = initialContentRect.center;
-      await tester.tapAt(contentCenter);
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 120));
-
-      // Mid-animation: both bars are smoothly gliding off-screen while text stays rock-solid
-      final midTopRect =
-          tester.getRect(find.byKey(MushafReaderScreen.topBarKey));
-      final midBottomRect =
-          tester.getRect(find.byKey(MushafReaderScreen.bottomBarKey));
-      expect(midTopRect.bottom, lessThan(initialTopRect.bottom));
-      expect(midTopRect.bottom, greaterThan(0));
-      expect(midBottomRect.top, greaterThan(initialBottomRect.top));
-      expect(midBottomRect.top, lessThan(size.height));
-      expect(
-        tester.getRect(find.byKey(MushafReaderScreen.contentAreaKey)),
-        equals(initialContentRect),
-      );
-
-      await tester.pumpAndSettle();
-
-      final fullscreenContentRect =
-          tester.getRect(find.byKey(MushafReaderScreen.contentAreaKey));
-      expect(fullscreenContentRect, equals(initialContentRect));
+      expect(initialContentRect.top, equals(0));
+      expect(initialContentRect.bottom, equals(size.height));
       expect(
         tester.getRect(find.byKey(MushafReaderScreen.topBarKey)).bottom,
         lessThanOrEqualTo(0),
@@ -496,12 +475,24 @@ void main() {
         tester.getRect(find.byKey(MushafReaderScreen.bottomBarKey)).top,
         greaterThanOrEqualTo(size.height),
       );
-      // Still zero floating exit-fullscreen icon!
-      expect(find.byIcon(Icons.fullscreen_rounded), findsNothing);
-      expect(find.byIcon(Icons.fullscreen_exit_rounded), findsNothing);
 
-      // Tap center again -> smoothly restores top & bottom bars
+      // Tap center of Mushaf content area -> smoothly slides overlay bars in
+      final contentCenter = initialContentRect.center;
       await tester.tapAt(contentCenter);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 120));
+
+      final midTopRect =
+          tester.getRect(find.byKey(MushafReaderScreen.topBarKey));
+      final midBottomRect =
+          tester.getRect(find.byKey(MushafReaderScreen.bottomBarKey));
+      expect(midTopRect.bottom, greaterThan(0));
+      expect(midBottomRect.top, lessThan(size.height));
+      expect(
+        tester.getRect(find.byKey(MushafReaderScreen.contentAreaKey)),
+        equals(initialContentRect),
+      );
+
       await tester.pumpAndSettle();
 
       expect(
@@ -511,6 +502,22 @@ void main() {
       expect(
         tester.getRect(find.byKey(MushafReaderScreen.bottomBarKey)).top,
         lessThan(size.height),
+      );
+      // Still zero floating fullscreen icon!
+      expect(find.byIcon(Icons.fullscreen_rounded), findsNothing);
+      expect(find.byIcon(Icons.fullscreen_exit_rounded), findsNothing);
+
+      // Tap center again -> smoothly hides top & bottom overlay bars
+      await tester.tapAt(contentCenter);
+      await tester.pumpAndSettle();
+
+      expect(
+        tester.getRect(find.byKey(MushafReaderScreen.topBarKey)).bottom,
+        lessThanOrEqualTo(0),
+      );
+      expect(
+        tester.getRect(find.byKey(MushafReaderScreen.bottomBarKey)).top,
+        greaterThanOrEqualTo(size.height),
       );
       expect(
         tester.getRect(find.byKey(MushafReaderScreen.contentAreaKey)),
@@ -567,7 +574,12 @@ void main() {
       expect(find.byKey(MushafReaderScreen.fontSizeButtonKey), findsOneWidget);
       expect(tester.takeException(), isNull);
 
-      // Open live Quran Font Size sheet and enlarge to 1.45x
+      // Reveal overlay toolbar before opening font size sheet
+      await tester.tapAt(
+        tester.getRect(find.byKey(MushafReaderScreen.contentAreaKey)).center,
+      );
+      await tester.pumpAndSettle();
+
       // Open live Quran Font Size sheet and enlarge to 1.45x
       await tester.tap(find.byKey(MushafReaderScreen.fontSizeButtonKey));
       await tester.pumpAndSettle();
@@ -592,7 +604,7 @@ void main() {
       );
       expect(tester.takeException(), isNull);
 
-      // Tap center still hides & restores bars smoothly without re-paginating
+      // Tap center hides overlay bars cleanly without re-paginating
       final footerBefore = tester
           .widgetList<Text>(find.textContaining('مصحف ص'))
           .first

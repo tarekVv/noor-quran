@@ -45,12 +45,14 @@ class _UatAudioEngine implements NoorAudioEngine {
   final _position = StreamController<Duration>.broadcast();
   final _duration = StreamController<Duration?>.broadcast();
   final _completed = StreamController<void>.broadcast();
+  final _error = StreamController<String>.broadcast();
 
   String? lastUrl;
   bool lastIsLive = false;
   bool lastLoop = false;
   double lastSpeed = 1.0;
   int stopCalls = 0;
+  NoorAudioMetadata? lastMetadata;
 
   @override
   Stream<bool> get playingStream => _playing.stream;
@@ -62,16 +64,29 @@ class _UatAudioEngine implements NoorAudioEngine {
   Stream<Duration?> get durationStream => _duration.stream;
   @override
   Stream<void> get completedStream => _completed.stream;
+  @override
+  Stream<String> get errorStream => _error.stream;
+
+  @override
+  void setRemoteCallbacks({
+    Future<void> Function()? onPlay,
+    Future<void> Function()? onPause,
+    Future<void> Function()? onStop,
+    Future<void> Function()? onSkipToNext,
+    Future<void> Function()? onSkipToPrevious,
+  }) {}
 
   @override
   Future<void> setUrlAndPlay(
     String url, {
     required bool loop,
     bool isLive = false,
+    NoorAudioMetadata? metadata,
   }) async {
     lastUrl = url;
     lastLoop = loop;
     lastIsLive = isLive;
+    lastMetadata = metadata;
     _playing.add(true);
   }
 
@@ -98,6 +113,7 @@ class _UatAudioEngine implements NoorAudioEngine {
     await _position.close();
     await _duration.close();
     await _completed.close();
+    await _error.close();
   }
 }
 
@@ -858,6 +874,12 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.byKey(const ValueKey('ayah_selection_bar')), findsNothing);
         expect(tester.takeException(), isNull);
+
+        // Reveal overlay toolbar by tapping the clear margin above the verses
+        final contentTop =
+            tester.getRect(find.byKey(MushafReaderScreen.contentAreaKey));
+        await tester.tapAt(Offset(contentTop.center.dx, contentTop.top + 48));
+        await tester.pumpAndSettle();
 
         // Enlarge to 1.45x -> flex justified page renders & supports word long-press cleanly!
         await tester.tap(find.byKey(MushafReaderScreen.fontSizeButtonKey));

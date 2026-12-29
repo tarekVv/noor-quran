@@ -306,9 +306,9 @@ void main() {
       );
       expect(NoorSettings.fromJson(settingsMap).quranFontScale, 1.40);
 
-      // Clamp bounds check (0.75..1.70)
+      // Clamp bounds check (0.75..2.50)
       ctrl.setQuranFontScale(5.0);
-      expect(container.read(settingsProvider).quranFontScale, 1.70);
+      expect(container.read(settingsProvider).quranFontScale, 2.50);
       ctrl.setQuranFontScale(0.1);
       expect(container.read(settingsProvider).quranFontScale, 0.75);
       expect(prefs.getDouble('noor.quranFontScale'), 0.75);
@@ -600,6 +600,30 @@ void main() {
         lessThan(150),
         reason: 'Full 6,236-ayah re-pagination took ${sw.elapsedMilliseconds}ms',
       );
+
+      // Verify max reading scale (2.50x) preserves all 6,236 ayahs monotonically.
+      final maxScale = FlexMushafPaginator.paginateSync(
+        ayahs: ayahs,
+        usableWidth: 349,
+        usableHeight: 680,
+        fontScale: 2.50,
+      );
+      expect(maxScale.pageCount, greaterThan(large.pageCount));
+      final maxSeenIds = <int>{};
+      for (final p in maxScale.pages) {
+        for (final line in p.lines) {
+          for (final tok in line.tokens) {
+            maxSeenIds.add(tok.ayah.id);
+          }
+        }
+      }
+      expect(maxSeenIds.length, 6236);
+      var prevMaxIdx = 0;
+      for (final a in ayahs) {
+        final idx = maxScale.pageIndexForAyahId(a.id);
+        expect(idx, greaterThanOrEqualTo(prevMaxIdx));
+        prevMaxIdx = idx;
+      }
     });
   });
 }

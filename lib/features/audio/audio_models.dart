@@ -223,6 +223,7 @@ class NoorAudioState {
     this.ayahPage,
     this.ayahReciter,
     this.autoAdvanceAyah = true,
+    this.autoPlayNext = true,
     this.reciter,
     this.moshaf,
     this.radioStation,
@@ -245,6 +246,7 @@ class NoorAudioState {
   final int? ayahPage;
   final AyahReciterItem? ayahReciter;
   final bool autoAdvanceAyah;
+  final bool autoPlayNext;
   final ReciterItem? reciter;
   final MoshafItem? moshaf;
   final RadioStationItem? radioStation;
@@ -270,6 +272,7 @@ class NoorAudioState {
     AyahReciterItem? ayahReciter,
     bool clearAyah = false,
     bool? autoAdvanceAyah,
+    bool? autoPlayNext,
     ReciterItem? reciter,
     MoshafItem? moshaf,
     RadioStationItem? radioStation,
@@ -294,6 +297,7 @@ class NoorAudioState {
       ayahPage: clearAyah ? null : (ayahPage ?? this.ayahPage),
       ayahReciter: clearAyah ? null : (ayahReciter ?? this.ayahReciter),
       autoAdvanceAyah: autoAdvanceAyah ?? this.autoAdvanceAyah,
+      autoPlayNext: autoPlayNext ?? this.autoPlayNext,
       reciter: reciter ?? this.reciter,
       moshaf: moshaf ?? this.moshaf,
       radioStation: radioStation ?? this.radioStation,

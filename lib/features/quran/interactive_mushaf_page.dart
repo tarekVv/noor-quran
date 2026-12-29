@@ -19,8 +19,7 @@ import 'word_tafsir_repository.dart';
 const String _kBasmalaText = 'بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ';
 const double _kRefFontSize = 100.0;
 const double _kMinFontSize = 9.0;
-const double _kWordSpaceFactor = 0.62;
-const double _kCenteredLineSpacing = 1.9;
+const double _kWordSpaceFactor = 0.28;
 
 /// Cached once per app run so we never spin up extra TextPainters per frame.
 bool? _cachedDigitsReversed;
@@ -606,10 +605,11 @@ class _InteractiveMushafPageState extends State<InteractiveMushafPage> {
     if (widest <= 0) return const _DrawnPage([], [], []);
 
     final fromWidth = size.width * _kRefFontSize / widest;
-    final fromHeight = (size.height / totalLines) * _kRefFontSize / lineBoxRef;
+    final fromHeight =
+        (size.height / totalLines) * _kRefFontSize / (lineBoxRef * 0.74);
     final fontSize = math.max(
       _kMinFontSize,
-      math.min(math.min(fromWidth, fromHeight), 34.0),
+      math.min(math.min(fromWidth, fromHeight), 46.0),
     );
 
     final centreAll = widget.page <= 2;
@@ -618,10 +618,18 @@ class _InteractiveMushafPageState extends State<InteractiveMushafPage> {
     final lb = _measure(TextSpan(text: 'ا', style: style));
     final lineBox = lb.height;
     lb.dispose();
-    final pitch = centreAll
-        ? math.min(size.height / totalLines, lineBox * _kCenteredLineSpacing)
-        : size.height / totalLines;
-    final offsetY = centreAll ? (size.height - pitch * totalLines) / 2 : 0.0;
+    final double pitch;
+    final double bannerGap;
+    final double offsetY;
+    if (centreAll) {
+      pitch = math.min(size.height / (totalLines + 1.4), fontSize * 1.92);
+      bannerGap = pitch * 0.55;
+      offsetY = (size.height - (pitch * totalLines + bannerGap)) / 2;
+    } else {
+      pitch = size.height / totalLines;
+      bannerGap = 0.0;
+      offsetY = 0.0;
+    }
     final sp = _measure(TextSpan(text: ' ', style: style));
     final spaceWidth = sp.width * _kWordSpaceFactor;
     sp.dispose();
@@ -631,7 +639,8 @@ class _InteractiveMushafPageState extends State<InteractiveMushafPage> {
     final basmalas = <_DrawnText>[];
 
     for (var lineNo = 1; lineNo <= totalLines; lineNo++) {
-      final bandTop = offsetY + pitch * (lineNo - 1);
+      final bandTop =
+          offsetY + pitch * (lineNo - 1) + (lineNo > 1 ? bannerGap : 0.0);
       final words = lines[lineNo];
       if (words == null) {
         final role = reference?.reservedRoles[lineNo];
@@ -640,21 +649,24 @@ class _InteractiveMushafPageState extends State<InteractiveMushafPage> {
           final tp = _measure(
             TextSpan(
               text: 'سُورَةُ $name',
-              style: _style(fontSize * 0.84, widget.colors.accent),
+              style: _style(fontSize * 0.86, widget.colors.ink),
             ),
           );
+          final bannerHeight = math.min(pitch * 0.96, fontSize * 1.62);
+          final bannerTop = bandTop + (pitch - bannerHeight) / 2;
           banners.add(
             _DrawnText(
               painter: tp,
               left: (size.width - tp.width) / 2,
-              top: bandTop + (pitch - tp.height) / 2,
+              top: bannerTop + (bannerHeight - tp.height) / 2,
+              bannerRect: Rect.fromLTWH(0, bannerTop, size.width, bannerHeight),
             ),
           );
         } else if (role is _BasmalaRole) {
           final tp = _measure(
             TextSpan(
               text: _kBasmalaText,
-              style: _style(fontSize * 1.04, widget.colors.ink),
+              style: _style(fontSize * 0.96, widget.colors.ink),
             ),
           );
           basmalas.add(
@@ -687,12 +699,20 @@ class _InteractiveMushafPageState extends State<InteractiveMushafPage> {
         );
       }
 
-      var natural = spaceWidth * math.max(0, words.length - 1);
+      var wordsWidth = 0.0;
       for (final p in painters) {
-        natural += p.width;
+        wordsWidth += p.width;
       }
-      final slack = size.width - natural;
       final gaps = math.max(1, words.length - 1);
+      final double wordGap;
+      if (isCentered && words.length > 1) {
+        final maxFitGap = math.max(0.0, (size.width - wordsWidth) / gaps);
+        wordGap = math.min(spaceWidth * 1.45, maxFitGap);
+      } else {
+        wordGap = spaceWidth;
+      }
+      final natural = wordsWidth + wordGap * math.max(0, words.length - 1);
+      final slack = size.width - natural;
       final extra =
           (!isCentered && words.length > 1 && slack > 0) ? slack / gaps : 0.0;
       var x = (isCentered && slack > 0) ? size.width - slack / 2 : size.width;
@@ -718,7 +738,7 @@ class _InteractiveMushafPageState extends State<InteractiveMushafPage> {
         } else {
           painters[i].dispose();
         }
-        x -= spaceWidth + extra;
+        x -= wordGap + extra;
       }
 
       drawnLines.add(
@@ -1066,7 +1086,7 @@ class _InteractiveFlexPageState extends State<InteractiveFlexPage> {
     // Never squishes words horizontally (`scaleX` is always 1.0).
     if (drawn.totalHeight > size.height && drawn.totalHeight > 0) {
       final adjustedFs =
-          (requestedFontSize * (size.height / drawn.totalHeight) * 0.97)
+          (requestedFontSize * (size.height / drawn.totalHeight) * 0.985)
               .clamp(12.0, requestedFontSize);
       if ((adjustedFs - requestedFontSize).abs() > 0.25) {
         drawn.dispose();
@@ -1417,11 +1437,61 @@ class _DrawnText {
     required this.painter,
     required this.left,
     required this.top,
+    this.bannerRect,
   });
 
   final TextPainter painter;
   final double left;
   final double top;
+  final Rect? bannerRect;
+}
+
+void _drawOrnamentalBanner(
+  Canvas canvas,
+  Rect rect,
+  MushafColors colors,
+) {
+  final outer = RRect.fromRectAndRadius(rect, const Radius.circular(6));
+  final inner = RRect.fromRectAndRadius(
+    rect.deflate(3.5),
+    const Radius.circular(4),
+  );
+  final fillPaint = Paint()..color = colors.ink.withValues(alpha: 0.055);
+  final outerBorder = Paint()
+    ..color = colors.accent.withValues(alpha: 0.34)
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 1.0;
+  final innerBorder = Paint()
+    ..color = colors.accent.withValues(alpha: 0.22)
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 0.8;
+  canvas
+    ..drawRRect(outer, fillPaint)
+    ..drawRRect(outer, outerBorder)
+    ..drawRRect(inner, innerBorder);
+
+  // Symmetrical subtle diamond / rosette accents flanking the Surah title.
+  final cy = rect.center.dy;
+  final accentFill = Paint()..color = colors.accent.withValues(alpha: 0.28);
+  final accentStroke = Paint()
+    ..color = colors.accent.withValues(alpha: 0.42)
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 0.9;
+  for (final cx in [rect.left + 22.0, rect.right - 22.0]) {
+    if (cx <= rect.left + 10 || cx >= rect.right - 10) continue;
+    final r = math.min(9.5, rect.height * 0.24);
+    final diamond = Path()
+      ..moveTo(cx, cy - r)
+      ..lineTo(cx + r, cy)
+      ..lineTo(cx, cy + r)
+      ..lineTo(cx - r, cy)
+      ..close();
+    final innerR = r * 0.52;
+    canvas
+      ..drawCircle(Offset(cx, cy), r * 0.88, accentFill)
+      ..drawPath(diamond, accentStroke)
+      ..drawCircle(Offset(cx, cy), innerR, accentStroke);
+  }
 }
 
 class _DrawnPage {
@@ -1541,8 +1611,11 @@ class _InteractivePagePainter extends CustomPainter {
       }
     }
 
-    // 3. Draw Surah banners and Basmalahs (frameless).
+    // 3. Draw ornamental Surah banners and Basmalahs.
     for (final b in drawing.banners) {
+      if (b.bannerRect != null) {
+        _drawOrnamentalBanner(canvas, b.bannerRect!, colors);
+      }
       b.painter.paint(canvas, Offset(b.left, b.top));
     }
     for (final m in drawing.basmalas) {
